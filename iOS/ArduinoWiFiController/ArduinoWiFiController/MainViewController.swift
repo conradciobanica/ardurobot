@@ -14,9 +14,9 @@ final class MainViewController: UIViewController, @preconcurrency PopoverViewDel
     private var enginePowerView: PowerSliderView?
     private var logsView: LogsView?
     
-    private var currentSteeringAdjustmentValue: Float?
-    private var currentEnginePower: CUnsignedChar?
-    
+    private var currentSteeringAdjustmentValue: Float = 0.5
+    private var currentEnginePower: CUnsignedChar = 128
+
     private var logBuffer: String?
     
     private var mcConnection: MCConnection?
@@ -235,7 +235,7 @@ final class MainViewController: UIViewController, @preconcurrency PopoverViewDel
     // Forward
     
     @objc private func forwardButtonPressed(_ sender: UIButton) {
-        let command = MCConnectionCommands.forwardCommand(withValue: self.currentEnginePower!)
+        let command = MCConnectionCommands.forwardCommand(withValue: self.currentEnginePower)
         self.mcConnection?.sendCommand(command)
     }
     
@@ -247,7 +247,7 @@ final class MainViewController: UIViewController, @preconcurrency PopoverViewDel
     // Backward
     
     @objc private func backwardButtonPressed(_ sender: UIButton) {
-        let command = MCConnectionCommands.backwardCommand(withValue: self.currentEnginePower!)
+        let command = MCConnectionCommands.backwardCommand(withValue: self.currentEnginePower)
         self.mcConnection?.sendCommand(command)
     }
     
@@ -295,7 +295,7 @@ final class MainViewController: UIViewController, @preconcurrency PopoverViewDel
         self.steeringAdjustmentPowerView = PowerSliderView()
         self.steeringAdjustmentPowerView!.delegate = self
         
-        let fltSteeringAdjustment = Float(self.currentSteeringAdjustmentValue!)
+        let fltSteeringAdjustment = Float(self.currentSteeringAdjustmentValue)
         self.steeringAdjustmentPowerView!.slider.value = fltSteeringAdjustment
         
         PopoverView.showPopover(at: point, in: self.view!, withContentView:self.steeringAdjustmentPowerView , delegate: self)
@@ -306,15 +306,10 @@ final class MainViewController: UIViewController, @preconcurrency PopoverViewDel
         
         self.enginePowerView = PowerSliderView()
         self.enginePowerView!.delegate = self
-        
-        if self.currentEnginePower != nil {
-            let fltEnginePower = Float(self.currentEnginePower!)
-            self.enginePowerView!.slider.value = fltEnginePower / 255.0
-        }
-        else {
-            self.enginePowerView!.slider.value = 0.5
-        }
-        
+
+        let fltEnginePower = Float(self.currentEnginePower)
+        self.enginePowerView!.slider.value = fltEnginePower / 255.0
+
         PopoverView.showPopover(at: point, in: self.view!, withContentView:self.enginePowerView , delegate: self)
     }
     
@@ -447,7 +442,6 @@ final class MainViewController: UIViewController, @preconcurrency PopoverViewDel
         if powerAdjustment == 0 {
             powerAdjustment = 0.5
         }
-
         self.currentSteeringAdjustmentValue = Float(powerAdjustment)
     }
 }
