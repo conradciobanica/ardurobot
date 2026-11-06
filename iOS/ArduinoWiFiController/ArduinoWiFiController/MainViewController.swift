@@ -35,7 +35,6 @@ final class MainViewController: UIViewController, @preconcurrency PopoverViewDel
   init() {
     cameraImageView = UIImageView()
     cameraImageView.translatesAutoresizingMaskIntoConstraints = false
-    cameraImageView.backgroundColor = UIColor(red: 38.0 / 255.0, green: 49.0 / 255.0, blue: 65.0 / 255.0, alpha: 1.0)
     cameraImageView.contentMode = .scaleAspectFit
 
     steeringAdjustmentButton = UIButton(type: .custom)
@@ -128,33 +127,12 @@ final class MainViewController: UIViewController, @preconcurrency PopoverViewDel
     ])
 
     // 2. Camera View (4:3 aspect ratio)
-    let cameraContainerView = UIView()
-    cameraContainerView.translatesAutoresizingMaskIntoConstraints = false
-    cameraContainerView.backgroundColor = .clear
-
-    let borderImageView = UIImageView()
-    borderImageView.translatesAutoresizingMaskIntoConstraints = false
-    if let borderImage = UIImage(named: "Border") {
-      let capInsets = UIEdgeInsets(top: 8, left: 8, bottom: 8, right: 8)
-      borderImageView.image = borderImage.resizableImage(withCapInsets: capInsets, resizingMode: .stretch)
-    }
-    borderImageView.contentMode = .scaleToFill
-    cameraContainerView.addSubview(borderImageView)
-
-    cameraContainerView.addSubview(cameraImageView)
+    cameraImageView.backgroundColor = .lightGray
+    cameraImageView.layer.borderWidth = 2
+    cameraImageView.layer.borderColor = UIColor.black.cgColor
 
     NSLayoutConstraint.activate([
-      borderImageView.topAnchor.constraint(equalTo: cameraContainerView.topAnchor),
-      borderImageView.bottomAnchor.constraint(equalTo: cameraContainerView.bottomAnchor),
-      borderImageView.leadingAnchor.constraint(equalTo: cameraContainerView.leadingAnchor),
-      borderImageView.trailingAnchor.constraint(equalTo: cameraContainerView.trailingAnchor),
-
-      cameraImageView.topAnchor.constraint(equalTo: cameraContainerView.topAnchor, constant: 3),
-      cameraImageView.bottomAnchor.constraint(equalTo: cameraContainerView.bottomAnchor, constant: -3),
-      cameraImageView.leadingAnchor.constraint(equalTo: cameraContainerView.leadingAnchor, constant: 3),
-      cameraImageView.trailingAnchor.constraint(equalTo: cameraContainerView.trailingAnchor, constant: -3),
-
-      cameraContainerView.widthAnchor.constraint(equalTo: cameraContainerView.heightAnchor, multiplier: 4.0 / 3.0)
+      cameraImageView.widthAnchor.constraint(equalTo: cameraImageView.heightAnchor, multiplier: 4.0 / 3.0)
     ])
 
     // 3. Up/Back Directional Controls (140x140)
@@ -187,7 +165,7 @@ final class MainViewController: UIViewController, @preconcurrency PopoverViewDel
     ])
 
     // 4. Horizontal StackView for Top/Middle Controls
-    let topControlsStackView = UIStackView(arrangedSubviews: [leftControlsContainer, cameraContainerView, rightControlsContainer])
+    let topControlsStackView = UIStackView(arrangedSubviews: [leftControlsContainer, cameraImageView, rightControlsContainer])
     topControlsStackView.translatesAutoresizingMaskIntoConstraints = false
     topControlsStackView.axis = .horizontal
     topControlsStackView.alignment = .top
