@@ -220,7 +220,7 @@ class MainViewController: UIViewController, @preconcurrency PopoverViewDelegate,
     
     // PowerSliderViewDelegate
     
-    func powerSliderView(_ view: PowerSliderView!, didChangeValue value: CGFloat) {
+    func powerSliderView(_ view: PowerSliderView?, didChangeValue value: CGFloat) {
        
         let val: CUnsignedChar  = CUnsignedChar(value * 255)
         
