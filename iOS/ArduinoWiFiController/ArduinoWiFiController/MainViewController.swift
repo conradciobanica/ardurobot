@@ -35,12 +35,12 @@ final class MainViewController: UIViewController, @preconcurrency PopoverViewDel
   override func viewDidLoad() {
     super.viewDidLoad()
 
-    self.setupUI()
-    self.loadSavedSettings()
-    self.configureMCConnection()
-    self.startMDNSScanning()
+    setupUI()
+    loadSavedSettings()
+    configureMCConnection()
+    startMDNSScanning()
 
-    self.logBuffer = String()
+    logBuffer = String()
   }
 
   // MARK: - UI Setup in Code (Auto Layout & StackViews)
@@ -58,14 +58,14 @@ final class MainViewController: UIViewController, @preconcurrency PopoverViewDel
     leftBtn.setImage(UIImage(named: "Left"), for: .normal)
     leftBtn.addTarget(self, action: #selector(leftButtonPressed(_:)), for: .touchDown)
     leftBtn.addTarget(self, action: #selector(leftButtonReleased(_:)), for: [.touchUpInside, .touchUpOutside, .touchCancel])
-    self.leftButton = leftBtn
+    leftButton = leftBtn
 
     let rightBtn = UIButton(type: .custom)
     rightBtn.translatesAutoresizingMaskIntoConstraints = false
     rightBtn.setImage(UIImage(named: "Right"), for: .normal)
     rightBtn.addTarget(self, action: #selector(rightButtonPressed(_:)), for: .touchDown)
     rightBtn.addTarget(self, action: #selector(rightButtonReleased(_:)), for: [.touchUpInside, .touchUpOutside, .touchCancel])
-    self.rightButton = rightBtn
+    rightButton = rightBtn
 
     leftControlsContainer.addSubview(leftBtn)
     leftControlsContainer.addSubview(rightBtn)
@@ -104,7 +104,7 @@ final class MainViewController: UIViewController, @preconcurrency PopoverViewDel
     camImageView.backgroundColor = UIColor(red: 38.0 / 255.0, green: 49.0 / 255.0, blue: 65.0 / 255.0, alpha: 1.0)
     camImageView.contentMode = .scaleAspectFit
     cameraContainerView.addSubview(camImageView)
-    self.cameraImageView = camImageView
+    cameraImageView = camImageView
 
     NSLayoutConstraint.activate([
       borderImageView.topAnchor.constraint(equalTo: cameraContainerView.topAnchor),
@@ -130,14 +130,14 @@ final class MainViewController: UIViewController, @preconcurrency PopoverViewDel
     fwdBtn.setImage(UIImage(named: "Up"), for: .normal)
     fwdBtn.addTarget(self, action: #selector(forwardButtonPressed(_:)), for: .touchDown)
     fwdBtn.addTarget(self, action: #selector(forwardButtonReleased(_:)), for: [.touchUpInside, .touchUpOutside, .touchCancel])
-    self.forwardButton = fwdBtn
+    forwardButton = fwdBtn
 
     let backBtn = UIButton(type: .custom)
     backBtn.translatesAutoresizingMaskIntoConstraints = false
     backBtn.setImage(UIImage(named: "Back"), for: .normal)
     backBtn.addTarget(self, action: #selector(backwardButtonPressed(_:)), for: .touchDown)
     backBtn.addTarget(self, action: #selector(backwardButtonReleased(_:)), for: [.touchUpInside, .touchUpOutside, .touchCancel])
-    self.backwardButton = backBtn
+    backwardButton = backBtn
 
     rightControlsContainer.addSubview(fwdBtn)
     rightControlsContainer.addSubview(backBtn)
@@ -181,19 +181,19 @@ final class MainViewController: UIViewController, @preconcurrency PopoverViewDel
     steerBtn.translatesAutoresizingMaskIntoConstraints = false
     steerBtn.setImage(UIImage(named: "Steering"), for: .normal)
     steerBtn.addTarget(self, action: #selector(steeringButtonPressed(_:)), for: .touchUpInside)
-    self.steeringAdjustmentButton = steerBtn
+    steeringAdjustmentButton = steerBtn
 
     let pwrBtn = UIButton(type: .custom)
     pwrBtn.translatesAutoresizingMaskIntoConstraints = false
     pwrBtn.setImage(UIImage(named: "Power"), for: .normal)
     pwrBtn.addTarget(self, action: #selector(enginePowerButtonPressed(_:)), for: .touchUpInside)
-    self.enginePowerAdjustmentButton = pwrBtn
+    enginePowerAdjustmentButton = pwrBtn
 
     let lgsBtn = UIButton(type: .custom)
     lgsBtn.translatesAutoresizingMaskIntoConstraints = false
     lgsBtn.setImage(UIImage(named: "Console"), for: .normal)
     lgsBtn.addTarget(self, action: #selector(logsButtonPressed(_:)), for: .touchUpInside)
-    self.logsButton = lgsBtn
+    logsButton = lgsBtn
 
     NSLayoutConstraint.activate([
       steerBtn.widthAnchor.constraint(equalToConstant: 40),
@@ -235,160 +235,160 @@ final class MainViewController: UIViewController, @preconcurrency PopoverViewDel
   // Forward
 
   @objc private func forwardButtonPressed(_ sender: UIButton) {
-    let command = MCConnectionCommands.forward(self.currentEnginePower).commandValue
-    self.mcConnection?.sendCommand(command)
+    let command = MCConnectionCommands.forward(currentEnginePower).commandValue
+    mcConnection?.sendCommand(command)
   }
 
   @objc private func forwardButtonReleased(_ sender: UIButton) {
     let command = MCConnectionCommands.forward(0).commandValue
-    self.mcConnection?.sendCommand(command)
+    mcConnection?.sendCommand(command)
   }
 
   // Backward
 
   @objc private func backwardButtonPressed(_ sender: UIButton) {
-    let command = MCConnectionCommands.backward(self.currentEnginePower).commandValue
-    self.mcConnection?.sendCommand(command)
+    let command = MCConnectionCommands.backward(currentEnginePower).commandValue
+    mcConnection?.sendCommand(command)
   }
 
   @objc private func backwardButtonReleased(_ sender: UIButton) {
     let command = MCConnectionCommands.backward(0).commandValue
-    self.mcConnection?.sendCommand(command)
+    mcConnection?.sendCommand(command)
   }
 
   // Left
 
   @objc private func leftButtonPressed(_ sender: UIButton) {
     let command = MCConnectionCommands.left(1).commandValue
-    self.mcConnection?.sendCommand(command)
+    mcConnection?.sendCommand(command)
   }
 
   @objc private func leftButtonReleased(_ sender: UIButton) {
     let command = MCConnectionCommands.left(0).commandValue
-    self.mcConnection?.sendCommand(command)
+    mcConnection?.sendCommand(command)
   }
 
   // Right
 
   @objc private func rightButtonPressed(_ sender: UIButton) {
     let command = MCConnectionCommands.right(1).commandValue
-    self.mcConnection?.sendCommand(command)
+    mcConnection?.sendCommand(command)
   }
 
   @objc private func rightButtonReleased(_ sender: UIButton) {
     let command = MCConnectionCommands.right(0).commandValue
-    self.mcConnection?.sendCommand(command)
+    mcConnection?.sendCommand(command)
   }
 
   // Say Hi
 
   @objc private func sayHiButtonPressed(_ sender: UIButton) {
     let command = MCConnectionCommands.sound.commandValue
-    self.mcConnection?.sendCommand(command)
+    mcConnection?.sendCommand(command)
   }
 
   // Bottom button actions
 
   @objc private func steeringButtonPressed(_ sender: UIButton) {
-    let point = sender.convert(CGPoint(x: sender.bounds.midX, y: 0), to: self.view)
+    let point = sender.convert(CGPoint(x: sender.bounds.midX, y: 0), to: view)
 
-    self.steeringAdjustmentPowerView = PowerSliderView()
-    self.steeringAdjustmentPowerView!.delegate = self
+    steeringAdjustmentPowerView = PowerSliderView()
+    steeringAdjustmentPowerView!.delegate = self
 
-    let fltSteeringAdjustment = Float(self.currentSteeringAdjustmentValue)
-    self.steeringAdjustmentPowerView!.slider.value = fltSteeringAdjustment
+    let fltSteeringAdjustment = Float(currentSteeringAdjustmentValue)
+    steeringAdjustmentPowerView!.slider.value = fltSteeringAdjustment
 
-    PopoverView.showPopover(at: point, in: self.view!, withContentView:self.steeringAdjustmentPowerView , delegate: self)
+    PopoverView.showPopover(at: point, in: view!, withContentView: steeringAdjustmentPowerView, delegate: self)
   }
 
   @objc private func enginePowerButtonPressed(_ sender: UIButton) {
-    let point = sender.convert(CGPoint(x: sender.bounds.midX, y: 0), to: self.view)
+    let point = sender.convert(CGPoint(x: sender.bounds.midX, y: 0), to: view)
 
-    self.enginePowerView = PowerSliderView()
-    self.enginePowerView!.delegate = self
+    enginePowerView = PowerSliderView()
+    enginePowerView!.delegate = self
 
-    let fltEnginePower = Float(self.currentEnginePower)
-    self.enginePowerView!.slider.value = fltEnginePower / 255.0
+    let fltEnginePower = Float(currentEnginePower)
+    enginePowerView!.slider.value = fltEnginePower / 255.0
 
-    PopoverView.showPopover(at: point, in: self.view!, withContentView:self.enginePowerView , delegate: self)
+    PopoverView.showPopover(at: point, in: view!, withContentView: enginePowerView, delegate: self)
   }
 
   @objc private func logsButtonPressed(_ sender: UIButton) {
-    let point = sender.convert(CGPoint(x: sender.bounds.midX, y: 0), to: self.view)
+    let point = sender.convert(CGPoint(x: sender.bounds.midX, y: 0), to: view)
 
-    self.logsView = LogsView()
-    self.logsView!.logsTextView.text = self.logBuffer
+    logsView = LogsView()
+    logsView!.logsTextView.text = logBuffer
 
-    PopoverView.showPopover(at: point, in: self.view, withContentView:self.logsView, delegate: self)
+    PopoverView.showPopover(at: point, in: view, withContentView: logsView, delegate: self)
   }
 
   // Logs
 
   private func logMessage(_ message: String) {
     // TODO: Optimise this
-    self.logBuffer! += message
-    self.logsView?.logsTextView.text = self.logBuffer
+    logBuffer! += message
+    logsView?.logsTextView.text = logBuffer
   }
 
   // Connection handling
 
   private func configureMCConnection() {
 
-    if (self.mcConnection != nil) {
+    if mcConnection != nil {
       return
     }
 
-    self.mcConnection = MCConnection()
-    self.mcConnection!.delegate = self
+    mcConnection = MCConnection()
+    mcConnection!.delegate = self
 
-    self.mcConnection!.connect()
+    mcConnection!.connect()
   }
 
   private func disconnectMCConnection() {
-    self.mcConnection!.disconnect()
+    mcConnection!.disconnect()
   }
 
   // MCConnectionDelegate
 
   func mcConnection(_ sender: MCConnection, didDisconnectWithError error: (any Error)?) {
     let errorMessage = "Controller error: " + (error?.localizedDescription ?? "Unknown error")
-    self.logMessage(errorMessage)
+    logMessage(errorMessage)
   }
 
   func mcConnectionDelegateDidConnect(_ sender: MCConnection) {
-    self.logMessage("Controller connected!")
-    self.powerSliderView(self.enginePowerView, didChangeValue: 0.5)
+    logMessage("Controller connected!")
+    powerSliderView(enginePowerView, didChangeValue: 0.5)
   }
 
   // Camera connection
 
   private func startMDNSScanning() {
 
-    if (self.cameraConnection != nil) {
+    if cameraConnection != nil {
       return
     }
 
-    self.cameraConnection = CameraConnection()
-    self.cameraConnection!.delegate = self
+    cameraConnection = CameraConnection()
+    cameraConnection!.delegate = self
 
-    self.cameraConnection!.startScanningForCamera()
+    cameraConnection!.startScanningForCamera()
   }
 
   // CameraConnectionDelegate
 
   func cameraConnection(_ cameraConnection: CameraConnection, didFailToConnectWithError error: (any Error)?) {
-    self.logMessage(error?.localizedDescription ?? "Unknown error")
+    logMessage(error?.localizedDescription ?? "Unknown error")
   }
 
   func cameraConnection(_ cameraConnection: CameraConnection, didReceiveFrame frame: UIImage?) {
-    if (self.cameraImageView!.image != nil) {
-      self.logMessage("Connected to camera.")
+    if cameraImageView!.image != nil {
+      logMessage("Connected to camera.")
     }
-    self.cameraImageView!.image = frame
+    cameraImageView!.image = frame
   }
 
   func cameraConnectionDidFindCamera(_ cameraConnection: CameraConnection) {
-    self.logMessage("Connecting to camera...")
+    logMessage("Connecting to camera...")
   }
 
 
@@ -404,18 +404,18 @@ final class MainViewController: UIViewController, @preconcurrency PopoverViewDel
 
     let val: CUnsignedChar  = CUnsignedChar(value * 255)
 
-    if view === self.steeringAdjustmentPowerView {
-      self.savePowerAdjustment(Float(value))
+    if view === steeringAdjustmentPowerView {
+      savePowerAdjustment(Float(value))
 
-      self.currentSteeringAdjustmentValue = Float(value)
+      currentSteeringAdjustmentValue = Float(value)
       let command = MCConnectionCommands.power(val).commandValue
-      self.mcConnection!.sendCommand(command)
+      mcConnection!.sendCommand(command)
     }
-    else if view === self.enginePowerView {
+    else if view === enginePowerView {
 
-      self.currentEnginePower = val
+      currentEnginePower = val
       let command = MCConnectionCommands.power(val).commandValue
-      self.mcConnection!.sendCommand(command)
+      mcConnection!.sendCommand(command)
     }
   }
 
@@ -438,10 +438,10 @@ final class MainViewController: UIViewController, @preconcurrency PopoverViewDel
   }
 
   private func loadSavedSettings() {
-    var powerAdjustment = self.loadSavedPowerAdjustment()
+    var powerAdjustment = loadSavedPowerAdjustment()
     if powerAdjustment == 0 {
       powerAdjustment = 0.5
     }
-    self.currentSteeringAdjustmentValue = Float(powerAdjustment)
+    currentSteeringAdjustmentValue = Float(powerAdjustment)
   }
 }

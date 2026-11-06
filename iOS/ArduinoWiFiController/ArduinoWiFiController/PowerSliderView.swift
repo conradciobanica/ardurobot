@@ -50,6 +50,6 @@ final class PowerSliderView: UIView {
   }
 
   @objc private func sliderValueChanged(_ sender: UISlider) {
-    self.delegate?.powerSliderView(self, didChangeValue: CGFloat(self.slider.value))
+    delegate?.powerSliderView(self, didChangeValue: CGFloat(slider.value))
   }
 }

@@ -32,13 +32,13 @@ final class CameraConnection: NSObject, NetServiceBrowserDelegate, NetServiceDel
   private var cameraImageData = Data()
 
   func startScanningForCamera() {
-    if self.netServiceBrowser == nil {
+    if netServiceBrowser == nil {
       let browser = NetServiceBrowser()
       browser.delegate = self
-      self.netServiceBrowser = browser
+      netServiceBrowser = browser
     }
 
-    self.netServiceBrowser?.searchForServices(
+    netServiceBrowser?.searchForServices(
       ofType: Self.searchedCameraDeviceServiceType,
       inDomain: Self.searchedCameraDeviceDomain
     )
@@ -47,16 +47,16 @@ final class CameraConnection: NSObject, NetServiceBrowserDelegate, NetServiceDel
   // MARK: - NetServiceBrowserDelegate
 
   func netServiceBrowser(_ browser: NetServiceBrowser, didNotSearch errorDict: [String: NSNumber]) {
-    let error = self.connectionError(withMessage: "Search for camera did not happen.")
-    self.delegate?.cameraConnection(self, didFailToConnectWithError: error)
+    let error = connectionError(withMessage: "Search for camera did not happen.")
+    delegate?.cameraConnection(self, didFailToConnectWithError: error)
   }
 
   func netServiceBrowser(_ browser: NetServiceBrowser, didFind service: NetService, moreComing: Bool) {
     if service.name.contains(Self.searchedCameraDeviceName) {
-      self.delegate?.cameraConnectionDidFindCamera(self)
+      delegate?.cameraConnectionDidFindCamera(self)
 
       browser.stop()
-      self.cameraNetService = service
+      cameraNetService = service
       service.delegate = self
       service.resolve(withTimeout: Self.resolveCameraServiceTimeout)
     }
@@ -73,9 +73,9 @@ final class CameraConnection: NSObject, NetServiceBrowserDelegate, NetServiceDel
   // MARK: - NetServiceDelegate
 
   func netService(_ sender: NetService, didNotResolve errorDict: [String: NSNumber]) {
-    let error = self.connectionError(withMessage: "Unable to resolve service for camera.")
-    self.delegate?.cameraConnection(self, didFailToConnectWithError: error)
-    self.startScanningForCamera()
+    let error = connectionError(withMessage: "Unable to resolve service for camera.")
+    delegate?.cameraConnection(self, didFailToConnectWithError: error)
+    startScanningForCamera()
   }
 
   func netServiceDidResolveAddress(_ sender: NetService) {
@@ -92,40 +92,40 @@ final class CameraConnection: NSObject, NetServiceBrowserDelegate, NetServiceDel
       request.setValue(authValue, forHTTPHeaderField: "Authorization")
     }
 
-    self.cameraImageData = Data()
+    cameraImageData = Data()
 
     let configuration = URLSessionConfiguration.ephemeral
     configuration.timeoutIntervalForRequest = 20
-    self.cameraURLSession = URLSession(configuration: configuration, delegate: self, delegateQueue: .main)
+    cameraURLSession = URLSession(configuration: configuration, delegate: self, delegateQueue: .main)
 
-    let task = self.cameraURLSession?.dataTask(with: request)
+    let task = cameraURLSession?.dataTask(with: request)
     task?.resume()
   }
 
   // MARK: - URLSessionDataDelegate
 
   func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data) {
-    self.cameraImageData.append(data)
+    cameraImageData.append(data)
 
-    if let range = self.cameraImageData.range(of: Self.endFrameMarker) {
+    if let range = cameraImageData.range(of: Self.endFrameMarker) {
       let endLocation = range.upperBound
-      let imageData = self.cameraImageData.subdata(in: 0..<endLocation)
+      let imageData = cameraImageData.subdata(in: 0..<endLocation)
 
       if let frame = UIImage(data: imageData) {
-        self.delegate?.cameraConnection(self, didReceiveFrame: frame)
+        delegate?.cameraConnection(self, didReceiveFrame: frame)
       }
 
-      self.cameraImageData = self.cameraImageData.subdata(in: endLocation..<self.cameraImageData.count)
+      cameraImageData = cameraImageData.subdata(in: endLocation..<cameraImageData.count)
     }
   }
 
   func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: (any Error)?) {
     if let error {
-      self.delegate?.cameraConnection(self, didFailToConnectWithError: error)
+      delegate?.cameraConnection(self, didFailToConnectWithError: error)
     }
 
     // Restart scanning for camera
-    self.startScanningForCamera()
+    startScanningForCamera()
   }
 
   // MARK: - Error Helper
