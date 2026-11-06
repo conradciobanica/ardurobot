@@ -100,7 +100,7 @@ class MainViewController: UIViewController, @preconcurrency PopoverViewDelegate,
         let y = self.steeringAdjustmentButton!.frame.origin.y + self.steeringAdjustmentButton!.superview!.frame.origin.y
         let point = CGPoint(x:x, y:y)
         
-        self.steeringAdjustmentPowerView = (Bundle.main.loadNibNamed("PowerSliderView", owner: self, options:nil)?.last) as? PowerSliderView
+        self.steeringAdjustmentPowerView = PowerSliderView()
         self.steeringAdjustmentPowerView!.delegate = self
         
         let fltSteeringAdjustment = Float(self.currentSteeringAdjustmentValue!)
@@ -115,7 +115,7 @@ class MainViewController: UIViewController, @preconcurrency PopoverViewDelegate,
         let y = self.enginePowerAdjustmentButton!.frame.origin.y + self.enginePowerAdjustmentButton!.superview!.frame.origin.y
         let point = CGPoint(x:x, y:y)
         
-        self.enginePowerView = (Bundle.main.loadNibNamed("PowerSliderView", owner: self, options:nil)?.last) as? PowerSliderView
+        self.enginePowerView = PowerSliderView()
         self.enginePowerView!.delegate = self
         
         if self.currentEnginePower != nil {
@@ -135,7 +135,7 @@ class MainViewController: UIViewController, @preconcurrency PopoverViewDelegate,
         let y = self.logsButton!.frame.origin.y + self.logsButton!.superview!.frame.origin.y
         let point = CGPoint(x:x, y:y)
         
-        self.logsView = (Bundle.main.loadNibNamed("LogsView", owner: self, options:nil)?.last) as? LogsView
+        self.logsView = LogsView()
         self.logsView!.logsTextView.text = self.logBuffer
         
         PopoverView.showPopover(at: point, in: self.view, withContentView:self.logsView, delegate: self)
@@ -146,7 +146,7 @@ class MainViewController: UIViewController, @preconcurrency PopoverViewDelegate,
     private func logMessage(_ message: String) {
         // TODO: Optimise this
         self.logBuffer! += message
-        self.logsView?.logsTextView!.text = self.logBuffer
+        self.logsView?.logsTextView.text = self.logBuffer
     }
     
     // Connection handling

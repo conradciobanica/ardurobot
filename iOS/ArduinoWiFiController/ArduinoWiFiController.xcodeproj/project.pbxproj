@@ -19,11 +19,9 @@
 		9508933C1BC8662F00339217 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9508933B1BC8662F00339217 /* MainViewController.swift */; };
 		95228A47309DF59E00E7159C /* PowerSliderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95228A46309DF59E00E7159C /* PowerSliderView.swift */; };
 		95228A49309DF5A100E7159C /* LogsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95228A48309DF5A100E7159C /* LogsView.swift */; };
-		9547E2D91B6378C900EE5691 /* LogsView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9547E2D81B6378C900EE5691 /* LogsView.xib */; };
 		95228A4B309DF67A00E7159C /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95228A4A309DF67A00E7159C /* AppDelegate.swift */; };
 		95228A4D309DF67E00E7159C /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95228A4C309DF67E00E7159C /* SceneDelegate.swift */; };
 		9554AC281B2CA86F00A90D8C /* PopoverView.m in Sources */ = {isa = PBXBuildFile; fileRef = 9554AC251B2CA86F00A90D8C /* PopoverView.m */; };
-		9554AC2E1B2CAB2900A90D8C /* PowerSliderView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9554AC2D1B2CAB2900A90D8C /* PowerSliderView.xib */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -50,14 +48,12 @@
 		9508933B1BC8662F00339217 /* MainViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
 		95228A46309DF59E00E7159C /* PowerSliderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerSliderView.swift; sourceTree = "<group>"; };
 		95228A48309DF5A100E7159C /* LogsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogsView.swift; sourceTree = "<group>"; };
-		9547E2D81B6378C900EE5691 /* LogsView.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = LogsView.xib; sourceTree = "<group>"; };
 		95228A4A309DF67A00E7159C /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		95228A4C309DF67E00E7159C /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		9554AC241B2CA86F00A90D8C /* PopoverView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PopoverView.h; sourceTree = "<group>"; };
 		9554AC251B2CA86F00A90D8C /* PopoverView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PopoverView.m; sourceTree = "<group>"; };
 		9554AC261B2CA86F00A90D8C /* PopoverView_Configuration.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PopoverView_Configuration.h; sourceTree = "<group>"; };
 		9554AC271B2CA86F00A90D8C /* PopoverViewCompatibility.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PopoverViewCompatibility.h; sourceTree = "<group>"; };
-		9554AC2D1B2CAB2900A90D8C /* PowerSliderView.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = PowerSliderView.xib; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -212,8 +208,6 @@
 		9554AC291B2CAADB00A90D8C /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				9547E2D81B6378C900EE5691 /* LogsView.xib */,
-				9554AC2D1B2CAB2900A90D8C /* PowerSliderView.xib */,
 				95228A46309DF59E00E7159C /* PowerSliderView.swift */,
 				95228A48309DF5A100E7159C /* LogsView.swift */,
 			);
@@ -280,8 +274,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				9547E2D91B6378C900EE5691 /* LogsView.xib in Resources */,
-				9554AC2E1B2CAB2900A90D8C /* PowerSliderView.xib in Resources */,
 				7909EA021AB46C08009FA383 /* Main.storyboard in Resources */,
 				7909EA071AB46C08009FA383 /* LaunchScreen.xib in Resources */,
 				7909EA041AB46C08009FA383 /* Images.xcassets in Resources */,
