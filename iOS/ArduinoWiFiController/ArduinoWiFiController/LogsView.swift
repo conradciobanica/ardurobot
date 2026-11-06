@@ -7,7 +7,7 @@
 
 import UIKit
 
-class LogsView: UIView {
+final class LogsView: UIView {
 
   let logsTextView: UITextView = {
     let textView = UITextView()

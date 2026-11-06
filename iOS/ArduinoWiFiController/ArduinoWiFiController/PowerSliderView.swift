@@ -7,12 +7,11 @@
 
 import UIKit
 
-@objc protocol PowerSliderViewDelegate: AnyObject {
+protocol PowerSliderViewDelegate: AnyObject {
   func powerSliderView(_ view: PowerSliderView?, didChangeValue value: CGFloat)
 }
 
-@objc(PowerSliderView)
-class PowerSliderView: UIView {
+final class PowerSliderView: UIView {
 
   let slider: UISlider = {
     let slider = UISlider()
