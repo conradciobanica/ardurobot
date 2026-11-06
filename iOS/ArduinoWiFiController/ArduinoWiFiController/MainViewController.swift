@@ -235,55 +235,55 @@ final class MainViewController: UIViewController, @preconcurrency PopoverViewDel
   // Forward
 
   @objc private func forwardButtonPressed(_ sender: UIButton) {
-    let command = MCConnectionCommands.forwardCommand(withValue: self.currentEnginePower)
+    let command = MCConnectionCommands.forward(self.currentEnginePower).commandValue
     self.mcConnection?.sendCommand(command)
   }
 
   @objc private func forwardButtonReleased(_ sender: UIButton) {
-    let command = MCConnectionCommands.forwardCommand(withValue: 0)
+    let command = MCConnectionCommands.forward(0).commandValue
     self.mcConnection?.sendCommand(command)
   }
 
   // Backward
 
   @objc private func backwardButtonPressed(_ sender: UIButton) {
-    let command = MCConnectionCommands.backwardCommand(withValue: self.currentEnginePower)
+    let command = MCConnectionCommands.backward(self.currentEnginePower).commandValue
     self.mcConnection?.sendCommand(command)
   }
 
   @objc private func backwardButtonReleased(_ sender: UIButton) {
-    let command = MCConnectionCommands.backwardCommand(withValue: 0)
+    let command = MCConnectionCommands.backward(0).commandValue
     self.mcConnection?.sendCommand(command)
   }
 
   // Left
 
   @objc private func leftButtonPressed(_ sender: UIButton) {
-    let command = MCConnectionCommands.leftCommand(withValue: 1)
+    let command = MCConnectionCommands.left(1).commandValue
     self.mcConnection?.sendCommand(command)
   }
 
   @objc private func leftButtonReleased(_ sender: UIButton) {
-    let command = MCConnectionCommands.leftCommand(withValue: 0)
+    let command = MCConnectionCommands.left(0).commandValue
     self.mcConnection?.sendCommand(command)
   }
 
   // Right
 
   @objc private func rightButtonPressed(_ sender: UIButton) {
-    let command = MCConnectionCommands.rightCommand(withValue: 1)
+    let command = MCConnectionCommands.right(1).commandValue
     self.mcConnection?.sendCommand(command)
   }
 
   @objc private func rightButtonReleased(_ sender: UIButton) {
-    let command = MCConnectionCommands.rightCommand(withValue: 0)
+    let command = MCConnectionCommands.right(0).commandValue
     self.mcConnection?.sendCommand(command)
   }
 
   // Say Hi
 
   @objc private func sayHiButtonPressed(_ sender: UIButton) {
-    let command = MCConnectionCommands.soundCommand()
+    let command = MCConnectionCommands.sound.commandValue
     self.mcConnection?.sendCommand(command)
   }
 
@@ -408,13 +408,13 @@ final class MainViewController: UIViewController, @preconcurrency PopoverViewDel
       self.savePowerAdjustment(Float(value))
 
       self.currentSteeringAdjustmentValue = Float(value)
-      let command = MCConnectionCommands.powerCommand(withValue: val)
+      let command = MCConnectionCommands.power(val).commandValue
       self.mcConnection!.sendCommand(command)
     }
     else if view === self.enginePowerView {
 
       self.currentEnginePower = val
-      let command = MCConnectionCommands.powerCommand(withValue: val)
+      let command = MCConnectionCommands.power(val).commandValue
       self.mcConnection!.sendCommand(command)
     }
   }
