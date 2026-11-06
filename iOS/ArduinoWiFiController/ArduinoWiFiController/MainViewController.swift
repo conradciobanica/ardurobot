@@ -355,12 +355,12 @@ class MainViewController: UIViewController, @preconcurrency PopoverViewDelegate,
     
     // MCConnectionDelegate
     
-    func mcConnection(_ sender: MCConnection!, didDisconnectWithError error: Error!) {
-        let errorMessage = "Controller error: " + error.localizedDescription
+    func mcConnection(_ sender: MCConnection, didDisconnectWithError error: (any Error)?) {
+        let errorMessage = "Controller error: " + (error?.localizedDescription ?? "Unknown error")
         self.logMessage(errorMessage)
     }
     
-    func mcConnectionDelegateDidConnect(_ sender: MCConnection!) {
+    func mcConnectionDelegateDidConnect(_ sender: MCConnection) {
         self.logMessage("Controller connected!")
         self.powerSliderView(self.enginePowerView, didChangeValue: 0.5)
     }
@@ -379,21 +379,20 @@ class MainViewController: UIViewController, @preconcurrency PopoverViewDelegate,
         self.cameraConnection!.startScanningForCamera()
     }
     
-    
     // CameraConnectionDelegate
     
-    func cameraConnection(_ cameraConnection: CameraConnection!, didFailToConnectWithError error: Error!) {
-        self.logMessage(error.localizedDescription)
+    func cameraConnection(_ cameraConnection: CameraConnection, didFailToConnectWithError error: (any Error)?) {
+        self.logMessage(error?.localizedDescription ?? "Unknown error")
     }
     
-    func cameraConnection(_ cameraConnection: CameraConnection!, didReceiveFrame frame: UIImage!) {
+    func cameraConnection(_ cameraConnection: CameraConnection, didReceiveFrame frame: UIImage?) {
         if (self.cameraImageView!.image != nil) {
             self.logMessage("Connected to camera.")
         }
         self.cameraImageView!.image = frame
     }
     
-    func cameraConnectionDidFindCamera(_ cameraConnection: CameraConnection!) {
+    func cameraConnectionDidFindCamera(_ cameraConnection: CameraConnection) {
         self.logMessage("Connecting to camera...")
     }
     
