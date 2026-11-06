@@ -1,0 +1,10 @@
+# Xcode
+## User settings
+xcuserdata/
+
+## Build generated
+build/
+DerivedData/
+
+## OS generated
+.DS_Store
