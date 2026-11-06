@@ -1,0 +1,485 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		7909E9F91AB46C08009FA383 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 7909E9F81AB46C08009FA383 /* main.m */; };
+		7909E9FC1AB46C08009FA383 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 7909E9FB1AB46C08009FA383 /* AppDelegate.m */; };
+		7909E9FF1AB46C08009FA383 /* ViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 7909E9FE1AB46C08009FA383 /* ViewController.m */; };
+		7909EA021AB46C08009FA383 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 7909EA001AB46C08009FA383 /* Main.storyboard */; };
+		7909EA041AB46C08009FA383 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7909EA031AB46C08009FA383 /* Images.xcassets */; };
+		7909EA071AB46C08009FA383 /* LaunchScreen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 7909EA051AB46C08009FA383 /* LaunchScreen.xib */; };
+		7909EC961AB479F7009FA383 /* GCDAsyncSocket.m in Sources */ = {isa = PBXBuildFile; fileRef = 7909EC931AB479F7009FA383 /* GCDAsyncSocket.m */; };
+		7909EC981AB479F7009FA383 /* GCDAsyncUdpSocket.m in Sources */ = {isa = PBXBuildFile; fileRef = 7909EC951AB479F7009FA383 /* GCDAsyncUdpSocket.m */; };
+		796AD8F21AFE073F00402F8E /* MCConnection.m in Sources */ = {isa = PBXBuildFile; fileRef = 796AD8F11AFE073F00402F8E /* MCConnection.m */; };
+		796AD8F51AFE076000402F8E /* CameraConnection.m in Sources */ = {isa = PBXBuildFile; fileRef = 796AD8F41AFE076000402F8E /* CameraConnection.m */; };
+		796AD8F81AFE0AD500402F8E /* MCConnectionCommands.m in Sources */ = {isa = PBXBuildFile; fileRef = 796AD8F71AFE0AD500402F8E /* MCConnectionCommands.m */; };
+		796AD8FF1AFE220700402F8E /* MBProgressHUD.m in Sources */ = {isa = PBXBuildFile; fileRef = 796AD8FE1AFE220700402F8E /* MBProgressHUD.m */; };
+		9508933C1BC8662F00339217 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9508933B1BC8662F00339217 /* MainViewController.swift */; settings = {ASSET_TAGS = (); }; };
+		9547E2D71B6378B800EE5691 /* LogsView.m in Sources */ = {isa = PBXBuildFile; fileRef = 9547E2D61B6378B800EE5691 /* LogsView.m */; };
+		9547E2D91B6378C900EE5691 /* LogsView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9547E2D81B6378C900EE5691 /* LogsView.xib */; };
+		9554AC281B2CA86F00A90D8C /* PopoverView.m in Sources */ = {isa = PBXBuildFile; fileRef = 9554AC251B2CA86F00A90D8C /* PopoverView.m */; };
+		9554AC2C1B2CAB1000A90D8C /* PowerSliderView.m in Sources */ = {isa = PBXBuildFile; fileRef = 9554AC2B1B2CAB1000A90D8C /* PowerSliderView.m */; };
+		9554AC2E1B2CAB2900A90D8C /* PowerSliderView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9554AC2D1B2CAB2900A90D8C /* PowerSliderView.xib */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		7909E9F31AB46C08009FA383 /* Robot.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Robot.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7909E9F71AB46C08009FA383 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		7909E9F81AB46C08009FA383 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		7909E9FA1AB46C08009FA383 /* AppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
+		7909E9FB1AB46C08009FA383 /* AppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AppDelegate.m; sourceTree = "<group>"; };
+		7909E9FD1AB46C08009FA383 /* ViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ViewController.h; sourceTree = "<group>"; };
+		7909E9FE1AB46C08009FA383 /* ViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ViewController.m; sourceTree = "<group>"; };
+		7909EA011AB46C08009FA383 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		7909EA031AB46C08009FA383 /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = ArduinoWiFiController/Images.xcassets; sourceTree = "<group>"; };
+		7909EA061AB46C08009FA383 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/LaunchScreen.xib; sourceTree = "<group>"; };
+		7909EA111AB46C08009FA383 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		7909EA121AB46C08009FA383 /* ArduinoWiFiControllerTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ArduinoWiFiControllerTests.m; sourceTree = "<group>"; };
+		7909EC921AB479F7009FA383 /* GCDAsyncSocket.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = GCDAsyncSocket.h; path = CocoaAsyncSocket/GCD/GCDAsyncSocket.h; sourceTree = "<group>"; };
+		7909EC931AB479F7009FA383 /* GCDAsyncSocket.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = GCDAsyncSocket.m; path = CocoaAsyncSocket/GCD/GCDAsyncSocket.m; sourceTree = "<group>"; };
+		7909EC941AB479F7009FA383 /* GCDAsyncUdpSocket.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = GCDAsyncUdpSocket.h; path = CocoaAsyncSocket/GCD/GCDAsyncUdpSocket.h; sourceTree = "<group>"; };
+		7909EC951AB479F7009FA383 /* GCDAsyncUdpSocket.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = GCDAsyncUdpSocket.m; path = CocoaAsyncSocket/GCD/GCDAsyncUdpSocket.m; sourceTree = "<group>"; };
+		796AD8F01AFE073F00402F8E /* MCConnection.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MCConnection.h; sourceTree = "<group>"; };
+		796AD8F11AFE073F00402F8E /* MCConnection.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MCConnection.m; sourceTree = "<group>"; };
+		796AD8F31AFE076000402F8E /* CameraConnection.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CameraConnection.h; sourceTree = "<group>"; };
+		796AD8F41AFE076000402F8E /* CameraConnection.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CameraConnection.m; sourceTree = "<group>"; };
+		796AD8F61AFE0AD500402F8E /* MCConnectionCommands.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MCConnectionCommands.h; sourceTree = "<group>"; };
+		796AD8F71AFE0AD500402F8E /* MCConnectionCommands.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MCConnectionCommands.m; sourceTree = "<group>"; };
+		796AD8FD1AFE220700402F8E /* MBProgressHUD.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = MBProgressHUD.h; path = MBProgressHUD/MBProgressHUD.h; sourceTree = "<group>"; };
+		796AD8FE1AFE220700402F8E /* MBProgressHUD.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = MBProgressHUD.m; path = MBProgressHUD/MBProgressHUD.m; sourceTree = "<group>"; };
+		950893391BC8662E00339217 /* ArduinoWiFiController-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "ArduinoWiFiController-Bridging-Header.h"; sourceTree = "<group>"; };
+		9508933B1BC8662F00339217 /* MainViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
+		9547E2D51B6378B800EE5691 /* LogsView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LogsView.h; sourceTree = "<group>"; };
+		9547E2D61B6378B800EE5691 /* LogsView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LogsView.m; sourceTree = "<group>"; };
+		9547E2D81B6378C900EE5691 /* LogsView.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = LogsView.xib; sourceTree = "<group>"; };
+		9554AC241B2CA86F00A90D8C /* PopoverView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PopoverView.h; sourceTree = "<group>"; };
+		9554AC251B2CA86F00A90D8C /* PopoverView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PopoverView.m; sourceTree = "<group>"; };
+		9554AC261B2CA86F00A90D8C /* PopoverView_Configuration.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PopoverView_Configuration.h; sourceTree = "<group>"; };
+		9554AC271B2CA86F00A90D8C /* PopoverViewCompatibility.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PopoverViewCompatibility.h; sourceTree = "<group>"; };
+		9554AC2A1B2CAB1000A90D8C /* PowerSliderView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PowerSliderView.h; sourceTree = "<group>"; };
+		9554AC2B1B2CAB1000A90D8C /* PowerSliderView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PowerSliderView.m; sourceTree = "<group>"; };
+		9554AC2D1B2CAB2900A90D8C /* PowerSliderView.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = PowerSliderView.xib; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		7909E9F01AB46C08009FA383 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		7909E9EA1AB46C08009FA383 = {
+			isa = PBXGroup;
+			children = (
+				79F60C381AB62239009FC6E8 /* Assets */,
+				7909EA1C1AB46C9B009FA383 /* Libraries */,
+				7909E9F51AB46C08009FA383 /* ArduinoWiFiController */,
+				7909EA0F1AB46C08009FA383 /* ArduinoWiFiControllerTests */,
+				7909E9F41AB46C08009FA383 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		7909E9F41AB46C08009FA383 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				7909E9F31AB46C08009FA383 /* Robot.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		7909E9F51AB46C08009FA383 /* ArduinoWiFiController */ = {
+			isa = PBXGroup;
+			children = (
+				950893401BC86D4700339217 /* Swift */,
+				9554AC291B2CAADB00A90D8C /* Views */,
+				796AD8EF1AFE070400402F8E /* Connection */,
+				7909E9FA1AB46C08009FA383 /* AppDelegate.h */,
+				7909E9FB1AB46C08009FA383 /* AppDelegate.m */,
+				7909E9FD1AB46C08009FA383 /* ViewController.h */,
+				7909E9FE1AB46C08009FA383 /* ViewController.m */,
+				7909EA001AB46C08009FA383 /* Main.storyboard */,
+				7909EA051AB46C08009FA383 /* LaunchScreen.xib */,
+				7909E9F61AB46C08009FA383 /* Supporting Files */,
+			);
+			path = ArduinoWiFiController;
+			sourceTree = "<group>";
+		};
+		7909E9F61AB46C08009FA383 /* Supporting Files */ = {
+			isa = PBXGroup;
+			children = (
+				7909E9F71AB46C08009FA383 /* Info.plist */,
+				7909E9F81AB46C08009FA383 /* main.m */,
+			);
+			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
+		7909EA0F1AB46C08009FA383 /* ArduinoWiFiControllerTests */ = {
+			isa = PBXGroup;
+			children = (
+				7909EA121AB46C08009FA383 /* ArduinoWiFiControllerTests.m */,
+				7909EA101AB46C08009FA383 /* Supporting Files */,
+			);
+			path = ArduinoWiFiControllerTests;
+			sourceTree = "<group>";
+		};
+		7909EA101AB46C08009FA383 /* Supporting Files */ = {
+			isa = PBXGroup;
+			children = (
+				7909EA111AB46C08009FA383 /* Info.plist */,
+			);
+			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
+		7909EA1C1AB46C9B009FA383 /* Libraries */ = {
+			isa = PBXGroup;
+			children = (
+				9554AC231B2CA86F00A90D8C /* PopoverView */,
+				7909EC9A1AB47A00009FA383 /* CocoaAsyncSocket */,
+				796AD8FC1AFE21E600402F8E /* MBProgressHUD */,
+			);
+			name = Libraries;
+			sourceTree = "<group>";
+		};
+		7909EC9A1AB47A00009FA383 /* CocoaAsyncSocket */ = {
+			isa = PBXGroup;
+			children = (
+				7909EC921AB479F7009FA383 /* GCDAsyncSocket.h */,
+				7909EC931AB479F7009FA383 /* GCDAsyncSocket.m */,
+				7909EC941AB479F7009FA383 /* GCDAsyncUdpSocket.h */,
+				7909EC951AB479F7009FA383 /* GCDAsyncUdpSocket.m */,
+			);
+			name = CocoaAsyncSocket;
+			sourceTree = "<group>";
+		};
+		796AD8EF1AFE070400402F8E /* Connection */ = {
+			isa = PBXGroup;
+			children = (
+				796AD8F31AFE076000402F8E /* CameraConnection.h */,
+				796AD8F41AFE076000402F8E /* CameraConnection.m */,
+				796AD8F01AFE073F00402F8E /* MCConnection.h */,
+				796AD8F11AFE073F00402F8E /* MCConnection.m */,
+				796AD8F61AFE0AD500402F8E /* MCConnectionCommands.h */,
+				796AD8F71AFE0AD500402F8E /* MCConnectionCommands.m */,
+			);
+			name = Connection;
+			sourceTree = "<group>";
+		};
+		796AD8FC1AFE21E600402F8E /* MBProgressHUD */ = {
+			isa = PBXGroup;
+			children = (
+				796AD8FD1AFE220700402F8E /* MBProgressHUD.h */,
+				796AD8FE1AFE220700402F8E /* MBProgressHUD.m */,
+			);
+			name = MBProgressHUD;
+			sourceTree = "<group>";
+		};
+		79F60C381AB62239009FC6E8 /* Assets */ = {
+			isa = PBXGroup;
+			children = (
+				7909EA031AB46C08009FA383 /* Images.xcassets */,
+			);
+			name = Assets;
+			sourceTree = "<group>";
+		};
+		9508933E1BC8665D00339217 /* Bridge */ = {
+			isa = PBXGroup;
+			children = (
+				950893391BC8662E00339217 /* ArduinoWiFiController-Bridging-Header.h */,
+			);
+			name = Bridge;
+			sourceTree = "<group>";
+		};
+		950893401BC86D4700339217 /* Swift */ = {
+			isa = PBXGroup;
+			children = (
+				9508933E1BC8665D00339217 /* Bridge */,
+				9508933B1BC8662F00339217 /* MainViewController.swift */,
+			);
+			name = Swift;
+			sourceTree = "<group>";
+		};
+		9554AC231B2CA86F00A90D8C /* PopoverView */ = {
+			isa = PBXGroup;
+			children = (
+				9554AC241B2CA86F00A90D8C /* PopoverView.h */,
+				9554AC251B2CA86F00A90D8C /* PopoverView.m */,
+				9554AC261B2CA86F00A90D8C /* PopoverView_Configuration.h */,
+				9554AC271B2CA86F00A90D8C /* PopoverViewCompatibility.h */,
+			);
+			path = PopoverView;
+			sourceTree = "<group>";
+		};
+		9554AC291B2CAADB00A90D8C /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				9547E2D51B6378B800EE5691 /* LogsView.h */,
+				9547E2D61B6378B800EE5691 /* LogsView.m */,
+				9547E2D81B6378C900EE5691 /* LogsView.xib */,
+				9554AC2A1B2CAB1000A90D8C /* PowerSliderView.h */,
+				9554AC2B1B2CAB1000A90D8C /* PowerSliderView.m */,
+				9554AC2D1B2CAB2900A90D8C /* PowerSliderView.xib */,
+			);
+			name = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		7909E9F21AB46C08009FA383 /* ArduinoWiFiController */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7909EA161AB46C08009FA383 /* Build configuration list for PBXNativeTarget "ArduinoWiFiController" */;
+			buildPhases = (
+				7909E9EF1AB46C08009FA383 /* Sources */,
+				7909E9F01AB46C08009FA383 /* Frameworks */,
+				7909E9F11AB46C08009FA383 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ArduinoWiFiController;
+			productName = ArduinoWiFiController;
+			productReference = 7909E9F31AB46C08009FA383 /* Robot.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		7909E9EB1AB46C08009FA383 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 0700;
+				LastUpgradeCheck = 0700;
+				ORGANIZATIONNAME = "Conrad Ciobanica";
+				TargetAttributes = {
+					7909E9F21AB46C08009FA383 = {
+						CreatedOnToolsVersion = 6.1.1;
+						DevelopmentTeam = M6422D4DZJ;
+					};
+				};
+			};
+			buildConfigurationList = 7909E9EE1AB46C08009FA383 /* Build configuration list for PBXProject "ArduinoWiFiController" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = English;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				English,
+			);
+			mainGroup = 7909E9EA1AB46C08009FA383;
+			productRefGroup = 7909E9F41AB46C08009FA383 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				7909E9F21AB46C08009FA383 /* ArduinoWiFiController */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		7909E9F11AB46C08009FA383 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9547E2D91B6378C900EE5691 /* LogsView.xib in Resources */,
+				9554AC2E1B2CAB2900A90D8C /* PowerSliderView.xib in Resources */,
+				7909EA021AB46C08009FA383 /* Main.storyboard in Resources */,
+				7909EA071AB46C08009FA383 /* LaunchScreen.xib in Resources */,
+				7909EA041AB46C08009FA383 /* Images.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		7909E9EF1AB46C08009FA383 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7909EC961AB479F7009FA383 /* GCDAsyncSocket.m in Sources */,
+				9508933C1BC8662F00339217 /* MainViewController.swift in Sources */,
+				7909EC981AB479F7009FA383 /* GCDAsyncUdpSocket.m in Sources */,
+				7909E9FF1AB46C08009FA383 /* ViewController.m in Sources */,
+				796AD8F81AFE0AD500402F8E /* MCConnectionCommands.m in Sources */,
+				796AD8FF1AFE220700402F8E /* MBProgressHUD.m in Sources */,
+				9547E2D71B6378B800EE5691 /* LogsView.m in Sources */,
+				796AD8F51AFE076000402F8E /* CameraConnection.m in Sources */,
+				7909E9FC1AB46C08009FA383 /* AppDelegate.m in Sources */,
+				9554AC2C1B2CAB1000A90D8C /* PowerSliderView.m in Sources */,
+				9554AC281B2CA86F00A90D8C /* PopoverView.m in Sources */,
+				7909E9F91AB46C08009FA383 /* main.m in Sources */,
+				796AD8F21AFE073F00402F8E /* MCConnection.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		7909EA001AB46C08009FA383 /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				7909EA011AB46C08009FA383 /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+		7909EA051AB46C08009FA383 /* LaunchScreen.xib */ = {
+			isa = PBXVariantGroup;
+			children = (
+				7909EA061AB46C08009FA383 /* Base */,
+			);
+			name = LaunchScreen.xib;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		7909EA141AB46C08009FA383 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
+				MTL_ENABLE_DEBUG_INFO = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		7909EA151AB46C08009FA383 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		7909EA171AB46C08009FA383 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				INFOPLIST_FILE = ArduinoWiFiController/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.conrad.ciobanica.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_NAME = Robot;
+				PROVISIONING_PROFILE = "";
+				SWIFT_OBJC_BRIDGING_HEADER = "ArduinoWiFiController/ArduinoWiFiController-Bridging-Header.h";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		7909EA181AB46C08009FA383 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				INFOPLIST_FILE = ArduinoWiFiController/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.conrad.ciobanica.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_NAME = Robot;
+				PROVISIONING_PROFILE = "";
+				SWIFT_OBJC_BRIDGING_HEADER = "ArduinoWiFiController/ArduinoWiFiController-Bridging-Header.h";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		7909E9EE1AB46C08009FA383 /* Build configuration list for PBXProject "ArduinoWiFiController" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7909EA141AB46C08009FA383 /* Debug */,
+				7909EA151AB46C08009FA383 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7909EA161AB46C08009FA383 /* Build configuration list for PBXNativeTarget "ArduinoWiFiController" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7909EA171AB46C08009FA383 /* Debug */,
+				7909EA181AB46C08009FA383 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 7909E9EB1AB46C08009FA383 /* Project object */;
+}
