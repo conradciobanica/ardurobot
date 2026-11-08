@@ -8,7 +8,7 @@
 import Foundation
 import UIKit
 
-final class MainViewController: UIViewController, @preconcurrency PowerSliderViewControllerDelegate, @preconcurrency MCConnectionDelegate, @preconcurrency CameraConnectionDelegate {
+final class FPVRemoteControlViewController: UIViewController, @preconcurrency PowerSliderViewControllerDelegate, @preconcurrency MCConnectionDelegate, @preconcurrency CameraConnectionDelegate {
 
   private var currentSteeringAdjustmentValue: Float = 0.5
   private var currentEnginePower: CUnsignedChar = 128
