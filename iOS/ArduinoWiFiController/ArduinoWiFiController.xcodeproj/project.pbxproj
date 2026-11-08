@@ -27,7 +27,6 @@
 		7909EA031AB46C08009FA383 /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = ArduinoWiFiController/Images.xcassets; sourceTree = "<group>"; };
 		7909EA061AB46C08009FA383 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/LaunchScreen.xib; sourceTree = "<group>"; };
 		7909EA111AB46C08009FA383 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		7909EA121AB46C08009FA383 /* ArduinoWiFiControllerTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ArduinoWiFiControllerTests.m; sourceTree = "<group>"; };
 		9508933B1BC8662F00339217 /* MainViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
 		95228A46309DF59E00E7159C /* PowerSliderViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerSliderViewController.swift; sourceTree = "<group>"; };
 		95228A4A309DF67A00E7159C /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -94,7 +93,6 @@
 		7909EA0F1AB46C08009FA383 /* ArduinoWiFiControllerTests */ = {
 			isa = PBXGroup;
 			children = (
-				7909EA121AB46C08009FA383 /* ArduinoWiFiControllerTests.m */,
 				7909EA101AB46C08009FA383 /* Supporting Files */,
 			);
 			path = ArduinoWiFiControllerTests;
