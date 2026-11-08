@@ -3,36 +3,20 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 54;
+	objectVersion = 70;
 	objects = {
 
 /* Begin PBXBuildFile section */
-		7909EA041AB46C08009FA383 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7909EA031AB46C08009FA383 /* Assets.xcassets */; };
-		7909EA071AB46C08009FA383 /* LaunchScreen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 7909EA051AB46C08009FA383 /* LaunchScreen.xib */; };
-		9508933C1BC8662F00339217 /* FPVRemoteControlViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9508933B1BC8662F00339217 /* FPVRemoteControlViewController.swift */; };
-		95228A47309DF59E00E7159C /* PowerSliderViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95228A46309DF59E00E7159C /* PowerSliderViewController.swift */; };
-		95228A4B309DF67A00E7159C /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95228A4A309DF67A00E7159C /* AppDelegate.swift */; };
-		95228A4D309DF67E00E7159C /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95228A4C309DF67E00E7159C /* SceneDelegate.swift */; };
-		95228AD7309E1CE700E7159C /* MCConnectionCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95228AD6309E1CE700E7159C /* MCConnectionCommands.swift */; };
-		95228AD9309E1CF500E7159C /* MCConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95228AD8309E1CF500E7159C /* MCConnection.swift */; };
-		95228ADB309E1CFC00E7159C /* CameraConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95228ADA309E1CFC00E7159C /* CameraConnection.swift */; };
-		95228ADD30A0D18100E7159C /* LogsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95228ADC30A0D18100E7159C /* LogsViewController.swift */; };
 		95228AE030A0E00000E7159C /* CocoaAsyncSocket in Frameworks */ = {isa = PBXBuildFile; productRef = 95228AE230A0E00000E7159C /* CocoaAsyncSocket */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		7909E9F31AB46C08009FA383 /* Robot.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Robot.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		7909EA031AB46C08009FA383 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		7909EA061AB46C08009FA383 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/LaunchScreen.xib; sourceTree = "<group>"; };
-		9508933B1BC8662F00339217 /* FPVRemoteControlViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FPVRemoteControlViewController.swift; sourceTree = "<group>"; };
-		95228A46309DF59E00E7159C /* PowerSliderViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerSliderViewController.swift; sourceTree = "<group>"; };
-		95228A4A309DF67A00E7159C /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
-		95228A4C309DF67E00E7159C /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
-		95228AD6309E1CE700E7159C /* MCConnectionCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MCConnectionCommands.swift; sourceTree = "<group>"; };
-		95228AD8309E1CF500E7159C /* MCConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MCConnection.swift; sourceTree = "<group>"; };
-		95228ADA309E1CFC00E7159C /* CameraConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraConnection.swift; sourceTree = "<group>"; };
-		95228ADC30A0D18100E7159C /* LogsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogsViewController.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		95228C4130A12F2E00E7159C /* ArduinoWiFiController */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = ArduinoWiFiController; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		7909E9F01AB46C08009FA383 /* Frameworks */ = {
@@ -49,7 +33,7 @@
 		7909E9EA1AB46C08009FA383 = {
 			isa = PBXGroup;
 			children = (
-				7909E9F51AB46C08009FA383 /* ArduinoWiFiController */,
+				95228C4130A12F2E00E7159C /* ArduinoWiFiController */,
 				7909E9F41AB46C08009FA383 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -60,39 +44,6 @@
 				7909E9F31AB46C08009FA383 /* Robot.app */,
 			);
 			name = Products;
-			sourceTree = "<group>";
-		};
-		7909E9F51AB46C08009FA383 /* ArduinoWiFiController */ = {
-			isa = PBXGroup;
-			children = (
-				950893401BC86D4700339217 /* FPVRemoteControl */,
-				796AD8EF1AFE070400402F8E /* Connection */,
-				7909EA051AB46C08009FA383 /* LaunchScreen.xib */,
-				95228A4A309DF67A00E7159C /* AppDelegate.swift */,
-				95228A4C309DF67E00E7159C /* SceneDelegate.swift */,
-				7909EA031AB46C08009FA383 /* Assets.xcassets */,
-			);
-			path = ArduinoWiFiController;
-			sourceTree = "<group>";
-		};
-		796AD8EF1AFE070400402F8E /* Connection */ = {
-			isa = PBXGroup;
-			children = (
-				95228AD6309E1CE700E7159C /* MCConnectionCommands.swift */,
-				95228AD8309E1CF500E7159C /* MCConnection.swift */,
-				95228ADA309E1CFC00E7159C /* CameraConnection.swift */,
-			);
-			path = Connection;
-			sourceTree = "<group>";
-		};
-		950893401BC86D4700339217 /* FPVRemoteControl */ = {
-			isa = PBXGroup;
-			children = (
-				9508933B1BC8662F00339217 /* FPVRemoteControlViewController.swift */,
-				95228A46309DF59E00E7159C /* PowerSliderViewController.swift */,
-				95228ADC30A0D18100E7159C /* LogsViewController.swift */,
-			);
-			path = FPVRemoteControl;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -109,6 +60,9 @@
 			buildRules = (
 			);
 			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				95228C4130A12F2E00E7159C /* ArduinoWiFiController */,
 			);
 			name = ArduinoWiFiController;
 			packageProductDependencies = (
@@ -161,8 +115,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				7909EA071AB46C08009FA383 /* LaunchScreen.xib in Resources */,
-				7909EA041AB46C08009FA383 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -173,29 +125,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				9508933C1BC8662F00339217 /* FPVRemoteControlViewController.swift in Sources */,
-				95228AD9309E1CF500E7159C /* MCConnection.swift in Sources */,
-				95228ADB309E1CFC00E7159C /* CameraConnection.swift in Sources */,
-				95228A4B309DF67A00E7159C /* AppDelegate.swift in Sources */,
-				95228A4D309DF67E00E7159C /* SceneDelegate.swift in Sources */,
-				95228AD7309E1CE700E7159C /* MCConnectionCommands.swift in Sources */,
-				95228A47309DF59E00E7159C /* PowerSliderViewController.swift in Sources */,
-				95228ADD30A0D18100E7159C /* LogsViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
-
-/* Begin PBXVariantGroup section */
-		7909EA051AB46C08009FA383 /* LaunchScreen.xib */ = {
-			isa = PBXVariantGroup;
-			children = (
-				7909EA061AB46C08009FA383 /* Base */,
-			);
-			name = LaunchScreen.xib;
-			sourceTree = "<group>";
-		};
-/* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
 		7909EA141AB46C08009FA383 /* Debug */ = {
