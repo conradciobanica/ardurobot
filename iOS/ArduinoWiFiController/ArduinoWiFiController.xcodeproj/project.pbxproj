@@ -15,12 +15,12 @@
 		796AD8FF1AFE220700402F8E /* MBProgressHUD.m in Sources */ = {isa = PBXBuildFile; fileRef = 796AD8FE1AFE220700402F8E /* MBProgressHUD.m */; };
 		9508933C1BC8662F00339217 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9508933B1BC8662F00339217 /* MainViewController.swift */; };
 		95228A47309DF59E00E7159C /* PowerSliderViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95228A46309DF59E00E7159C /* PowerSliderViewController.swift */; };
-		95228A49309DF5A100E7159C /* LogsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95228A48309DF5A100E7159C /* LogsView.swift */; };
 		95228A4B309DF67A00E7159C /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95228A4A309DF67A00E7159C /* AppDelegate.swift */; };
 		95228A4D309DF67E00E7159C /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95228A4C309DF67E00E7159C /* SceneDelegate.swift */; };
 		95228AD7309E1CE700E7159C /* MCConnectionCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95228AD6309E1CE700E7159C /* MCConnectionCommands.swift */; };
 		95228AD9309E1CF500E7159C /* MCConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95228AD8309E1CF500E7159C /* MCConnection.swift */; };
 		95228ADB309E1CFC00E7159C /* CameraConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95228ADA309E1CFC00E7159C /* CameraConnection.swift */; };
+		95228ADD30A0D18100E7159C /* LogsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95228ADC30A0D18100E7159C /* LogsViewController.swift */; };
 		9554AC281B2CA86F00A90D8C /* PopoverView.m in Sources */ = {isa = PBXBuildFile; fileRef = 9554AC251B2CA86F00A90D8C /* PopoverView.m */; };
 /* End PBXBuildFile section */
 
@@ -40,12 +40,12 @@
 		950893391BC8662E00339217 /* ArduinoWiFiController-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "ArduinoWiFiController-Bridging-Header.h"; sourceTree = "<group>"; };
 		9508933B1BC8662F00339217 /* MainViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
 		95228A46309DF59E00E7159C /* PowerSliderViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerSliderViewController.swift; sourceTree = "<group>"; };
-		95228A48309DF5A100E7159C /* LogsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogsView.swift; sourceTree = "<group>"; };
 		95228A4A309DF67A00E7159C /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		95228A4C309DF67E00E7159C /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		95228AD6309E1CE700E7159C /* MCConnectionCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MCConnectionCommands.swift; sourceTree = "<group>"; };
 		95228AD8309E1CF500E7159C /* MCConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MCConnection.swift; sourceTree = "<group>"; };
 		95228ADA309E1CFC00E7159C /* CameraConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraConnection.swift; sourceTree = "<group>"; };
+		95228ADC30A0D18100E7159C /* LogsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogsViewController.swift; sourceTree = "<group>"; };
 		9554AC241B2CA86F00A90D8C /* PopoverView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PopoverView.h; sourceTree = "<group>"; };
 		9554AC251B2CA86F00A90D8C /* PopoverView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PopoverView.m; sourceTree = "<group>"; };
 		9554AC261B2CA86F00A90D8C /* PopoverView_Configuration.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PopoverView_Configuration.h; sourceTree = "<group>"; };
@@ -202,7 +202,7 @@
 			isa = PBXGroup;
 			children = (
 				95228A46309DF59E00E7159C /* PowerSliderViewController.swift */,
-				95228A48309DF5A100E7159C /* LogsView.swift */,
+				95228ADC30A0D18100E7159C /* LogsViewController.swift */,
 			);
 			name = Views;
 			sourceTree = "<group>";
@@ -291,7 +291,7 @@
 				9554AC281B2CA86F00A90D8C /* PopoverView.m in Sources */,
 				95228AD7309E1CE700E7159C /* MCConnectionCommands.swift in Sources */,
 				95228A47309DF59E00E7159C /* PowerSliderViewController.swift in Sources */,
-				95228A49309DF5A100E7159C /* LogsView.swift in Sources */,
+				95228ADD30A0D18100E7159C /* LogsViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

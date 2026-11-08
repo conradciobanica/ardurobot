@@ -8,7 +8,7 @@
 import Foundation
 import UIKit
 
-final class MainViewController: UIViewController, @preconcurrency PopoverViewDelegate, @preconcurrency PowerSliderViewControllerDelegate, @preconcurrency MCConnectionDelegate, @preconcurrency CameraConnectionDelegate {
+final class MainViewController: UIViewController, @preconcurrency PowerSliderViewControllerDelegate, @preconcurrency MCConnectionDelegate, @preconcurrency CameraConnectionDelegate {
 
   private var currentSteeringAdjustmentValue: Float = 0.5
   private var currentEnginePower: CUnsignedChar = 128
@@ -20,7 +20,7 @@ final class MainViewController: UIViewController, @preconcurrency PopoverViewDel
 
   private var steeringAdjustmentPowerViewController: PowerSliderViewController?
   private var enginePowerViewController: PowerSliderViewController?
-  private var logsView: LogsView?
+  private var logsViewController: LogsViewController?
 
   private let cameraImageView: UIImageView
   private let steeringAdjustmentButton: UIButton
@@ -315,12 +315,18 @@ final class MainViewController: UIViewController, @preconcurrency PopoverViewDel
   }
 
   @objc private func logsButtonPressed(_ sender: UIButton) {
-    let point = sender.convert(CGPoint(x: sender.bounds.midX, y: 0), to: view)
+    let controller = LogsViewController()
+    controller.logsTextView.text = logBuffer
+    logsViewController = controller
 
-    logsView = LogsView()
-    logsView!.logsTextView.text = logBuffer
+    if let popover = controller.popoverPresentationController {
+      popover.sourceView = sender
+      popover.sourceRect = sender.bounds
+      popover.permittedArrowDirections = .down
+      popover.delegate = controller
+    }
 
-    PopoverView.showPopover(at: point, in: view, withContentView: logsView, delegate: self)
+    present(controller, animated: true)
   }
 
   // Logs
@@ -328,7 +334,7 @@ final class MainViewController: UIViewController, @preconcurrency PopoverViewDel
   private func logMessage(_ message: String) {
     // TODO: Optimise this
     logBuffer += message
-    logsView?.logsTextView.text = logBuffer
+    logsViewController?.logsTextView.text = logBuffer
   }
 
   // Connection handling
@@ -365,13 +371,6 @@ final class MainViewController: UIViewController, @preconcurrency PopoverViewDel
   func cameraConnectionDidFindCamera(_ cameraConnection: CameraConnection) {
     logMessage("Connecting to camera...")
   }
-
-
-  // Popover view delegate
-
-  func popoverView(_ popoverView: PopoverView!, didSelectItemAt index: Int) {}
-  func popoverViewDidDismiss(_ popoverView: PopoverView!) {}
-
 
   // PowerSliderViewControllerDelegate
 
