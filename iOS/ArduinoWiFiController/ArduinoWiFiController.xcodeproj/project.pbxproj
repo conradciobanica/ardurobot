@@ -21,7 +21,6 @@
 		95228AD9309E1CF500E7159C /* MCConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95228AD8309E1CF500E7159C /* MCConnection.swift */; };
 		95228ADB309E1CFC00E7159C /* CameraConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95228ADA309E1CFC00E7159C /* CameraConnection.swift */; };
 		95228ADD30A0D18100E7159C /* LogsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95228ADC30A0D18100E7159C /* LogsViewController.swift */; };
-		9554AC281B2CA86F00A90D8C /* PopoverView.m in Sources */ = {isa = PBXBuildFile; fileRef = 9554AC251B2CA86F00A90D8C /* PopoverView.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -46,10 +45,6 @@
 		95228AD8309E1CF500E7159C /* MCConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MCConnection.swift; sourceTree = "<group>"; };
 		95228ADA309E1CFC00E7159C /* CameraConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraConnection.swift; sourceTree = "<group>"; };
 		95228ADC30A0D18100E7159C /* LogsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogsViewController.swift; sourceTree = "<group>"; };
-		9554AC241B2CA86F00A90D8C /* PopoverView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PopoverView.h; sourceTree = "<group>"; };
-		9554AC251B2CA86F00A90D8C /* PopoverView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PopoverView.m; sourceTree = "<group>"; };
-		9554AC261B2CA86F00A90D8C /* PopoverView_Configuration.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PopoverView_Configuration.h; sourceTree = "<group>"; };
-		9554AC271B2CA86F00A90D8C /* PopoverViewCompatibility.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PopoverViewCompatibility.h; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -125,7 +120,6 @@
 		7909EA1C1AB46C9B009FA383 /* Libraries */ = {
 			isa = PBXGroup;
 			children = (
-				9554AC231B2CA86F00A90D8C /* PopoverView */,
 				7909EC9A1AB47A00009FA383 /* CocoaAsyncSocket */,
 				796AD8FC1AFE21E600402F8E /* MBProgressHUD */,
 			);
@@ -185,17 +179,6 @@
 				9508933B1BC8662F00339217 /* MainViewController.swift */,
 			);
 			name = Swift;
-			sourceTree = "<group>";
-		};
-		9554AC231B2CA86F00A90D8C /* PopoverView */ = {
-			isa = PBXGroup;
-			children = (
-				9554AC241B2CA86F00A90D8C /* PopoverView.h */,
-				9554AC251B2CA86F00A90D8C /* PopoverView.m */,
-				9554AC261B2CA86F00A90D8C /* PopoverView_Configuration.h */,
-				9554AC271B2CA86F00A90D8C /* PopoverViewCompatibility.h */,
-			);
-			path = PopoverView;
 			sourceTree = "<group>";
 		};
 		9554AC291B2CAADB00A90D8C /* Views */ = {
@@ -288,7 +271,6 @@
 				95228A4B309DF67A00E7159C /* AppDelegate.swift in Sources */,
 				95228A4D309DF67E00E7159C /* SceneDelegate.swift in Sources */,
 				796AD8FF1AFE220700402F8E /* MBProgressHUD.m in Sources */,
-				9554AC281B2CA86F00A90D8C /* PopoverView.m in Sources */,
 				95228AD7309E1CE700E7159C /* MCConnectionCommands.swift in Sources */,
 				95228A47309DF59E00E7159C /* PowerSliderViewController.swift in Sources */,
 				95228ADD30A0D18100E7159C /* LogsViewController.swift in Sources */,
