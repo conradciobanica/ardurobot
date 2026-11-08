@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		7909EA021AB46C08009FA383 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 7909EA001AB46C08009FA383 /* Main.storyboard */; };
 		7909EA041AB46C08009FA383 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7909EA031AB46C08009FA383 /* Images.xcassets */; };
 		7909EA071AB46C08009FA383 /* LaunchScreen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 7909EA051AB46C08009FA383 /* LaunchScreen.xib */; };
 		9508933C1BC8662F00339217 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9508933B1BC8662F00339217 /* MainViewController.swift */; };
@@ -73,7 +72,6 @@
 				950893401BC86D4700339217 /* Swift */,
 				9554AC291B2CAADB00A90D8C /* Views */,
 				796AD8EF1AFE070400402F8E /* Connection */,
-				7909EA001AB46C08009FA383 /* Main.storyboard */,
 				7909EA051AB46C08009FA383 /* LaunchScreen.xib */,
 				7909E9F61AB46C08009FA383 /* Supporting Files */,
 				95228A4A309DF67A00E7159C /* AppDelegate.swift */,
@@ -207,7 +205,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				7909EA021AB46C08009FA383 /* Main.storyboard in Resources */,
 				7909EA071AB46C08009FA383 /* LaunchScreen.xib in Resources */,
 				7909EA041AB46C08009FA383 /* Images.xcassets in Resources */,
 			);
@@ -234,13 +231,6 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXVariantGroup section */
-		7909EA001AB46C08009FA383 /* Main.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-			);
-			name = Main.storyboard;
-			sourceTree = "<group>";
-		};
 		7909EA051AB46C08009FA383 /* LaunchScreen.xib */ = {
 			isa = PBXVariantGroup;
 			children = (
