@@ -22,10 +22,8 @@
 
 /* Begin PBXFileReference section */
 		7909E9F31AB46C08009FA383 /* Robot.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Robot.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		7909E9F71AB46C08009FA383 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		7909EA031AB46C08009FA383 /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = ArduinoWiFiController/Images.xcassets; sourceTree = "<group>"; };
 		7909EA061AB46C08009FA383 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/LaunchScreen.xib; sourceTree = "<group>"; };
-		7909EA111AB46C08009FA383 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		9508933B1BC8662F00339217 /* FPVRemoteControlViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FPVRemoteControlViewController.swift; sourceTree = "<group>"; };
 		95228A46309DF59E00E7159C /* PowerSliderViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerSliderViewController.swift; sourceTree = "<group>"; };
 		95228A4A309DF67A00E7159C /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -53,7 +51,6 @@
 			children = (
 				79F60C381AB62239009FC6E8 /* Assets */,
 				7909E9F51AB46C08009FA383 /* ArduinoWiFiController */,
-				7909EA0F1AB46C08009FA383 /* ArduinoWiFiControllerTests */,
 				7909E9F41AB46C08009FA383 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -73,35 +70,10 @@
 				9554AC291B2CAADB00A90D8C /* Views */,
 				796AD8EF1AFE070400402F8E /* Connection */,
 				7909EA051AB46C08009FA383 /* LaunchScreen.xib */,
-				7909E9F61AB46C08009FA383 /* Supporting Files */,
 				95228A4A309DF67A00E7159C /* AppDelegate.swift */,
 				95228A4C309DF67E00E7159C /* SceneDelegate.swift */,
 			);
 			path = ArduinoWiFiController;
-			sourceTree = "<group>";
-		};
-		7909E9F61AB46C08009FA383 /* Supporting Files */ = {
-			isa = PBXGroup;
-			children = (
-				7909E9F71AB46C08009FA383 /* Info.plist */,
-			);
-			name = "Supporting Files";
-			sourceTree = "<group>";
-		};
-		7909EA0F1AB46C08009FA383 /* ArduinoWiFiControllerTests */ = {
-			isa = PBXGroup;
-			children = (
-				7909EA101AB46C08009FA383 /* Supporting Files */,
-			);
-			path = ArduinoWiFiControllerTests;
-			sourceTree = "<group>";
-		};
-		7909EA101AB46C08009FA383 /* Supporting Files */ = {
-			isa = PBXGroup;
-			children = (
-				7909EA111AB46C08009FA383 /* Info.plist */,
-			);
-			name = "Supporting Files";
 			sourceTree = "<group>";
 		};
 		796AD8EF1AFE070400402F8E /* Connection */ = {
@@ -328,7 +300,12 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
-				INFOPLIST_FILE = ArduinoWiFiController/Info.plist;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIRequiresFullScreen = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -350,7 +327,12 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
-				INFOPLIST_FILE = ArduinoWiFiController/Info.plist;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIRequiresFullScreen = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
