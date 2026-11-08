@@ -12,7 +12,6 @@
 		7909EA071AB46C08009FA383 /* LaunchScreen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 7909EA051AB46C08009FA383 /* LaunchScreen.xib */; };
 		7909EC961AB479F7009FA383 /* GCDAsyncSocket.m in Sources */ = {isa = PBXBuildFile; fileRef = 7909EC931AB479F7009FA383 /* GCDAsyncSocket.m */; };
 		7909EC981AB479F7009FA383 /* GCDAsyncUdpSocket.m in Sources */ = {isa = PBXBuildFile; fileRef = 7909EC951AB479F7009FA383 /* GCDAsyncUdpSocket.m */; };
-		796AD8FF1AFE220700402F8E /* MBProgressHUD.m in Sources */ = {isa = PBXBuildFile; fileRef = 796AD8FE1AFE220700402F8E /* MBProgressHUD.m */; };
 		9508933C1BC8662F00339217 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9508933B1BC8662F00339217 /* MainViewController.swift */; };
 		95228A47309DF59E00E7159C /* PowerSliderViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95228A46309DF59E00E7159C /* PowerSliderViewController.swift */; };
 		95228A4B309DF67A00E7159C /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95228A4A309DF67A00E7159C /* AppDelegate.swift */; };
@@ -34,8 +33,6 @@
 		7909EC931AB479F7009FA383 /* GCDAsyncSocket.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = GCDAsyncSocket.m; path = CocoaAsyncSocket/GCD/GCDAsyncSocket.m; sourceTree = "<group>"; };
 		7909EC941AB479F7009FA383 /* GCDAsyncUdpSocket.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = GCDAsyncUdpSocket.h; path = CocoaAsyncSocket/GCD/GCDAsyncUdpSocket.h; sourceTree = "<group>"; };
 		7909EC951AB479F7009FA383 /* GCDAsyncUdpSocket.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = GCDAsyncUdpSocket.m; path = CocoaAsyncSocket/GCD/GCDAsyncUdpSocket.m; sourceTree = "<group>"; };
-		796AD8FD1AFE220700402F8E /* MBProgressHUD.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = MBProgressHUD.h; path = MBProgressHUD/MBProgressHUD.h; sourceTree = "<group>"; };
-		796AD8FE1AFE220700402F8E /* MBProgressHUD.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = MBProgressHUD.m; path = MBProgressHUD/MBProgressHUD.m; sourceTree = "<group>"; };
 		950893391BC8662E00339217 /* ArduinoWiFiController-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "ArduinoWiFiController-Bridging-Header.h"; sourceTree = "<group>"; };
 		9508933B1BC8662F00339217 /* MainViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
 		95228A46309DF59E00E7159C /* PowerSliderViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerSliderViewController.swift; sourceTree = "<group>"; };
@@ -121,7 +118,6 @@
 			isa = PBXGroup;
 			children = (
 				7909EC9A1AB47A00009FA383 /* CocoaAsyncSocket */,
-				796AD8FC1AFE21E600402F8E /* MBProgressHUD */,
 			);
 			name = Libraries;
 			sourceTree = "<group>";
@@ -145,15 +141,6 @@
 				95228ADA309E1CFC00E7159C /* CameraConnection.swift */,
 			);
 			name = Connection;
-			sourceTree = "<group>";
-		};
-		796AD8FC1AFE21E600402F8E /* MBProgressHUD */ = {
-			isa = PBXGroup;
-			children = (
-				796AD8FD1AFE220700402F8E /* MBProgressHUD.h */,
-				796AD8FE1AFE220700402F8E /* MBProgressHUD.m */,
-			);
-			name = MBProgressHUD;
 			sourceTree = "<group>";
 		};
 		79F60C381AB62239009FC6E8 /* Assets */ = {
@@ -270,7 +257,6 @@
 				95228ADB309E1CFC00E7159C /* CameraConnection.swift in Sources */,
 				95228A4B309DF67A00E7159C /* AppDelegate.swift in Sources */,
 				95228A4D309DF67E00E7159C /* SceneDelegate.swift in Sources */,
-				796AD8FF1AFE220700402F8E /* MBProgressHUD.m in Sources */,
 				95228AD7309E1CE700E7159C /* MCConnectionCommands.swift in Sources */,
 				95228A47309DF59E00E7159C /* PowerSliderViewController.swift in Sources */,
 				95228ADD30A0D18100E7159C /* LogsViewController.swift in Sources */,
