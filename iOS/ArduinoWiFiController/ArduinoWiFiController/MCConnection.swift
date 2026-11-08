@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import CocoaAsyncSocket
 
 protocol MCConnectionDelegate: AnyObject {
   func mcConnectionDelegateDidConnect(_ sender: MCConnection)

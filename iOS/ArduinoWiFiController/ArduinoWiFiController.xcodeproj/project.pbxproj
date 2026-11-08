@@ -3,15 +3,13 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 46;
+	objectVersion = 54;
 	objects = {
 
 /* Begin PBXBuildFile section */
 		7909EA021AB46C08009FA383 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 7909EA001AB46C08009FA383 /* Main.storyboard */; };
 		7909EA041AB46C08009FA383 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7909EA031AB46C08009FA383 /* Images.xcassets */; };
 		7909EA071AB46C08009FA383 /* LaunchScreen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 7909EA051AB46C08009FA383 /* LaunchScreen.xib */; };
-		7909EC961AB479F7009FA383 /* GCDAsyncSocket.m in Sources */ = {isa = PBXBuildFile; fileRef = 7909EC931AB479F7009FA383 /* GCDAsyncSocket.m */; };
-		7909EC981AB479F7009FA383 /* GCDAsyncUdpSocket.m in Sources */ = {isa = PBXBuildFile; fileRef = 7909EC951AB479F7009FA383 /* GCDAsyncUdpSocket.m */; };
 		9508933C1BC8662F00339217 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9508933B1BC8662F00339217 /* MainViewController.swift */; };
 		95228A47309DF59E00E7159C /* PowerSliderViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95228A46309DF59E00E7159C /* PowerSliderViewController.swift */; };
 		95228A4B309DF67A00E7159C /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95228A4A309DF67A00E7159C /* AppDelegate.swift */; };
@@ -20,6 +18,7 @@
 		95228AD9309E1CF500E7159C /* MCConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95228AD8309E1CF500E7159C /* MCConnection.swift */; };
 		95228ADB309E1CFC00E7159C /* CameraConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95228ADA309E1CFC00E7159C /* CameraConnection.swift */; };
 		95228ADD30A0D18100E7159C /* LogsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95228ADC30A0D18100E7159C /* LogsViewController.swift */; };
+		95228AE030A0E00000E7159C /* CocoaAsyncSocket in Frameworks */ = {isa = PBXBuildFile; productRef = 95228AE230A0E00000E7159C /* CocoaAsyncSocket */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -29,10 +28,6 @@
 		7909EA061AB46C08009FA383 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/LaunchScreen.xib; sourceTree = "<group>"; };
 		7909EA111AB46C08009FA383 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		7909EA121AB46C08009FA383 /* ArduinoWiFiControllerTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ArduinoWiFiControllerTests.m; sourceTree = "<group>"; };
-		7909EC921AB479F7009FA383 /* GCDAsyncSocket.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = GCDAsyncSocket.h; path = CocoaAsyncSocket/GCD/GCDAsyncSocket.h; sourceTree = "<group>"; };
-		7909EC931AB479F7009FA383 /* GCDAsyncSocket.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = GCDAsyncSocket.m; path = CocoaAsyncSocket/GCD/GCDAsyncSocket.m; sourceTree = "<group>"; };
-		7909EC941AB479F7009FA383 /* GCDAsyncUdpSocket.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = GCDAsyncUdpSocket.h; path = CocoaAsyncSocket/GCD/GCDAsyncUdpSocket.h; sourceTree = "<group>"; };
-		7909EC951AB479F7009FA383 /* GCDAsyncUdpSocket.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = GCDAsyncUdpSocket.m; path = CocoaAsyncSocket/GCD/GCDAsyncUdpSocket.m; sourceTree = "<group>"; };
 		950893391BC8662E00339217 /* ArduinoWiFiController-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "ArduinoWiFiController-Bridging-Header.h"; sourceTree = "<group>"; };
 		9508933B1BC8662F00339217 /* MainViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
 		95228A46309DF59E00E7159C /* PowerSliderViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerSliderViewController.swift; sourceTree = "<group>"; };
@@ -49,6 +44,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				95228AE030A0E00000E7159C /* CocoaAsyncSocket in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -59,7 +55,6 @@
 			isa = PBXGroup;
 			children = (
 				79F60C381AB62239009FC6E8 /* Assets */,
-				7909EA1C1AB46C9B009FA383 /* Libraries */,
 				7909E9F51AB46C08009FA383 /* ArduinoWiFiController */,
 				7909EA0F1AB46C08009FA383 /* ArduinoWiFiControllerTests */,
 				7909E9F41AB46C08009FA383 /* Products */,
@@ -112,25 +107,6 @@
 				7909EA111AB46C08009FA383 /* Info.plist */,
 			);
 			name = "Supporting Files";
-			sourceTree = "<group>";
-		};
-		7909EA1C1AB46C9B009FA383 /* Libraries */ = {
-			isa = PBXGroup;
-			children = (
-				7909EC9A1AB47A00009FA383 /* CocoaAsyncSocket */,
-			);
-			name = Libraries;
-			sourceTree = "<group>";
-		};
-		7909EC9A1AB47A00009FA383 /* CocoaAsyncSocket */ = {
-			isa = PBXGroup;
-			children = (
-				7909EC921AB479F7009FA383 /* GCDAsyncSocket.h */,
-				7909EC931AB479F7009FA383 /* GCDAsyncSocket.m */,
-				7909EC941AB479F7009FA383 /* GCDAsyncUdpSocket.h */,
-				7909EC951AB479F7009FA383 /* GCDAsyncUdpSocket.m */,
-			);
-			name = CocoaAsyncSocket;
 			sourceTree = "<group>";
 		};
 		796AD8EF1AFE070400402F8E /* Connection */ = {
@@ -193,6 +169,9 @@
 			dependencies = (
 			);
 			name = ArduinoWiFiController;
+			packageProductDependencies = (
+				95228AE230A0E00000E7159C /* CocoaAsyncSocket */,
+			);
 			productName = ArduinoWiFiController;
 			productReference = 7909E9F31AB46C08009FA383 /* Robot.app */;
 			productType = "com.apple.product-type.application";
@@ -223,6 +202,9 @@
 				English,
 			);
 			mainGroup = 7909E9EA1AB46C08009FA383;
+			packageReferences = (
+				95228AE130A0E00000E7159C /* XCRemoteSwiftPackageReference "CocoaAsyncSocket" */,
+			);
 			productRefGroup = 7909E9F41AB46C08009FA383 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -250,9 +232,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				7909EC961AB479F7009FA383 /* GCDAsyncSocket.m in Sources */,
 				9508933C1BC8662F00339217 /* MainViewController.swift in Sources */,
-				7909EC981AB479F7009FA383 /* GCDAsyncUdpSocket.m in Sources */,
 				95228AD9309E1CF500E7159C /* MCConnection.swift in Sources */,
 				95228ADB309E1CFC00E7159C /* CameraConnection.swift in Sources */,
 				95228A4B309DF67A00E7159C /* AppDelegate.swift in Sources */,
@@ -372,7 +352,10 @@
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				INFOPLIST_FILE = ArduinoWiFiController/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = "com.conrad.ciobanica.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = Robot;
 				PROVISIONING_PROFILE = "";
@@ -392,7 +375,10 @@
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				INFOPLIST_FILE = ArduinoWiFiController/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = "com.conrad.ciobanica.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = Robot;
 				PROVISIONING_PROFILE = "";
@@ -424,6 +410,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		95228AE130A0E00000E7159C /* XCRemoteSwiftPackageReference "CocoaAsyncSocket" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/robbiehanson/CocoaAsyncSocket.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 7.6.5;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		95228AE230A0E00000E7159C /* CocoaAsyncSocket */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 95228AE130A0E00000E7159C /* XCRemoteSwiftPackageReference "CocoaAsyncSocket" */;
+			productName = CocoaAsyncSocket;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 7909E9EB1AB46C08009FA383 /* Project object */;
 }
