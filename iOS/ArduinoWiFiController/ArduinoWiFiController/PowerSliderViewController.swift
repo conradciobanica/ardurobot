@@ -1,0 +1,79 @@
+//
+//  PowerSliderView.swift
+//  ArduinoWiFiController
+//
+//  Copyright © 2015 Conrad Ciobanica. All rights reserved.
+//
+
+import UIKit
+
+protocol PowerSliderViewControllerDelegate: AnyObject {
+  func powerSliderViewController(_ controller: PowerSliderViewController?, didChangeValue value: CGFloat)
+}
+
+final class PowerSliderViewController: UIViewController, UIPopoverPresentationControllerDelegate {
+
+  let slider: UISlider = {
+    let slider = UISlider()
+    slider.minimumValue = 0.0
+    slider.maximumValue = 1.0
+    slider.value = 0.5
+    slider.translatesAutoresizingMaskIntoConstraints = false
+    return slider
+  }()
+
+  weak var delegate: (any PowerSliderViewControllerDelegate)?
+
+  init() {
+    super.init(nibName: nil, bundle: nil)
+
+    modalPresentationStyle = .popover
+    preferredContentSize = CGSize(width: 300, height: 60)
+    popoverPresentationController?.delegate = self
+  }
+
+  override init(nibName nibNameOrNil: String?, bundle nibBundleOrNil: Bundle?) {
+    fatalError("init(nibName:bundle:) has not been implemented")
+  }
+
+  required init?(coder: NSCoder) {
+    fatalError("init(coder:) has not been implemented")
+  }
+
+  override func viewDidLoad() {
+    super.viewDidLoad()
+    setupUI()
+  }
+
+  private func setupUI() {
+    view.backgroundColor = .clear
+
+    slider.addTarget(self, action: #selector(sliderValueChanged(_:)), for: .valueChanged)
+
+    view.addSubview(slider)
+
+    NSLayoutConstraint.activate([
+      slider.centerYAnchor.constraint(equalTo: view.centerYAnchor),
+      slider.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
+      slider.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16)
+    ])
+  }
+
+  @objc private func sliderValueChanged(_ sender: UISlider) {
+    delegate?.powerSliderViewController(self, didChangeValue: CGFloat(slider.value))
+  }
+
+  // MARK: - UIPopoverPresentationControllerDelegate
+
+  func adaptivePresentationStyle(for controller: UIPresentationController) -> UIModalPresentationStyle {
+    return .none
+  }
+
+  func adaptivePresentationStyle(
+    for controller: UIPresentationController,
+    traitCollection: UITraitCollection
+  ) -> UIModalPresentationStyle {
+    return .none
+  }
+}
+

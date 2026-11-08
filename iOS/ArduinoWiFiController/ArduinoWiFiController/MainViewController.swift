@@ -8,7 +8,7 @@
 import Foundation
 import UIKit
 
-final class MainViewController: UIViewController, @preconcurrency PopoverViewDelegate, @preconcurrency PowerSliderViewDelegate, @preconcurrency MCConnectionDelegate, @preconcurrency CameraConnectionDelegate {
+final class MainViewController: UIViewController, @preconcurrency PopoverViewDelegate, @preconcurrency PowerSliderViewControllerDelegate, @preconcurrency MCConnectionDelegate, @preconcurrency CameraConnectionDelegate {
 
   private var currentSteeringAdjustmentValue: Float = 0.5
   private var currentEnginePower: CUnsignedChar = 128
@@ -18,8 +18,8 @@ final class MainViewController: UIViewController, @preconcurrency PopoverViewDel
   private let mcConnection: MCConnection
   private let cameraConnection: CameraConnection
 
-  private var steeringAdjustmentPowerView: PowerSliderView?
-  private var enginePowerView: PowerSliderView?
+  private var steeringAdjustmentPowerViewController: PowerSliderViewController?
+  private var enginePowerViewController: PowerSliderViewController?
   private var logsView: LogsView?
 
   private let cameraImageView: UIImageView
@@ -283,27 +283,35 @@ final class MainViewController: UIViewController, @preconcurrency PopoverViewDel
   // Bottom button actions
 
   @objc private func steeringButtonPressed(_ sender: UIButton) {
-    let point = sender.convert(CGPoint(x: sender.bounds.midX, y: 0), to: view)
+    let powerSliderViewController = PowerSliderViewController()
+    powerSliderViewController.delegate = self
+    powerSliderViewController.slider.value = Float(currentSteeringAdjustmentValue)
+    steeringAdjustmentPowerViewController = powerSliderViewController
 
-    steeringAdjustmentPowerView = PowerSliderView()
-    steeringAdjustmentPowerView!.delegate = self
+    if let popover = powerSliderViewController.popoverPresentationController {
+      popover.sourceView = sender
+      popover.sourceRect = sender.bounds
+      popover.permittedArrowDirections = .down
+      popover.delegate = powerSliderViewController
+    }
 
-    let fltSteeringAdjustment = Float(currentSteeringAdjustmentValue)
-    steeringAdjustmentPowerView!.slider.value = fltSteeringAdjustment
-
-    PopoverView.showPopover(at: point, in: view!, withContentView: steeringAdjustmentPowerView, delegate: self)
+    present(powerSliderViewController, animated: true)
   }
 
   @objc private func enginePowerButtonPressed(_ sender: UIButton) {
-    let point = sender.convert(CGPoint(x: sender.bounds.midX, y: 0), to: view)
+    let powerSliderViewController = PowerSliderViewController()
+    powerSliderViewController.delegate = self
+    powerSliderViewController.slider.value = Float(currentEnginePower) / 255.0
+    enginePowerViewController = powerSliderViewController
 
-    enginePowerView = PowerSliderView()
-    enginePowerView!.delegate = self
+    if let popover = powerSliderViewController.popoverPresentationController {
+      popover.sourceView = sender
+      popover.sourceRect = sender.bounds
+      popover.permittedArrowDirections = .down
+      popover.delegate = powerSliderViewController
+    }
 
-    let fltEnginePower = Float(currentEnginePower)
-    enginePowerView!.slider.value = fltEnginePower / 255.0
-
-    PopoverView.showPopover(at: point, in: view!, withContentView: enginePowerView, delegate: self)
+    present(powerSliderViewController, animated: true)
   }
 
   @objc private func logsButtonPressed(_ sender: UIButton) {
@@ -338,10 +346,8 @@ final class MainViewController: UIViewController, @preconcurrency PopoverViewDel
 
   func mcConnectionDelegateDidConnect(_ sender: MCConnection) {
     logMessage("Controller connected!")
-    powerSliderView(enginePowerView, didChangeValue: 0.5)
+    powerSliderViewController(enginePowerViewController, didChangeValue: 0.5)
   }
-
-  // Camera connection
 
   // CameraConnectionDelegate
 
@@ -367,20 +373,20 @@ final class MainViewController: UIViewController, @preconcurrency PopoverViewDel
   func popoverViewDidDismiss(_ popoverView: PopoverView!) {}
 
 
-  // PowerSliderViewDelegate
+  // PowerSliderViewControllerDelegate
 
-  func powerSliderView(_ view: PowerSliderView?, didChangeValue value: CGFloat) {
+  func powerSliderViewController(_ controller: PowerSliderViewController?, didChangeValue value: CGFloat) {
 
     let val: CUnsignedChar  = CUnsignedChar(value * 255)
 
-    if view === steeringAdjustmentPowerView {
+    if controller === steeringAdjustmentPowerViewController {
       savePowerAdjustment(Float(value))
 
       currentSteeringAdjustmentValue = Float(value)
       let command = MCConnectionCommands.power(val).commandValue
       mcConnection.sendCommand(command)
     }
-    else if view === enginePowerView {
+    else if controller === enginePowerViewController {
 
       currentEnginePower = val
       let command = MCConnectionCommands.power(val).commandValue
