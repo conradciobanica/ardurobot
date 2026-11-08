@@ -32,38 +32,57 @@ final class MainViewController: UIViewController, @preconcurrency PowerSliderVie
   private let forwardButton: UIButton
   private let backwardButton: UIButton
 
+  // MARK: - SNES Palette Constants
+
+  private static let snesBodyGray = UIColor(red: 216 / 255.0, green: 217 / 255.0, blue: 222 / 255.0, alpha: 1.0)
+  private static let snesBottomBarGray = UIColor(red: 198 / 255.0, green: 200 / 255.0, blue: 206 / 255.0, alpha: 1.0)
+
+  // PAL SNES Action Button Colors:
+  // Top (X) = Blue, Right (A) = Red, Bottom (B) = Yellow, Left (Y) = Green
+  private static let snesBlue = UIColor(red: 0 / 255.0, green: 85 / 255.0, blue: 212 / 255.0, alpha: 1.0)
+  private static let snesRed = UIColor(red: 224 / 255.0, green: 30 / 255.0, blue: 38 / 255.0, alpha: 1.0)
+  private static let snesYellow = UIColor(red: 245 / 255.0, green: 184 / 255.0, blue: 0 / 255.0, alpha: 1.0)
+  private static let snesGreen = UIColor(red: 0 / 255.0, green: 168 / 255.0, blue: 89 / 255.0, alpha: 1.0)
+
   init() {
     cameraImageView = UIImageView()
     cameraImageView.translatesAutoresizingMaskIntoConstraints = false
     cameraImageView.contentMode = .scaleAspectFit
 
-    steeringAdjustmentButton = UIButton(type: .custom)
-    steeringAdjustmentButton.translatesAutoresizingMaskIntoConstraints = false
-    steeringAdjustmentButton.setImage(UIImage(named: "Steering"), for: .normal)
+    steeringAdjustmentButton = Self.makeBottomButton(
+      symbolName: "steeringwheel.arrow.trianglehead.counterclockwise.and.clockwise",
+      pointSize: 22
+    )
 
-    enginePowerAdjustmentButton = UIButton(type: .custom)
-    enginePowerAdjustmentButton.translatesAutoresizingMaskIntoConstraints = false
-    enginePowerAdjustmentButton.setImage(UIImage(named: "Power"), for: .normal)
+    enginePowerAdjustmentButton = Self.makeBottomButton(
+      symbolName: "gauge.with.needle",
+      pointSize: 22
+    )
 
-    logsButton = UIButton(type: .custom)
-    logsButton.translatesAutoresizingMaskIntoConstraints = false
-    logsButton.setImage(UIImage(named: "Console"), for: .normal)
+    logsButton = Self.makeBottomButton(
+      symbolName: "apple.terminal",
+      pointSize: 22
+    )
 
-    leftButton = UIButton(type: .custom)
-    leftButton.translatesAutoresizingMaskIntoConstraints = false
-    leftButton.setImage(UIImage(named: "Left"), for: .normal)
+    leftButton = Self.makeDirectionalButton(
+      symbolName: "arrowshape.backward.fill",
+      tintColor: Self.snesGreen
+    )
 
-    rightButton = UIButton(type: .custom)
-    rightButton.translatesAutoresizingMaskIntoConstraints = false
-    rightButton.setImage(UIImage(named: "Right"), for: .normal)
+    rightButton = Self.makeDirectionalButton(
+      symbolName: "arrowshape.forward.fill",
+      tintColor: Self.snesRed
+    )
 
-    forwardButton = UIButton(type: .custom)
-    forwardButton.translatesAutoresizingMaskIntoConstraints = false
-    forwardButton.setImage(UIImage(named: "Up"), for: .normal)
+    forwardButton = Self.makeDirectionalButton(
+      symbolName: "arrowshape.up.fill",
+      tintColor: Self.snesBlue
+    )
 
-    backwardButton = UIButton(type: .custom)
-    backwardButton.translatesAutoresizingMaskIntoConstraints = false
-    backwardButton.setImage(UIImage(named: "Back"), for: .normal)
+    backwardButton = Self.makeDirectionalButton(
+      symbolName: "arrowshape.down.fill",
+      tintColor: Self.snesYellow
+    )
 
     mcConnection = MCConnection()
     cameraConnection = CameraConnection()
@@ -75,6 +94,45 @@ final class MainViewController: UIViewController, @preconcurrency PowerSliderVie
 
     cameraConnection.delegate = self
     cameraConnection.startScanningForCamera()
+  }
+
+  private static func makeDirectionalButton(
+    symbolName: String,
+    tintColor: UIColor
+  ) -> UIButton {
+    var config = UIButton.Configuration.filled()
+    config.cornerStyle = .capsule
+    config.baseBackgroundColor = tintColor
+    config.baseForegroundColor = (tintColor == snesYellow) ? .black : .white
+
+    let symbolConfig = UIImage.SymbolConfiguration(pointSize: 34, weight: .bold)
+    config.image = UIImage(systemName: symbolName, withConfiguration: symbolConfig)
+    config.contentInsets = .zero
+
+    let button = UIButton(configuration: config)
+    button.translatesAutoresizingMaskIntoConstraints = false
+    button.layer.shadowColor = UIColor.black.cgColor
+    button.layer.shadowOpacity = 0.25
+    button.layer.shadowOffset = CGSize(width: 0, height: 3)
+    button.layer.shadowRadius = 4
+    button.layer.masksToBounds = false
+    return button
+  }
+
+  private static func makeBottomButton(
+    symbolName: String,
+    pointSize: CGFloat
+  ) -> UIButton {
+    var config = UIButton.Configuration.glass()
+    config.cornerStyle = .medium
+    let symbolConfig = UIImage.SymbolConfiguration(pointSize: pointSize, weight: .semibold)
+    config.image = UIImage(systemName: symbolName, withConfiguration: symbolConfig)
+    config.baseForegroundColor = .black
+    config.contentInsets = .zero
+
+    let button = UIButton(configuration: config)
+    button.translatesAutoresizingMaskIntoConstraints = false
+    return button
   }
 
   override init(nibName nibNameOrNil: String?, bundle nibBundleOrNil: Bundle?) {
@@ -95,7 +153,7 @@ final class MainViewController: UIViewController, @preconcurrency PowerSliderVie
   // MARK: - UI Setup in Code (Auto Layout & StackViews)
 
   private func setupUI() {
-    view.backgroundColor = .systemBackground
+    view.backgroundColor = Self.snesBodyGray
 
     // 1. Left/Right Directional Controls (140x140)
     let leftControlsContainer = UIView()
@@ -182,19 +240,19 @@ final class MainViewController: UIViewController, @preconcurrency PowerSliderVie
     // 5. Bottom Controls Bar with Horizontal StackView
     let bottomControlsView = UIView()
     bottomControlsView.translatesAutoresizingMaskIntoConstraints = false
-    bottomControlsView.backgroundColor = .white
+    bottomControlsView.backgroundColor = Self.snesBottomBarGray
 
     steeringAdjustmentButton.addTarget(self, action: #selector(steeringButtonPressed(_:)), for: .touchUpInside)
     enginePowerAdjustmentButton.addTarget(self, action: #selector(enginePowerButtonPressed(_:)), for: .touchUpInside)
     logsButton.addTarget(self, action: #selector(logsButtonPressed(_:)), for: .touchUpInside)
 
     NSLayoutConstraint.activate([
-      steeringAdjustmentButton.widthAnchor.constraint(equalToConstant: 40),
-      steeringAdjustmentButton.heightAnchor.constraint(equalToConstant: 40),
-      enginePowerAdjustmentButton.widthAnchor.constraint(equalToConstant: 40),
-      enginePowerAdjustmentButton.heightAnchor.constraint(equalToConstant: 40),
-      logsButton.widthAnchor.constraint(equalToConstant: 40),
-      logsButton.heightAnchor.constraint(equalToConstant: 40)
+      steeringAdjustmentButton.widthAnchor.constraint(equalToConstant: 54),
+      steeringAdjustmentButton.heightAnchor.constraint(equalToConstant: 44),
+      enginePowerAdjustmentButton.widthAnchor.constraint(equalToConstant: 54),
+      enginePowerAdjustmentButton.heightAnchor.constraint(equalToConstant: 44),
+      logsButton.widthAnchor.constraint(equalToConstant: 54),
+      logsButton.heightAnchor.constraint(equalToConstant: 44)
     ])
 
     let bottomControlsStackView = UIStackView(arrangedSubviews: [steeringAdjustmentButton, enginePowerAdjustmentButton, logsButton])
@@ -202,7 +260,7 @@ final class MainViewController: UIViewController, @preconcurrency PowerSliderVie
     bottomControlsStackView.axis = .horizontal
     bottomControlsStackView.alignment = .center
     bottomControlsStackView.distribution = .fill
-    bottomControlsStackView.spacing = 12
+    bottomControlsStackView.spacing = 16
 
     bottomControlsView.addSubview(bottomControlsStackView)
     view.addSubview(bottomControlsView)
@@ -221,7 +279,7 @@ final class MainViewController: UIViewController, @preconcurrency PowerSliderVie
       bottomControlsView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
       bottomControlsView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
       bottomControlsView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
-      bottomControlsView.heightAnchor.constraint(equalToConstant: 50)
+      bottomControlsView.heightAnchor.constraint(equalToConstant: 60)
     ])
   }
 
