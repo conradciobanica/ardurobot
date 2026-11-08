@@ -82,7 +82,7 @@
 				95228AD8309E1CF500E7159C /* MCConnection.swift */,
 				95228ADA309E1CFC00E7159C /* CameraConnection.swift */,
 			);
-			name = Connection;
+			path = Connection;
 			sourceTree = "<group>";
 		};
 		950893401BC86D4700339217 /* FPVRemoteControl */ = {
@@ -92,7 +92,7 @@
 				95228A46309DF59E00E7159C /* PowerSliderViewController.swift */,
 				95228ADC30A0D18100E7159C /* LogsViewController.swift */,
 			);
-			name = FPVRemoteControl;
+			path = FPVRemoteControl;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
