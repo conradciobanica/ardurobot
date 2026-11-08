@@ -28,7 +28,6 @@
 		7909EA061AB46C08009FA383 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/LaunchScreen.xib; sourceTree = "<group>"; };
 		7909EA111AB46C08009FA383 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		7909EA121AB46C08009FA383 /* ArduinoWiFiControllerTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ArduinoWiFiControllerTests.m; sourceTree = "<group>"; };
-		950893391BC8662E00339217 /* ArduinoWiFiController-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "ArduinoWiFiController-Bridging-Header.h"; sourceTree = "<group>"; };
 		9508933B1BC8662F00339217 /* MainViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
 		95228A46309DF59E00E7159C /* PowerSliderViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerSliderViewController.swift; sourceTree = "<group>"; };
 		95228A4A309DF67A00E7159C /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -127,18 +126,9 @@
 			name = Assets;
 			sourceTree = "<group>";
 		};
-		9508933E1BC8665D00339217 /* Bridge */ = {
-			isa = PBXGroup;
-			children = (
-				950893391BC8662E00339217 /* ArduinoWiFiController-Bridging-Header.h */,
-			);
-			name = Bridge;
-			sourceTree = "<group>";
-		};
 		950893401BC86D4700339217 /* Swift */ = {
 			isa = PBXGroup;
 			children = (
-				9508933E1BC8665D00339217 /* Bridge */,
 				9508933B1BC8662F00339217 /* MainViewController.swift */,
 			);
 			name = Swift;
@@ -359,7 +349,6 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "com.conrad.ciobanica.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = Robot;
 				PROVISIONING_PROFILE = "";
-				SWIFT_OBJC_BRIDGING_HEADER = "ArduinoWiFiController/ArduinoWiFiController-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -382,7 +371,6 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "com.conrad.ciobanica.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = Robot;
 				PROVISIONING_PROFILE = "";
-				SWIFT_OBJC_BRIDGING_HEADER = "ArduinoWiFiController/ArduinoWiFiController-Bridging-Header.h";
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
