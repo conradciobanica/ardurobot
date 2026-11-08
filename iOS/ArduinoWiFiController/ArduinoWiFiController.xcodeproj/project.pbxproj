@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		7909EA041AB46C08009FA383 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7909EA031AB46C08009FA383 /* Images.xcassets */; };
+		7909EA041AB46C08009FA383 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7909EA031AB46C08009FA383 /* Assets.xcassets */; };
 		7909EA071AB46C08009FA383 /* LaunchScreen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 7909EA051AB46C08009FA383 /* LaunchScreen.xib */; };
 		9508933C1BC8662F00339217 /* FPVRemoteControlViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9508933B1BC8662F00339217 /* FPVRemoteControlViewController.swift */; };
 		95228A47309DF59E00E7159C /* PowerSliderViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95228A46309DF59E00E7159C /* PowerSliderViewController.swift */; };
@@ -22,7 +22,7 @@
 
 /* Begin PBXFileReference section */
 		7909E9F31AB46C08009FA383 /* Robot.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Robot.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		7909EA031AB46C08009FA383 /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = ArduinoWiFiController/Images.xcassets; sourceTree = "<group>"; };
+		7909EA031AB46C08009FA383 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		7909EA061AB46C08009FA383 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/LaunchScreen.xib; sourceTree = "<group>"; };
 		9508933B1BC8662F00339217 /* FPVRemoteControlViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FPVRemoteControlViewController.swift; sourceTree = "<group>"; };
 		95228A46309DF59E00E7159C /* PowerSliderViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerSliderViewController.swift; sourceTree = "<group>"; };
@@ -49,7 +49,6 @@
 		7909E9EA1AB46C08009FA383 = {
 			isa = PBXGroup;
 			children = (
-				79F60C381AB62239009FC6E8 /* Assets */,
 				7909E9F51AB46C08009FA383 /* ArduinoWiFiController */,
 				7909E9F41AB46C08009FA383 /* Products */,
 			);
@@ -67,11 +66,11 @@
 			isa = PBXGroup;
 			children = (
 				950893401BC86D4700339217 /* FPVRemoteControl */,
-				9554AC291B2CAADB00A90D8C /* Views */,
 				796AD8EF1AFE070400402F8E /* Connection */,
 				7909EA051AB46C08009FA383 /* LaunchScreen.xib */,
 				95228A4A309DF67A00E7159C /* AppDelegate.swift */,
 				95228A4C309DF67E00E7159C /* SceneDelegate.swift */,
+				7909EA031AB46C08009FA383 /* Assets.xcassets */,
 			);
 			path = ArduinoWiFiController;
 			sourceTree = "<group>";
@@ -86,29 +85,14 @@
 			name = Connection;
 			sourceTree = "<group>";
 		};
-		79F60C381AB62239009FC6E8 /* Assets */ = {
-			isa = PBXGroup;
-			children = (
-				7909EA031AB46C08009FA383 /* Images.xcassets */,
-			);
-			name = Assets;
-			sourceTree = "<group>";
-		};
 		950893401BC86D4700339217 /* FPVRemoteControl */ = {
 			isa = PBXGroup;
 			children = (
 				9508933B1BC8662F00339217 /* FPVRemoteControlViewController.swift */,
-			);
-			name = FPVRemoteControl;
-			sourceTree = "<group>";
-		};
-		9554AC291B2CAADB00A90D8C /* Views */ = {
-			isa = PBXGroup;
-			children = (
 				95228A46309DF59E00E7159C /* PowerSliderViewController.swift */,
 				95228ADC30A0D18100E7159C /* LogsViewController.swift */,
 			);
-			name = Views;
+			name = FPVRemoteControl;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -178,7 +162,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				7909EA071AB46C08009FA383 /* LaunchScreen.xib in Resources */,
-				7909EA041AB46C08009FA383 /* Images.xcassets in Resources */,
+				7909EA041AB46C08009FA383 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
