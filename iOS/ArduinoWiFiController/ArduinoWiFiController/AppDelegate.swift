@@ -1,9 +1,4 @@
-//
-//  AppDelegate.swift
-//  ArduinoWiFiController
-//
-//  Copyright © 2015 Conrad Ciobanica. All rights reserved.
-//
+// This file is distributed under the MIT License <https://mit-license.org>
 
 import UIKit
 

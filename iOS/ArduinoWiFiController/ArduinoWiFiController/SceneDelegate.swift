@@ -1,9 +1,4 @@
-//
-//  SceneDelegate.swift
-//  ArduinoWiFiController
-//
-//  Created for iOS scene-based lifecycle migration.
-//
+// This file is distributed under the MIT License <https://mit-license.org>
 
 import UIKit
 
