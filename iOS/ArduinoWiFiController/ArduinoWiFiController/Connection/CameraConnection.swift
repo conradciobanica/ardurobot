@@ -15,13 +15,17 @@ protocol CameraConnectionDelegate: AnyObject {
   func cameraConnection(_ cameraConnection: CameraConnection, didFailToConnectWithError error: (any Error)?)
 }
 
-final class CameraConnection: NSObject, NetServiceBrowserDelegate, NetServiceDelegate, URLSessionDataDelegate {
+final class CameraConnection: NSObject, @unchecked Sendable, NetServiceBrowserDelegate, NetServiceDelegate, URLSessionDataDelegate
+{
+  enum NetServiceError: Error {
+    case didNotSearch
+    case didNotResolve
+  }
 
   private static let searchedCameraDeviceName = "DCS-930L"
   private static let searchedCameraDeviceServiceType = "_http._tcp."
   private static let searchedCameraDeviceDomain = "local."
   private static let resolveCameraServiceTimeout: TimeInterval = 20
-  private static let errorDomain = "CameraConnectionErrorDomain"
   private static let endFrameMarker = Data([0xFF, 0xD9])
 
   weak var delegate: (any CameraConnectionDelegate)?
@@ -48,8 +52,7 @@ final class CameraConnection: NSObject, NetServiceBrowserDelegate, NetServiceDel
   // MARK: - NetServiceBrowserDelegate
 
   func netServiceBrowser(_ browser: NetServiceBrowser, didNotSearch errorDict: [String: NSNumber]) {
-    let error = connectionError(withMessage: "Search for camera did not happen.")
-    delegate?.cameraConnection(self, didFailToConnectWithError: error)
+    delegate?.cameraConnection(self, didFailToConnectWithError: NetServiceError.didNotSearch)
   }
 
   func netServiceBrowser(_ browser: NetServiceBrowser, didFind service: NetService, moreComing: Bool) {
@@ -63,19 +66,10 @@ final class CameraConnection: NSObject, NetServiceBrowserDelegate, NetServiceDel
     }
   }
 
-  func netServiceBrowser(_ browser: NetServiceBrowser, didRemove service: NetService, moreComing: Bool) {
-    // Nothing to do
-  }
-
-  func netServiceBrowserDidStopSearch(_ browser: NetServiceBrowser) {
-    // Nothing to do
-  }
-
   // MARK: - NetServiceDelegate
 
   func netService(_ sender: NetService, didNotResolve errorDict: [String: NSNumber]) {
-    let error = connectionError(withMessage: "Unable to resolve service for camera.")
-    delegate?.cameraConnection(self, didFailToConnectWithError: error)
+    delegate?.cameraConnection(self, didFailToConnectWithError: NetServiceError.didNotResolve)
     startScanningForCamera()
   }
 
@@ -127,11 +121,5 @@ final class CameraConnection: NSObject, NetServiceBrowserDelegate, NetServiceDel
 
     // Restart scanning for camera
     startScanningForCamera()
-  }
-
-  // MARK: - Error Helper
-
-  private func connectionError(withMessage message: String) -> NSError {
-    return NSError(domain: Self.errorDomain, code: 0, userInfo: [NSLocalizedDescriptionKey: message])
   }
 }
