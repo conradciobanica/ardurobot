@@ -11,6 +11,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		95228AE130A2000100E7159C /* README.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = ../../README.md; sourceTree = "<group>"; };
 		7909E9F31AB46C08009FA383 /* Robot.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Robot.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -33,6 +34,7 @@
 		7909E9EA1AB46C08009FA383 = {
 			isa = PBXGroup;
 			children = (
+				95228AE130A2000100E7159C /* README.md */,
 				95228C4130A12F2E00E7159C /* ArduinoWiFiController */,
 				7909E9F41AB46C08009FA383 /* Products */,
 			);
