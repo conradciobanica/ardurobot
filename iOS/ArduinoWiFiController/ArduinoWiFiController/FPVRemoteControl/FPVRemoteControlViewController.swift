@@ -27,18 +27,6 @@ final class FPVRemoteControlViewController: UIViewController, @preconcurrency Po
   private let forwardButton: UIButton
   private let backwardButton: UIButton
 
-  // MARK: - SNES Palette Constants
-
-  private static let snesBodyGray = UIColor(red: 216 / 255.0, green: 217 / 255.0, blue: 222 / 255.0, alpha: 1.0)
-  private static let snesBottomBarGray = UIColor(red: 198 / 255.0, green: 200 / 255.0, blue: 206 / 255.0, alpha: 1.0)
-
-  // PAL SNES Action Button Colors:
-  // Top (X) = Blue, Right (A) = Red, Bottom (B) = Yellow, Left (Y) = Green
-  private static let snesBlue = UIColor(red: 0 / 255.0, green: 85 / 255.0, blue: 212 / 255.0, alpha: 1.0)
-  private static let snesRed = UIColor(red: 224 / 255.0, green: 30 / 255.0, blue: 38 / 255.0, alpha: 1.0)
-  private static let snesYellow = UIColor(red: 245 / 255.0, green: 184 / 255.0, blue: 0 / 255.0, alpha: 1.0)
-  private static let snesGreen = UIColor(red: 0 / 255.0, green: 168 / 255.0, blue: 89 / 255.0, alpha: 1.0)
-
   init() {
     cameraImageView = UIImageView()
     cameraImageView.translatesAutoresizingMaskIntoConstraints = false
@@ -61,22 +49,22 @@ final class FPVRemoteControlViewController: UIViewController, @preconcurrency Po
 
     leftButton = Self.makeDirectionalButton(
       symbolName: "arrowshape.backward.fill",
-      tintColor: Self.snesGreen
+      tintColor: .directionalLeft
     )
 
     rightButton = Self.makeDirectionalButton(
       symbolName: "arrowshape.forward.fill",
-      tintColor: Self.snesRed
+      tintColor: .directionalRight
     )
 
     forwardButton = Self.makeDirectionalButton(
       symbolName: "arrowshape.up.fill",
-      tintColor: Self.snesBlue
+      tintColor: .directionalForward
     )
 
     backwardButton = Self.makeDirectionalButton(
       symbolName: "arrowshape.down.fill",
-      tintColor: Self.snesYellow
+      tintColor: .directionalBackward
     )
 
     mcConnection = MCConnection()
@@ -93,12 +81,12 @@ final class FPVRemoteControlViewController: UIViewController, @preconcurrency Po
 
   private static func makeDirectionalButton(
     symbolName: String,
-    tintColor: UIColor
+    tintColor: UIColor?
   ) -> UIButton {
     var config = UIButton.Configuration.filled()
     config.cornerStyle = .capsule
     config.baseBackgroundColor = tintColor
-    config.baseForegroundColor = (tintColor == snesYellow) ? .black : .white
+    config.baseForegroundColor = (tintColor == .directionalBackward) ? .black : .white
 
     let symbolConfig = UIImage.SymbolConfiguration(pointSize: 34, weight: .bold)
     config.image = UIImage(systemName: symbolName, withConfiguration: symbolConfig)
@@ -148,7 +136,7 @@ final class FPVRemoteControlViewController: UIViewController, @preconcurrency Po
   // MARK: - UI Setup in Code (Auto Layout & StackViews)
 
   private func setupUI() {
-    view.backgroundColor = Self.snesBodyGray
+    view.backgroundColor = .controllerBackground
 
     // 1. Left/Right Directional Controls (140x140)
     let leftControlsContainer = UIView()
@@ -235,7 +223,7 @@ final class FPVRemoteControlViewController: UIViewController, @preconcurrency Po
     // 5. Bottom Controls Bar with Horizontal StackView
     let bottomControlsView = UIView()
     bottomControlsView.translatesAutoresizingMaskIntoConstraints = false
-    bottomControlsView.backgroundColor = Self.snesBottomBarGray
+    bottomControlsView.backgroundColor = .bottomBarBackground
 
     steeringAdjustmentButton.addTarget(self, action: #selector(steeringButtonPressed(_:)), for: .touchUpInside)
     enginePowerAdjustmentButton.addTarget(self, action: #selector(enginePowerButtonPressed(_:)), for: .touchUpInside)
