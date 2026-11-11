@@ -15,8 +15,18 @@
 		95228AE130A2000100E7159C /* README.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = ../../README.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		95C3D4C730A51BF100AFDA34 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 7909E9F21AB46C08009FA383 /* ArduinoWiFiController */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		95228C4130A12F2E00E7159C /* ArduinoWiFiController */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = ArduinoWiFiController; sourceTree = "<group>"; };
+		95228C4130A12F2E00E7159C /* ArduinoWiFiController */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (95C3D4C730A51BF100AFDA34 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = ArduinoWiFiController; sourceTree = "<group>"; };
 		95C3D4C430A4D4DE00AFDA34 /* Configuration */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Configuration; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
@@ -254,6 +264,9 @@
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				DEVELOPMENT_TEAM = M6422D4DZJ;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ArduinoWiFiController/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Robot;
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Connect to nearby devices on your local network.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -280,6 +293,9 @@
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				DEVELOPMENT_TEAM = M6422D4DZJ;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ArduinoWiFiController/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Robot;
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Connect to nearby devices on your local network.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
