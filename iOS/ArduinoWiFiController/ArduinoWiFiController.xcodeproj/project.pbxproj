@@ -68,6 +68,7 @@
 			buildConfigurationList = 7909EA161AB46C08009FA383 /* Build configuration list for PBXNativeTarget "ArduinoWiFiController" */;
 			buildPhases = (
 				7909E9EF1AB46C08009FA383 /* Sources */,
+				95C3D55030A5BB0800AFDA34 /* Run Script (SwiftLint) */,
 				7909E9F01AB46C08009FA383 /* Frameworks */,
 				7909E9F11AB46C08009FA383 /* Resources */,
 			);
@@ -133,6 +134,28 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		95C3D55030A5BB0800AFDA34 /* Run Script (SwiftLint) */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Run Script (SwiftLint)";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "if [[ \"$(uname -m)\" == arm64 ]]\nthen\n    export PATH=\"/opt/homebrew/bin:$PATH\"\nfi\n\nif command -v swiftlint >/dev/null 2>&1\nthen\n    swiftlint\nelse\n    echo \"warning: `swiftlint` command not found - See https://github.com/realm/SwiftLint#installation for installation instructions.\"\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		7909E9EF1AB46C08009FA383 /* Sources */ = {
