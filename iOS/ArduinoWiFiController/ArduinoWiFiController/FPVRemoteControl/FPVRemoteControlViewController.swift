@@ -3,7 +3,12 @@
 import Foundation
 import UIKit
 
-final class FPVRemoteControlViewController: UIViewController, @preconcurrency PowerSliderViewControllerDelegate, @preconcurrency MCConnectionDelegate, @preconcurrency CameraConnectionDelegate {
+final class FPVRemoteControlViewController:
+  UIViewController,
+  @preconcurrency FPVRemoteControlViewDelegate,
+  @preconcurrency PowerSliderViewControllerDelegate,
+  @preconcurrency MCConnectionDelegate,
+  @preconcurrency CameraConnectionDelegate {
 
   private var currentSteeringAdjustmentValue: Float = 0.5
   private var currentEnginePower: CUnsignedChar = 128
@@ -17,56 +22,14 @@ final class FPVRemoteControlViewController: UIViewController, @preconcurrency Po
   private var enginePowerViewController: PowerSliderViewController?
   private var logsViewController: LogsViewController?
 
-  private let cameraImageView: UIImageView
-  private let steeringAdjustmentButton: UIButton
-  private let enginePowerAdjustmentButton: UIButton
-  private let logsButton: UIButton
-
-  private let leftButton: UIButton
-  private let rightButton: UIButton
-  private let forwardButton: UIButton
-  private let backwardButton: UIButton
+  private var remoteControlView: FPVRemoteControlView {
+    guard let remoteControlView = view as? FPVRemoteControlView else {
+      fatalError("Expected view to be of type FPVRemoteControlView")
+    }
+    return remoteControlView
+  }
 
   init() {
-    cameraImageView = UIImageView()
-    cameraImageView.translatesAutoresizingMaskIntoConstraints = false
-    cameraImageView.contentMode = .scaleAspectFit
-
-    steeringAdjustmentButton = Self.makeControlButton(
-      symbolName: "steeringwheel.arrow.trianglehead.counterclockwise.and.clockwise",
-      pointSize: 22
-    )
-
-    enginePowerAdjustmentButton = Self.makeControlButton(
-      symbolName: "gauge.with.needle",
-      pointSize: 22
-    )
-
-    logsButton = Self.makeControlButton(
-      symbolName: "apple.terminal",
-      pointSize: 22
-    )
-
-    leftButton = Self.makeDirectionalButton(
-      symbolName: "arrowshape.backward.fill",
-      tintColor: .directionalLeft
-    )
-
-    rightButton = Self.makeDirectionalButton(
-      symbolName: "arrowshape.forward.fill",
-      tintColor: .directionalRight
-    )
-
-    forwardButton = Self.makeDirectionalButton(
-      symbolName: "arrowshape.up.fill",
-      tintColor: .directionalForward
-    )
-
-    backwardButton = Self.makeDirectionalButton(
-      symbolName: "arrowshape.down.fill",
-      tintColor: .directionalBackward
-    )
-
     mcConnection = MCConnection()
     cameraConnection = CameraConnection()
 
@@ -77,45 +40,8 @@ final class FPVRemoteControlViewController: UIViewController, @preconcurrency Po
 
     cameraConnection.delegate = self
     cameraConnection.startScanningForCamera()
-  }
 
-  private static func makeDirectionalButton(
-    symbolName: String,
-    tintColor: UIColor?
-  ) -> UIButton {
-    var config = UIButton.Configuration.filled()
-    config.cornerStyle = .capsule
-    config.baseBackgroundColor = tintColor
-    config.baseForegroundColor = (tintColor == .directionalBackward) ? .black : .white
-
-    let symbolConfig = UIImage.SymbolConfiguration(pointSize: 34, weight: .bold)
-    config.image = UIImage(systemName: symbolName, withConfiguration: symbolConfig)
-    config.contentInsets = .zero
-
-    let button = UIButton(configuration: config)
-    button.translatesAutoresizingMaskIntoConstraints = false
-    button.layer.shadowColor = UIColor.black.cgColor
-    button.layer.shadowOpacity = 0.25
-    button.layer.shadowOffset = CGSize(width: 0, height: 3)
-    button.layer.shadowRadius = 4
-    button.layer.masksToBounds = false
-    return button
-  }
-
-  private static func makeControlButton(
-    symbolName: String,
-    pointSize: CGFloat
-  ) -> UIButton {
-    var config = UIButton.Configuration.glass()
-    config.cornerStyle = .medium
-    let symbolConfig = UIImage.SymbolConfiguration(pointSize: pointSize, weight: .semibold)
-    config.image = UIImage(systemName: symbolName, withConfiguration: symbolConfig)
-    config.baseForegroundColor = .black
-    config.contentInsets = .zero
-
-    let button = UIButton(configuration: config)
-    button.translatesAutoresizingMaskIntoConstraints = false
-    return button
+    loadSavedSettings()
   }
 
   override init(nibName nibNameOrNil: String?, bundle nibBundleOrNil: Bundle?) {
@@ -126,208 +52,53 @@ final class FPVRemoteControlViewController: UIViewController, @preconcurrency Po
     fatalError("init(coder:) has not been implemented")
   }
 
-  override func viewDidLoad() {
-    super.viewDidLoad()
-
-    setupUI()
-    loadSavedSettings()
+  override func loadView() {
+    let fpvRemoteControlView = FPVRemoteControlView()
+    fpvRemoteControlView.delegate = self
+    self.view = fpvRemoteControlView
   }
 
-  // MARK: - UI Setup in Code (Auto Layout & StackViews)
+  // MARK: - FPVRemoteControlViewDelegate
 
-  private func setupUI() {
-    view.backgroundColor = .controllerBackground
-
-    // 1. Left/Right Directional Controls (140x140)
-    let leftControlsContainer = UIView()
-    leftControlsContainer.translatesAutoresizingMaskIntoConstraints = false
-    leftControlsContainer.backgroundColor = .clear
-
-    leftButton.addTarget(self, action: #selector(leftButtonPressed(_:)), for: .touchDown)
-    leftButton.addTarget(self, action: #selector(leftButtonReleased(_:)), for: [.touchUpInside, .touchUpOutside, .touchCancel])
-
-    rightButton.addTarget(self, action: #selector(rightButtonPressed(_:)), for: .touchDown)
-    rightButton.addTarget(self, action: #selector(rightButtonReleased(_:)), for: [.touchUpInside, .touchUpOutside, .touchCancel])
-
-    leftControlsContainer.addSubview(leftButton)
-    leftControlsContainer.addSubview(rightButton)
-
-    NSLayoutConstraint.activate([
-      leftControlsContainer.widthAnchor.constraint(equalToConstant: 140),
-      leftControlsContainer.heightAnchor.constraint(equalToConstant: 140),
-
-      leftButton.leadingAnchor.constraint(equalTo: leftControlsContainer.leadingAnchor),
-      leftButton.topAnchor.constraint(equalTo: leftControlsContainer.topAnchor),
-      leftButton.widthAnchor.constraint(equalToConstant: 76),
-      leftButton.heightAnchor.constraint(equalToConstant: 76),
-
-      rightButton.trailingAnchor.constraint(equalTo: leftControlsContainer.trailingAnchor),
-      rightButton.bottomAnchor.constraint(equalTo: leftControlsContainer.bottomAnchor),
-      rightButton.widthAnchor.constraint(equalToConstant: 76),
-      rightButton.heightAnchor.constraint(equalToConstant: 76)
-    ])
-
-    // 2. Camera View (4:3 aspect ratio)
-    cameraImageView.backgroundColor = .lightGray
-    cameraImageView.layer.borderWidth = 2
-    cameraImageView.layer.borderColor = UIColor.black.cgColor
-
-    NSLayoutConstraint.activate([
-      cameraImageView.widthAnchor.constraint(equalTo: cameraImageView.heightAnchor, multiplier: 4.0 / 3.0)
-    ])
-
-    // 3. Up/Back Directional Controls (140x140)
-    let rightControlsContainer = UIView()
-    rightControlsContainer.translatesAutoresizingMaskIntoConstraints = false
-    rightControlsContainer.backgroundColor = .clear
-
-    forwardButton.addTarget(self, action: #selector(forwardButtonPressed(_:)), for: .touchDown)
-    forwardButton.addTarget(self, action: #selector(forwardButtonReleased(_:)), for: [.touchUpInside, .touchUpOutside, .touchCancel])
-
-    backwardButton.addTarget(self, action: #selector(backwardButtonPressed(_:)), for: .touchDown)
-    backwardButton.addTarget(self, action: #selector(backwardButtonReleased(_:)), for: [.touchUpInside, .touchUpOutside, .touchCancel])
-
-    rightControlsContainer.addSubview(forwardButton)
-    rightControlsContainer.addSubview(backwardButton)
-
-    NSLayoutConstraint.activate([
-      rightControlsContainer.widthAnchor.constraint(equalToConstant: 140),
-      rightControlsContainer.heightAnchor.constraint(equalToConstant: 140),
-
-      forwardButton.trailingAnchor.constraint(equalTo: rightControlsContainer.trailingAnchor),
-      forwardButton.topAnchor.constraint(equalTo: rightControlsContainer.topAnchor),
-      forwardButton.widthAnchor.constraint(equalToConstant: 76),
-      forwardButton.heightAnchor.constraint(equalToConstant: 76),
-
-      backwardButton.leadingAnchor.constraint(equalTo: rightControlsContainer.leadingAnchor),
-      backwardButton.bottomAnchor.constraint(equalTo: rightControlsContainer.bottomAnchor),
-      backwardButton.widthAnchor.constraint(equalToConstant: 76),
-      backwardButton.heightAnchor.constraint(equalToConstant: 76)
-    ])
-
-    // 4. Horizontal StackView for Top/Middle Controls
-    let topControlsStackView = UIStackView(arrangedSubviews: [leftControlsContainer, cameraImageView, rightControlsContainer])
-    topControlsStackView.translatesAutoresizingMaskIntoConstraints = false
-    topControlsStackView.axis = .horizontal
-    topControlsStackView.alignment = .top
-    topControlsStackView.distribution = .equalSpacing
-    topControlsStackView.spacing = 10
-
-    leftControlsContainer.setContentHuggingPriority(.required, for: .horizontal)
-    leftControlsContainer.setContentCompressionResistancePriority(.required, for: .horizontal)
-    rightControlsContainer.setContentHuggingPriority(.required, for: .horizontal)
-    rightControlsContainer.setContentCompressionResistancePriority(.required, for: .horizontal)
-
-    view.addSubview(topControlsStackView)
-
-    // 5. Bottom Controls Bar with Horizontal StackView
-    let bottomControlsView = UIView()
-    bottomControlsView.translatesAutoresizingMaskIntoConstraints = false
-    bottomControlsView.backgroundColor = .bottomBarBackground
-
-    steeringAdjustmentButton.addTarget(self, action: #selector(steeringButtonPressed(_:)), for: .touchUpInside)
-    enginePowerAdjustmentButton.addTarget(self, action: #selector(enginePowerButtonPressed(_:)), for: .touchUpInside)
-    logsButton.addTarget(self, action: #selector(logsButtonPressed(_:)), for: .touchUpInside)
-
-    NSLayoutConstraint.activate([
-      steeringAdjustmentButton.widthAnchor.constraint(equalToConstant: 54),
-      steeringAdjustmentButton.heightAnchor.constraint(equalToConstant: 44),
-      enginePowerAdjustmentButton.widthAnchor.constraint(equalToConstant: 54),
-      enginePowerAdjustmentButton.heightAnchor.constraint(equalToConstant: 44),
-      logsButton.widthAnchor.constraint(equalToConstant: 54),
-      logsButton.heightAnchor.constraint(equalToConstant: 44)
-    ])
-
-    let bottomControlsStackView = UIStackView(arrangedSubviews: [
-      steeringAdjustmentButton,
-      enginePowerAdjustmentButton,
-      logsButton
-    ])
-    bottomControlsStackView.translatesAutoresizingMaskIntoConstraints = false
-    bottomControlsStackView.axis = .horizontal
-    bottomControlsStackView.alignment = .center
-    bottomControlsStackView.distribution = .fill
-    bottomControlsStackView.spacing = 16
-
-    bottomControlsView.addSubview(bottomControlsStackView)
-    view.addSubview(bottomControlsView)
-
-    NSLayoutConstraint.activate([
-      bottomControlsStackView.centerXAnchor.constraint(equalTo: bottomControlsView.centerXAnchor),
-      bottomControlsStackView.centerYAnchor.constraint(equalTo: bottomControlsView.centerYAnchor),
-
-      // Top stack constraints
-      topControlsStackView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 30),
-      topControlsStackView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 16),
-      topControlsStackView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -16),
-      topControlsStackView.bottomAnchor.constraint(lessThanOrEqualTo: bottomControlsView.topAnchor, constant: -10),
-
-      // Bottom bar constraints
-      bottomControlsView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-      bottomControlsView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-      bottomControlsView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
-      bottomControlsView.heightAnchor.constraint(equalToConstant: 60)
-    ])
-  }
-
-  // Forward
-
-  @objc private func forwardButtonPressed(_ sender: UIButton) {
+  func fpvRemoteControlViewDidPressForward(_ view: FPVRemoteControlView) {
     let command = MCConnectionCommands.forward(currentEnginePower).commandValue
     mcConnection.sendCommand(command)
   }
-
-  @objc private func forwardButtonReleased(_ sender: UIButton) {
+  func fpvRemoteControlViewDidReleaseForward(_ view: FPVRemoteControlView) {
     let command = MCConnectionCommands.forward(0).commandValue
     mcConnection.sendCommand(command)
   }
 
-  // Backward
-
-  @objc private func backwardButtonPressed(_ sender: UIButton) {
+  func fpvRemoteControlViewDidPressBackward(_ view: FPVRemoteControlView) {
     let command = MCConnectionCommands.backward(currentEnginePower).commandValue
     mcConnection.sendCommand(command)
   }
-
-  @objc private func backwardButtonReleased(_ sender: UIButton) {
+  func fpvRemoteControlViewDidReleaseBackward(_ view: FPVRemoteControlView) {
     let command = MCConnectionCommands.backward(0).commandValue
     mcConnection.sendCommand(command)
   }
 
-  // Left
-
-  @objc private func leftButtonPressed(_ sender: UIButton) {
+  func fpvRemoteControlViewDidPressLeft(_ view: FPVRemoteControlView) {
     let command = MCConnectionCommands.left(1).commandValue
     mcConnection.sendCommand(command)
   }
-
-  @objc private func leftButtonReleased(_ sender: UIButton) {
+  func fpvRemoteControlViewDidReleaseLeft(_ view: FPVRemoteControlView) {
     let command = MCConnectionCommands.left(0).commandValue
     mcConnection.sendCommand(command)
   }
 
-  // Right
-
-  @objc private func rightButtonPressed(_ sender: UIButton) {
+  func fpvRemoteControlViewDidPressRight(_ view: FPVRemoteControlView) {
     let command = MCConnectionCommands.right(1).commandValue
     mcConnection.sendCommand(command)
   }
-
-  @objc private func rightButtonReleased(_ sender: UIButton) {
+  func fpvRemoteControlViewDidReleaseRight(_ view: FPVRemoteControlView) {
     let command = MCConnectionCommands.right(0).commandValue
     mcConnection.sendCommand(command)
   }
 
-  // Say Hi
+  // MARK: - Control Button Actions
 
-  @objc private func sayHiButtonPressed(_ sender: UIButton) {
-    let command = MCConnectionCommands.sound.commandValue
-    mcConnection.sendCommand(command)
-  }
-
-  // Bottom button actions
-
-  @objc private func steeringButtonPressed(_ sender: UIButton) {
+  func fpvRemoteControlView(_ view: FPVRemoteControlView, didPressSteeringAdjustment sender: UIButton) {
     let powerSliderViewController = PowerSliderViewController()
     powerSliderViewController.delegate = self
     powerSliderViewController.slider.value = Float(currentSteeringAdjustmentValue)
@@ -343,7 +114,7 @@ final class FPVRemoteControlViewController: UIViewController, @preconcurrency Po
     present(powerSliderViewController, animated: true)
   }
 
-  @objc private func enginePowerButtonPressed(_ sender: UIButton) {
+  func fpvRemoteControlView(_ view: FPVRemoteControlView, didPressEnginePowerAdjustment sender: UIButton) {
     let powerSliderViewController = PowerSliderViewController()
     powerSliderViewController.delegate = self
     powerSliderViewController.slider.value = Float(currentEnginePower) / 255.0
@@ -359,7 +130,7 @@ final class FPVRemoteControlViewController: UIViewController, @preconcurrency Po
     present(powerSliderViewController, animated: true)
   }
 
-  @objc private func logsButtonPressed(_ sender: UIButton) {
+  func fpvRemoteControlView(_ view: FPVRemoteControlView, didPressLogs sender: UIButton) {
     let controller = LogsViewController()
     controller.logsTextView.text = logBuffer
     logsViewController = controller
@@ -374,21 +145,14 @@ final class FPVRemoteControlViewController: UIViewController, @preconcurrency Po
     present(controller, animated: true)
   }
 
-  // Logs
+  // MARK: - Logs
 
   private func logMessage(_ message: String) {
-    // TODO: Optimise this
     logBuffer += message + "\n"
     logsViewController?.logsTextView.text = logBuffer
   }
 
-  // Connection handling
-
-  private func disconnectMCConnection() {
-    mcConnection.disconnect()
-  }
-
-  // MCConnectionDelegate
+  // MARK: - MCConnectionDelegate
 
   func mcConnection(_ sender: MCConnection, didDisconnectWithError error: (any Error)?) {
     let errorMessage = "Controller error: " + (error?.localizedDescription ?? "Unknown error")
@@ -400,24 +164,24 @@ final class FPVRemoteControlViewController: UIViewController, @preconcurrency Po
     powerSliderViewController(enginePowerViewController, didChangeValue: 0.5)
   }
 
-  // CameraConnectionDelegate
+  // MARK: - CameraConnectionDelegate
 
   func cameraConnection(_ cameraConnection: CameraConnection, didFailToConnectWithError error: (any Error)?) {
     logMessage(error?.localizedDescription ?? "Unknown error")
   }
 
   func cameraConnection(_ cameraConnection: CameraConnection, didReceiveFrame frame: UIImage?) {
-    if cameraImageView.image == nil {
+    if remoteControlView.cameraImageView.image == nil {
       logMessage("Connected to camera.")
     }
-    cameraImageView.image = frame
+    remoteControlView.cameraImageView.image = frame
   }
 
   func cameraConnectionDidFindCamera(_ cameraConnection: CameraConnection) {
     logMessage("Connecting to camera...")
   }
 
-  // PowerSliderViewControllerDelegate
+  // MARK: - PowerSliderViewControllerDelegate
 
   func powerSliderViewController(_ controller: PowerSliderViewController?, didChangeValue value: CGFloat) {
 
@@ -436,8 +200,7 @@ final class FPVRemoteControlViewController: UIViewController, @preconcurrency Po
     }
   }
 
-  // TODO: Move to a sepparate controller
-  //  Settings persistency
+  // MARK: - Settings Persistency
 
   private func savePowerAdjustment(_ value: Float) {
     UserDefaults.standard.set(value, forKey: "SteeringAdjustment")
@@ -447,7 +210,7 @@ final class FPVRemoteControlViewController: UIViewController, @preconcurrency Po
 
     let savedPowerAdjustment: Float? = UserDefaults.standard.object(forKey: "SteeringAdjustment") as? Float
 
-    if (savedPowerAdjustment != nil) {
+    if savedPowerAdjustment != nil {
       return savedPowerAdjustment!
     }
     return 0
