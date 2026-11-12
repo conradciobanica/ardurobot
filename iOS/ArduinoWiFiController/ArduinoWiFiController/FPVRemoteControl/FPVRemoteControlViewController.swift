@@ -374,7 +374,7 @@ final class FPVRemoteControlViewController: UIViewController, @preconcurrency Po
 
   private func logMessage(_ message: String) {
     // TODO: Optimise this
-    logBuffer += message
+    logBuffer += message + "\n"
     logsViewController?.logsTextView.text = logBuffer
   }
 
@@ -403,7 +403,7 @@ final class FPVRemoteControlViewController: UIViewController, @preconcurrency Po
   }
 
   func cameraConnection(_ cameraConnection: CameraConnection, didReceiveFrame frame: UIImage?) {
-    if cameraImageView.image != nil {
+    if cameraImageView.image == nil {
       logMessage("Connected to camera.")
     }
     cameraImageView.image = frame
