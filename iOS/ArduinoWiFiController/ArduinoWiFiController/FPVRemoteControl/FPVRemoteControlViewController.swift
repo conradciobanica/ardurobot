@@ -32,17 +32,17 @@ final class FPVRemoteControlViewController: UIViewController, @preconcurrency Po
     cameraImageView.translatesAutoresizingMaskIntoConstraints = false
     cameraImageView.contentMode = .scaleAspectFit
 
-    steeringAdjustmentButton = Self.makeBottomButton(
+    steeringAdjustmentButton = Self.makeControlButton(
       symbolName: "steeringwheel.arrow.trianglehead.counterclockwise.and.clockwise",
       pointSize: 22
     )
 
-    enginePowerAdjustmentButton = Self.makeBottomButton(
+    enginePowerAdjustmentButton = Self.makeControlButton(
       symbolName: "gauge.with.needle",
       pointSize: 22
     )
 
-    logsButton = Self.makeBottomButton(
+    logsButton = Self.makeControlButton(
       symbolName: "apple.terminal",
       pointSize: 22
     )
@@ -102,7 +102,7 @@ final class FPVRemoteControlViewController: UIViewController, @preconcurrency Po
     return button
   }
 
-  private static func makeBottomButton(
+  private static func makeControlButton(
     symbolName: String,
     pointSize: CGFloat
   ) -> UIButton {
@@ -238,7 +238,11 @@ final class FPVRemoteControlViewController: UIViewController, @preconcurrency Po
       logsButton.heightAnchor.constraint(equalToConstant: 44)
     ])
 
-    let bottomControlsStackView = UIStackView(arrangedSubviews: [steeringAdjustmentButton, enginePowerAdjustmentButton, logsButton])
+    let bottomControlsStackView = UIStackView(arrangedSubviews: [
+      steeringAdjustmentButton,
+      enginePowerAdjustmentButton,
+      logsButton
+    ])
     bottomControlsStackView.translatesAutoresizingMaskIntoConstraints = false
     bottomControlsStackView.axis = .horizontal
     bottomControlsStackView.alignment = .center
@@ -425,9 +429,7 @@ final class FPVRemoteControlViewController: UIViewController, @preconcurrency Po
       currentSteeringAdjustmentValue = Float(value)
       let command = MCConnectionCommands.power(val).commandValue
       mcConnection.sendCommand(command)
-    }
-    else if controller === enginePowerViewController {
-
+    } else if controller === enginePowerViewController {
       currentEnginePower = val
       let command = MCConnectionCommands.power(val).commandValue
       mcConnection.sendCommand(command)
@@ -436,7 +438,6 @@ final class FPVRemoteControlViewController: UIViewController, @preconcurrency Po
 
   // TODO: Move to a sepparate controller
   //  Settings persistency
-
 
   private func savePowerAdjustment(_ value: Float) {
     UserDefaults.standard.set(value, forKey: "SteeringAdjustment")

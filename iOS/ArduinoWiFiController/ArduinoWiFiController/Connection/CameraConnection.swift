@@ -10,8 +10,8 @@ protocol CameraConnectionDelegate: AnyObject {
   func cameraConnection(_ cameraConnection: CameraConnection, didFailToConnectWithError error: (any Error)?)
 }
 
-final class CameraConnection: NSObject, @unchecked Sendable, NetServiceBrowserDelegate, NetServiceDelegate, URLSessionDataDelegate
-{
+final class CameraConnection: NSObject, @unchecked Sendable {
+
   enum NetServiceError: Error {
     case didNotSearch
     case didNotResolve
@@ -43,8 +43,11 @@ final class CameraConnection: NSObject, @unchecked Sendable, NetServiceBrowserDe
       inDomain: Self.searchedCameraDeviceDomain
     )
   }
+}
 
-  // MARK: - NetServiceBrowserDelegate
+// MARK: - NetServiceBrowserDelegate
+
+extension CameraConnection: NetServiceBrowserDelegate {
 
   func netServiceBrowser(_ browser: NetServiceBrowser, didNotSearch errorDict: [String: NSNumber]) {
     delegate?.cameraConnection(self, didFailToConnectWithError: NetServiceError.didNotSearch)
@@ -60,8 +63,11 @@ final class CameraConnection: NSObject, @unchecked Sendable, NetServiceBrowserDe
       service.resolve(withTimeout: Self.resolveCameraServiceTimeout)
     }
   }
+}
 
-  // MARK: - NetServiceDelegate
+// MARK: - NetServiceDelegate
+
+extension CameraConnection: NetServiceDelegate {
 
   func netService(_ sender: NetService, didNotResolve errorDict: [String: NSNumber]) {
     delegate?.cameraConnection(self, didFailToConnectWithError: NetServiceError.didNotResolve)
@@ -91,8 +97,11 @@ final class CameraConnection: NSObject, @unchecked Sendable, NetServiceBrowserDe
     let task = cameraURLSession?.dataTask(with: request)
     task?.resume()
   }
+}
 
-  // MARK: - URLSessionDataDelegate
+// MARK: - URLSessionDataDelegate
+
+extension CameraConnection: URLSessionDataDelegate {
 
   func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data) {
     cameraImageData.append(data)
@@ -113,7 +122,6 @@ final class CameraConnection: NSObject, @unchecked Sendable, NetServiceBrowserDe
     if let error {
       delegate?.cameraConnection(self, didFailToConnectWithError: error)
     }
-
     // Restart scanning for camera
     startScanningForCamera()
   }

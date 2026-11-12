@@ -71,4 +71,3 @@ final class PowerSliderViewController: UIViewController, UIPopoverPresentationCo
     return .none
   }
 }
-
