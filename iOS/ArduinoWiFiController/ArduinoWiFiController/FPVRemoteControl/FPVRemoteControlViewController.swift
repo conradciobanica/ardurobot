@@ -210,7 +210,7 @@ final class FPVRemoteControlViewController: UIViewController, @preconcurrency Po
     topControlsStackView.translatesAutoresizingMaskIntoConstraints = false
     topControlsStackView.axis = .horizontal
     topControlsStackView.alignment = .top
-    topControlsStackView.distribution = .fill
+    topControlsStackView.distribution = .equalSpacing
     topControlsStackView.spacing = 10
 
     leftControlsContainer.setContentHuggingPriority(.required, for: .horizontal)
