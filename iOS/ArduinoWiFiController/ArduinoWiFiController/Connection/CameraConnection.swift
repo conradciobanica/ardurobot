@@ -82,7 +82,7 @@ extension CameraConnection: NetServiceDelegate {
     guard let videoStreamURL = URL(string: videoStreamAddressString) else { return }
 
     var request = URLRequest(url: videoStreamURL)
-    let authStr = "admin:ConradDlink89"
+    let authStr = "\(Secrets.cameraUser):\(Secrets.cameraPassword)"
     if let authData = authStr.data(using: .utf8) {
       let authValue = "Basic " + authData.base64EncodedString()
       request.setValue(authValue, forHTTPHeaderField: "Authorization")

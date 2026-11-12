@@ -20,6 +20,9 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
+				Secrets/inject_secrets.py,
+				Secrets/Secrets.env,
+				Secrets/Secrets.swift.template.source,
 			);
 			target = 7909E9F21AB46C08009FA383 /* ArduinoWiFiController */;
 		};
@@ -67,6 +70,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 7909EA161AB46C08009FA383 /* Build configuration list for PBXNativeTarget "ArduinoWiFiController" */;
 			buildPhases = (
+				95C3D56130A674B600AFDA34 /* Run Script (Generate Secrets) */,
 				7909E9EF1AB46C08009FA383 /* Sources */,
 				95C3D55030A5BB0800AFDA34 /* Run Script (SwiftLint) */,
 				7909E9F01AB46C08009FA383 /* Frameworks */,
@@ -154,6 +158,25 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "if [[ \"$(uname -m)\" == arm64 ]]\nthen\n    export PATH=\"/opt/homebrew/bin:$PATH\"\nfi\n\nif command -v swiftlint >/dev/null 2>&1\nthen\n    swiftlint\nelse\n    echo \"warning: `swiftlint` command not found - See https://github.com/realm/SwiftLint#installation for installation instructions.\"\nfi\n";
+		};
+		95C3D56130A674B600AFDA34 /* Run Script (Generate Secrets) */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Run Script (Generate Secrets)";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${SRCROOT}/ArduinoWiFiController/Secrets/inject_secrets.py\" \\\n  \"${SRCROOT}/ArduinoWiFiController/Secrets/Secrets.env\" \\\n  \"${SRCROOT}/ArduinoWiFiController/Secrets/Secrets.swift\" \\\n  \"${SRCROOT}/ArduinoWiFiController/Secrets/Secrets.swift.template.source\"\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
