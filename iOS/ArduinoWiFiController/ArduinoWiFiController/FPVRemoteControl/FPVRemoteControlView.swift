@@ -21,6 +21,7 @@ final class FPVRemoteControlView: UIView {
 
   weak var delegate: (any FPVRemoteControlViewDelegate)?
 
+  let cameraContainerView: UIView
   let cameraImageView: UIImageView
 
   let steeringAdjustmentButton: UIButton
@@ -36,6 +37,7 @@ final class FPVRemoteControlView: UIView {
   let backwardButton: UIButton
 
   init() {
+    cameraContainerView = UIView()
     cameraImageView = UIImageView()
 
     steeringAdjustmentButton = UIButton(icon: .steeringAdjustment)
@@ -79,29 +81,48 @@ final class FPVRemoteControlView: UIView {
 
     NSLayoutConstraint.activate([
       leftControlsContainer.widthAnchor.constraint(equalToConstant: 140),
-      leftControlsContainer.heightAnchor.constraint(equalToConstant: 140),
+      leftControlsContainer.heightAnchor.constraint(greaterThanOrEqualToConstant: 140),
 
       leftButton.leadingAnchor.constraint(equalTo: leftControlsContainer.leadingAnchor),
-      leftButton.topAnchor.constraint(equalTo: leftControlsContainer.topAnchor),
+      leftButton.topAnchor.constraint(equalTo: leftControlsContainer.topAnchor, constant: 32),
       leftButton.widthAnchor.constraint(equalToConstant: 76),
       leftButton.heightAnchor.constraint(equalToConstant: 76),
 
-      rightButton.trailingAnchor.constraint(equalTo: leftControlsContainer.trailingAnchor),
-      rightButton.bottomAnchor.constraint(equalTo: leftControlsContainer.bottomAnchor),
+      rightButton.leadingAnchor.constraint(equalTo: leftButton.trailingAnchor, constant: -12),
+      rightButton.topAnchor.constraint(equalTo: leftButton.bottomAnchor, constant: -12),
       rightButton.widthAnchor.constraint(equalToConstant: 76),
       rightButton.heightAnchor.constraint(equalToConstant: 76)
     ])
   }
 
   private func setupCameraImageView() {
+    cameraContainerView.translatesAutoresizingMaskIntoConstraints = false
+    cameraContainerView.setContentHuggingPriority(.defaultLow, for: .vertical)
+    cameraContainerView.setContentHuggingPriority(.defaultLow, for: .horizontal)
+
     cameraImageView.backgroundColor = .lightGray
     cameraImageView.layer.borderWidth = 2
     cameraImageView.layer.borderColor = UIColor.black.cgColor
     cameraImageView.translatesAutoresizingMaskIntoConstraints = false
-    cameraImageView.contentMode = .scaleAspectFit
+    cameraImageView.contentMode = .scaleAspectFill
+
+    cameraContainerView.addSubview(cameraImageView)
+
+    let ratioConstraint = cameraImageView.widthAnchor.constraint(
+      equalTo: cameraImageView.heightAnchor,
+      multiplier: 4.0 / 3.0
+    )
+    ratioConstraint.priority = .defaultHigh
+    ratioConstraint.isActive = true
 
     NSLayoutConstraint.activate([
-      cameraImageView.widthAnchor.constraint(equalTo: cameraImageView.heightAnchor, multiplier: 4.0 / 3.0)
+      cameraImageView.centerXAnchor.constraint(equalTo: cameraContainerView.centerXAnchor),
+      cameraImageView.centerYAnchor.constraint(equalTo: cameraContainerView.centerYAnchor),
+
+      cameraImageView.topAnchor.constraint(equalTo: cameraContainerView.topAnchor),
+      cameraImageView.bottomAnchor.constraint(equalTo: cameraContainerView.bottomAnchor),
+      cameraImageView.leadingAnchor.constraint(equalTo: cameraContainerView.leadingAnchor),
+      cameraImageView.trailingAnchor.constraint(equalTo: cameraContainerView.trailingAnchor)
     ])
   }
 
@@ -117,15 +138,15 @@ final class FPVRemoteControlView: UIView {
 
     NSLayoutConstraint.activate([
       rightControlsContainer.widthAnchor.constraint(equalToConstant: 140),
-      rightControlsContainer.heightAnchor.constraint(equalToConstant: 140),
+      rightControlsContainer.heightAnchor.constraint(greaterThanOrEqualToConstant: 140),
 
       forwardButton.trailingAnchor.constraint(equalTo: rightControlsContainer.trailingAnchor),
-      forwardButton.topAnchor.constraint(equalTo: rightControlsContainer.topAnchor),
+      forwardButton.topAnchor.constraint(equalTo: rightControlsContainer.topAnchor, constant: 32),
       forwardButton.widthAnchor.constraint(equalToConstant: 76),
       forwardButton.heightAnchor.constraint(equalToConstant: 76),
 
-      backwardButton.leadingAnchor.constraint(equalTo: rightControlsContainer.leadingAnchor),
-      backwardButton.bottomAnchor.constraint(equalTo: rightControlsContainer.bottomAnchor),
+      backwardButton.trailingAnchor.constraint(equalTo: forwardButton.leadingAnchor, constant: 12),
+      backwardButton.topAnchor.constraint(equalTo: forwardButton.bottomAnchor, constant: -12),
       backwardButton.widthAnchor.constraint(equalToConstant: 76),
       backwardButton.heightAnchor.constraint(equalToConstant: 76)
     ])
@@ -133,13 +154,13 @@ final class FPVRemoteControlView: UIView {
 
   private func setupContentStacks() {
     let topControlsStackView = UIStackView(
-      arrangedSubviews: [leftControlsContainer, cameraImageView, rightControlsContainer]
+      arrangedSubviews: [leftControlsContainer, cameraContainerView, rightControlsContainer]
     )
     topControlsStackView.translatesAutoresizingMaskIntoConstraints = false
     topControlsStackView.axis = .horizontal
-    topControlsStackView.alignment = .top
-    topControlsStackView.distribution = .equalSpacing
-    topControlsStackView.spacing = 10
+    topControlsStackView.alignment = .fill
+    topControlsStackView.distribution = .fill
+    topControlsStackView.spacing = 16
 
     addSubview(topControlsStackView)
 
@@ -166,14 +187,14 @@ final class FPVRemoteControlView: UIView {
     addSubview(bottomControlsStackView)
 
     NSLayoutConstraint.activate([
-      topControlsStackView.topAnchor.constraint(equalTo: safeAreaLayoutGuide.topAnchor, constant: 30),
+      topControlsStackView.topAnchor.constraint(equalTo: safeAreaLayoutGuide.topAnchor, constant: 16),
       topControlsStackView.leadingAnchor.constraint(equalTo: safeAreaLayoutGuide.leadingAnchor, constant: 16),
       topControlsStackView.trailingAnchor.constraint(equalTo: safeAreaLayoutGuide.trailingAnchor, constant: -16),
-      topControlsStackView.bottomAnchor.constraint(lessThanOrEqualTo: bottomControlsStackView.topAnchor, constant: -10),
+      topControlsStackView.bottomAnchor.constraint(equalTo: bottomControlsStackView.topAnchor, constant: -16),
 
       bottomControlsStackView.bottomAnchor.constraint(equalTo: safeAreaLayoutGuide.bottomAnchor),
       bottomControlsStackView.centerXAnchor.constraint(equalTo: centerXAnchor),
-      bottomControlsStackView.heightAnchor.constraint(equalToConstant: 60)
+      bottomControlsStackView.heightAnchor.constraint(equalToConstant: 44)
     ])
   }
 
