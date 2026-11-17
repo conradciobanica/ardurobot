@@ -5,10 +5,10 @@ import UIKit
 
 final class FPVRemoteControlViewController:
   UIViewController,
-  @preconcurrency FPVRemoteControlViewDelegate,
-  @preconcurrency PowerSliderViewControllerDelegate,
-  @preconcurrency MCConnectionDelegate,
-  @preconcurrency CameraConnectionDelegate {
+  FPVRemoteControlViewDelegate,
+  PowerSliderViewControllerDelegate,
+  MCConnectionDelegate,
+  CameraConnectionDelegate {
 
   private var currentSteeringAdjustmentValue: Float = 0.5
   private var currentEnginePower: CUnsignedChar = 128
@@ -39,7 +39,7 @@ final class FPVRemoteControlViewController:
     mcConnection.connect()
 
     cameraConnection.delegate = self
-    cameraConnection.startScanningForCamera()
+    cameraConnection.startSearchingForCamera()
 
     loadSavedSettings()
   }

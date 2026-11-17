@@ -3,6 +3,7 @@
 import Foundation
 import CocoaAsyncSocket
 
+@MainActor
 protocol MCConnectionDelegate: AnyObject {
   func mcConnectionDelegateDidConnect(_ sender: MCConnection)
   func mcConnection(_ sender: MCConnection, didDisconnectWithError error: (any Error)?)
@@ -54,7 +55,10 @@ final class MCConnection: NSObject, @unchecked Sendable, GCDAsyncSocketDelegate 
     do {
       try socket.connect(toHost: host, onPort: port, withTimeout: Self.timeoutInterval)
     } catch {
-      delegate?.mcConnection(self, didDisconnectWithError: error)
+      DispatchQueue.main.async { [weak self] in
+        guard let self, let delegate else { return }
+        delegate.mcConnection(self, didDisconnectWithError: error)
+      }
     }
   }
 
@@ -85,13 +89,19 @@ final class MCConnection: NSObject, @unchecked Sendable, GCDAsyncSocketDelegate 
   // MARK: - GCDAsyncSocketDelegate
 
   func socket(_ sock: GCDAsyncSocket, didConnectToHost host: String, port: UInt16) {
-    delegate?.mcConnectionDelegateDidConnect(self)
+    DispatchQueue.main.async { [weak self] in
+      guard let self, let delegate else { return }
+      delegate.mcConnectionDelegateDidConnect(self)
+    }
     lastConnectedAddress = sock.connectedHost ?? host
     startPingTimer()
   }
 
   func socketDidDisconnect(_ sock: GCDAsyncSocket, withError err: (any Error)?) {
-    delegate?.mcConnection(self, didDisconnectWithError: err)
+    DispatchQueue.main.async { [weak self] in
+      guard let self, let delegate else { return }
+      delegate.mcConnection(self, didDisconnectWithError: err)
+    }
     stopPingTimer()
 
     // Try to reconnect

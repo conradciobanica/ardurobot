@@ -4,6 +4,7 @@ import Foundation
 import UIKit
 import CocoaAsyncSocket
 
+@MainActor
 protocol CameraConnectionDelegate: AnyObject {
   func cameraConnectionDidFindCamera(_ cameraConnection: CameraConnection)
   func cameraConnection(_ cameraConnection: CameraConnection, didReceiveFrame frame: UIImage?)
@@ -31,7 +32,7 @@ final class CameraConnection: NSObject, @unchecked Sendable {
 
   private var cameraImageData = Data()
 
-  func startScanningForCamera() {
+  func startSearchingForCamera() {
     if netServiceBrowser == nil {
       let browser = NetServiceBrowser()
       browser.delegate = self
@@ -50,18 +51,24 @@ final class CameraConnection: NSObject, @unchecked Sendable {
 extension CameraConnection: NetServiceBrowserDelegate {
 
   func netServiceBrowser(_ browser: NetServiceBrowser, didNotSearch errorDict: [String: NSNumber]) {
-    delegate?.cameraConnection(self, didFailToConnectWithError: NetServiceError.didNotSearch)
+    DispatchQueue.main.async { [weak self] in
+      guard let self, let delegate else { return }
+      delegate.cameraConnection(self, didFailToConnectWithError: NetServiceError.didNotSearch)
+    }
   }
 
   func netServiceBrowser(_ browser: NetServiceBrowser, didFind service: NetService, moreComing: Bool) {
-    if service.name.contains(Self.searchedCameraDeviceName) {
-      delegate?.cameraConnectionDidFindCamera(self)
+    guard service.name.contains(Self.searchedCameraDeviceName) else { return }
 
-      browser.stop()
-      cameraNetService = service
-      service.delegate = self
-      service.resolve(withTimeout: Self.resolveCameraServiceTimeout)
+    DispatchQueue.main.async { [weak self] in
+      guard let self, let delegate else { return }
+      delegate.cameraConnectionDidFindCamera(self)
     }
+
+    browser.stop()
+    cameraNetService = service
+    service.delegate = self
+    service.resolve(withTimeout: Self.resolveCameraServiceTimeout)
   }
 }
 
@@ -70,8 +77,11 @@ extension CameraConnection: NetServiceBrowserDelegate {
 extension CameraConnection: NetServiceDelegate {
 
   func netService(_ sender: NetService, didNotResolve errorDict: [String: NSNumber]) {
-    delegate?.cameraConnection(self, didFailToConnectWithError: NetServiceError.didNotResolve)
-    startScanningForCamera()
+    DispatchQueue.main.async { [weak self] in
+      guard let self, let delegate else { return }
+      delegate.cameraConnection(self, didFailToConnectWithError: NetServiceError.didNotResolve)
+    }
+    startSearchingForCamera()
   }
 
   func netServiceDidResolveAddress(_ sender: NetService) {
@@ -92,7 +102,7 @@ extension CameraConnection: NetServiceDelegate {
 
     let configuration = URLSessionConfiguration.ephemeral
     configuration.timeoutIntervalForRequest = 20
-    cameraURLSession = URLSession(configuration: configuration, delegate: self, delegateQueue: .main)
+    cameraURLSession = URLSession(configuration: configuration, delegate: self, delegateQueue: nil)
 
     let task = cameraURLSession?.dataTask(with: request)
     task?.resume()
@@ -111,7 +121,10 @@ extension CameraConnection: URLSessionDataDelegate {
       let imageData = cameraImageData.subdata(in: 0..<endLocation)
 
       if let frame = UIImage(data: imageData) {
-        delegate?.cameraConnection(self, didReceiveFrame: frame)
+        DispatchQueue.main.async { [weak self] in
+          guard let self, let delegate else { return }
+          delegate.cameraConnection(self, didReceiveFrame: frame)
+        }
       }
 
       cameraImageData = cameraImageData.subdata(in: endLocation..<cameraImageData.count)
@@ -120,9 +133,12 @@ extension CameraConnection: URLSessionDataDelegate {
 
   func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: (any Error)?) {
     if let error {
-      delegate?.cameraConnection(self, didFailToConnectWithError: error)
+      DispatchQueue.main.async { [weak self] in
+        guard let self, let delegate else { return }
+        delegate.cameraConnection(self, didFailToConnectWithError: error)
+      }
     }
-    // Restart scanning for camera
-    startScanningForCamera()
+    // Start search again for the camera
+    startSearchingForCamera()
   }
 }

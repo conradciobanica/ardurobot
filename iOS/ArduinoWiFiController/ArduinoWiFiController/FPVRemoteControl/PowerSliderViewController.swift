@@ -2,6 +2,7 @@
 
 import UIKit
 
+@MainActor
 protocol PowerSliderViewControllerDelegate: AnyObject {
   func powerSliderViewController(_ controller: PowerSliderViewController?, didChangeValue value: CGFloat)
 }

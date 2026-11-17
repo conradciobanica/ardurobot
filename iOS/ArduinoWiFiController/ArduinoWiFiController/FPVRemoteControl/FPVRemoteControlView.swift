@@ -2,6 +2,7 @@
 
 import UIKit
 
+@MainActor
 protocol FPVRemoteControlViewDelegate: AnyObject {
   func fpvRemoteControlViewDidPressLeft(_ view: FPVRemoteControlView)
   func fpvRemoteControlViewDidReleaseLeft(_ view: FPVRemoteControlView)
