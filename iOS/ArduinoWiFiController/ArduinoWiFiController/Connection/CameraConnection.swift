@@ -22,6 +22,9 @@ final class CameraConnection: NSObject, @unchecked Sendable {
   private static let searchedCameraDeviceServiceType = "_http._tcp."
   private static let searchedCameraDeviceDomain = "local."
   private static let resolveCameraServiceTimeout: TimeInterval = 20
+
+  // JPEG SOI/EOI
+  private static let startFrameMarker = Data([0xFF, 0xD8])
   private static let endFrameMarker = Data([0xFF, 0xD9])
 
   weak var delegate: (any CameraConnectionDelegate)?
@@ -116,19 +119,34 @@ extension CameraConnection: URLSessionDataDelegate {
   func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data) {
     cameraImageData.append(data)
 
-    if let range = cameraImageData.range(of: Self.endFrameMarker) {
-      let endLocation = range.upperBound
-      let imageData = cameraImageData.subdata(in: 0..<endLocation)
-
-      if let frame = UIImage(data: imageData) {
-        DispatchQueue.main.async { [weak self] in
-          guard let self, let delegate else { return }
-          delegate.cameraConnection(self, didReceiveFrame: frame)
-        }
-      }
-
-      cameraImageData = cameraImageData.subdata(in: endLocation..<cameraImageData.count)
+    // Extract the last JPEG from the data
+    guard let endRange = cameraImageData.range(
+      of: Self.endFrameMarker,
+      options: .backwards
+    ) else {
+      return
     }
+    guard let startRange = cameraImageData.range(
+      of: Self.startFrameMarker,
+      options: .backwards,
+      in: cameraImageData.startIndex..<endRange.lowerBound
+    ) else {
+      return
+    }
+
+    // Decode and notify
+    let frameRange = startRange.lowerBound..<endRange.upperBound
+    let imageData = cameraImageData.subdata(in: frameRange)
+
+    if let frame = UIImage(data: imageData) {
+      DispatchQueue.main.async { [weak self] in
+        guard let self, let delegate else { return }
+        delegate.cameraConnection(self, didReceiveFrame: frame)
+      }
+    }
+
+    // Clean all the images up to and including the last decoded JPEG
+    cameraImageData.removeSubrange(cameraImageData.startIndex..<endRange.upperBound)
   }
 
   func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: (any Error)?) {
