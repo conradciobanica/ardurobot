@@ -248,16 +248,19 @@ Adafruit_DCMotor *rightMotor = AFMS.getMotor(4);
 
 uint8_t controllerMotorSpeed;
 
-unsigned long lastPingMiliseconds = 0;
+bool isSpinningInPlace = false;
 
+unsigned long lastPingMiliseconds = 0;
 
 void stopPropultionMotor()
 {   
-  if (!controllerMotorSpeed) return;  
+  if (!controllerMotorSpeed && !isSpinningInPlace) return;  
   controllerMotorSpeed = 0;
-    
-  leftMotor->setSpeed(controllerMotorSpeed);
-  rightMotor->setSpeed(controllerMotorSpeed);     
+
+  isSpinningInPlace = false;
+
+  leftMotor->setSpeed(0);
+  rightMotor->setSpeed(0);     
 }
 
 void goForward(int motorSpeed)
@@ -266,6 +269,7 @@ void goForward(int motorSpeed)
     stopPropultionMotor();
   }
   else {    
+    isSpinningInPlace = false;
     controllerMotorSpeed = normalizeSpeed(motorSpeed);
             
     leftMotor->setSpeed(leftMotorSpeedForRequestedSpeed(controllerMotorSpeed));
@@ -282,6 +286,7 @@ void goBackward(int motorSpeed)
     stopPropultionMotor();
   }
   else {    
+    isSpinningInPlace = false;
     controllerMotorSpeed = normalizeSpeed(motorSpeed);
             
     leftMotor->setSpeed(leftMotorSpeedForRequestedSpeed(controllerMotorSpeed));
@@ -290,21 +295,6 @@ void goBackward(int motorSpeed)
     leftMotor->run(FORWARD);
     rightMotor->run(FORWARD);    
   }      
-}
-
-void updateSpeed(int motorSpeed)
-{
-  if (motorSpeed == 0) {
-    stopPropultionMotor();
-  }  
-  else {      
-    if (!controllerMotorSpeed) return;
-    
-    controllerMotorSpeed = motorSpeed;    
-                
-    leftMotor->setSpeed(controllerMotorSpeed);
-    rightMotor->setSpeed(controllerMotorSpeed);      
-  }
 }
 
 void goLeft()
@@ -317,6 +307,7 @@ void goLeft()
     rightMotor->setSpeed(rightSpeed);                        
   }
   else {            
+    isSpinningInPlace = true;
     leftMotor->setSpeed(PROPULTION_MOTOR_MIN_SPEED_TO_SPIN);        
     rightMotor->setSpeed(PROPULTION_MOTOR_MIN_SPEED_TO_SPIN);                        
             
@@ -335,12 +326,28 @@ void goRight()
     rightMotor->setSpeed((uint8_t)(rightSpeed * steeringSpeedAdjustment));        
   }
   else {            
+    isSpinningInPlace = true;
     leftMotor->setSpeed(PROPULTION_MOTOR_MIN_SPEED_TO_SPIN);        
     rightMotor->setSpeed(PROPULTION_MOTOR_MIN_SPEED_TO_SPIN);                        
             
     leftMotor->run(BACKWARD);
     rightMotor->run(FORWARD);          
   }  
+}
+
+void updateSpeed(int motorSpeed)
+{
+  if (motorSpeed == 0) {
+    stopPropultionMotor();
+  }  
+  else {      
+    if (!controllerMotorSpeed) return;
+    
+    controllerMotorSpeed = motorSpeed;    
+                
+    leftMotor->setSpeed(controllerMotorSpeed);
+    rightMotor->setSpeed(controllerMotorSpeed);      
+  }
 }
 
 void resetSteering()
@@ -554,7 +561,7 @@ void loop()
         
     // Read command
     readCommandBuffer();            
-    if (commandBufferHasValidCommand) {
+    if (commandBufferHasValidCommand()) {
       processCommand(commandBuffer[0], commandBuffer[1]);       
       updateLastCommandTime();
     }
