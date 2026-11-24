@@ -29,20 +29,32 @@ final class CameraConnection: NSObject, @unchecked Sendable {
 
   weak var delegate: (any CameraConnectionDelegate)?
 
-  private var netServiceBrowser: NetServiceBrowser?
+  lazy var netServiceBrowser: NetServiceBrowser = {
+    let browser = NetServiceBrowser()
+    browser.delegate = self
+    return browser
+  }()
+
   private var cameraNetService: NetService?
-  private var cameraURLSession: URLSession?
+
+  lazy var cameraURLSession: URLSession = {
+    let configuration = URLSessionConfiguration.ephemeral
+    configuration.timeoutIntervalForRequest = 20
+    return  URLSession(configuration: configuration,
+      delegate: self,
+      delegateQueue: nil // internal serial
+    )
+  }()
 
   private var cameraImageData = Data()
 
-  func startSearchingForCamera() {
-    if netServiceBrowser == nil {
-      let browser = NetServiceBrowser()
-      browser.delegate = self
-      netServiceBrowser = browser
-    }
+  override init() {
+    super.init()
+    startSearchingForCamera()
+  }
 
-    netServiceBrowser?.searchForServices(
+  private func startSearchingForCamera() {
+    netServiceBrowser.searchForServices(
       ofType: Self.searchedCameraDeviceServiceType,
       inDomain: Self.searchedCameraDeviceDomain
     )
@@ -84,17 +96,25 @@ extension CameraConnection: NetServiceDelegate {
       guard let self, let delegate else { return }
       delegate.cameraConnection(self, didFailToConnectWithError: NetServiceError.didNotResolve)
     }
+    cameraNetService = nil
     startSearchingForCamera()
   }
 
   func netServiceDidResolveAddress(_ sender: NetService) {
-    guard let addresses = sender.addresses, let firstAddress = addresses.first else { return }
-    guard let ipAddress = GCDAsyncSocket.host(fromAddress: firstAddress) else { return }
+    guard let addresses = sender.addresses,
+          let firstAddress = addresses.first,
+          let ipAddress = GCDAsyncSocket.host(
+            fromAddress: firstAddress
+          ),
+          let videoStreamURL = URL(
+            string: "http://\(ipAddress):80/video.cgi"
+          )
+          else { return }
 
-    let videoStreamAddressString = "http://\(ipAddress):80/video.cgi"
-    guard let videoStreamURL = URL(string: videoStreamAddressString) else { return }
+    cameraNetService = nil
 
     var request = URLRequest(url: videoStreamURL)
+
     let authStr = "\(Secrets.cameraUser):\(Secrets.cameraPassword)"
     if let authData = authStr.data(using: .utf8) {
       let authValue = "Basic " + authData.base64EncodedString()
@@ -102,13 +122,7 @@ extension CameraConnection: NetServiceDelegate {
     }
 
     cameraImageData = Data()
-
-    let configuration = URLSessionConfiguration.ephemeral
-    configuration.timeoutIntervalForRequest = 20
-    cameraURLSession = URLSession(configuration: configuration, delegate: self, delegateQueue: nil)
-
-    let task = cameraURLSession?.dataTask(with: request)
-    task?.resume()
+    cameraURLSession.dataTask(with: request).resume()
   }
 }
 

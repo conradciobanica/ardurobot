@@ -39,7 +39,6 @@ final class FPVRemoteControlViewController:
     mcConnection.connect()
 
     cameraConnection.delegate = self
-    cameraConnection.startSearchingForCamera()
 
     loadSavedSettings()
   }
