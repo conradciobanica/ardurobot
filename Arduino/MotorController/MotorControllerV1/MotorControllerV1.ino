@@ -1,4 +1,3 @@
-
 // Wi-Fi includes
 
 #include <Adafruit_CC3000.h>
@@ -16,6 +15,12 @@
 #include <Adafruit_MotorShield.h>
 #include "utility/Adafruit_PWMServoDriver.h"
 
+// Secrets
+#if __has_include("secrets.h")
+  #include "secrets.h"
+#else
+  #error "Missing secrets.h — copy secrets.example.h to secrets.h and add your Wi-Fi credentials."
+#endif
 
 //---------------------------------------------------------------------------
 // Wi-Fi Configuration
@@ -24,10 +29,6 @@
 #define ADAFRUIT_CC3000_IRQ   3
 #define ADAFRUIT_CC3000_VBAT  5
 #define ADAFRUIT_CC3000_CS    10
-
-#define WLAN_SSID      "Tele2GatewayFAEE"
-#define WLAN_PASS      "rc5b8vpn"
-#define WLAN_SECURITY  WLAN_SEC_WPA2
 
 #define TCP_LISTEN_PORT            23
 #define TIME_BETWEEN_READ_POOLS    200  // ms

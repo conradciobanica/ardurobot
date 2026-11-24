@@ -11,3 +11,4 @@ DerivedData/
 ArduinoWiFiControllerLocal-Universal.xcconfig
 Secrets.env
 Secrets.swift
+secrets.h
