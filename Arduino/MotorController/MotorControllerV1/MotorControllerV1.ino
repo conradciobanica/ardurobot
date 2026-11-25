@@ -63,7 +63,7 @@ typedef enum ControllerCommands {
 };
 
 
-#define PING_THRESHOLD 10000
+#define PING_THRESHOLD 6000 // 6 seconds
 
 //---------------------------------------------------------------------------
 // PIN Defines
@@ -456,7 +456,6 @@ bool commandBufferHasValidCommand()
 
 bool lastCommandExceededThreshold()
 {
-  // check for 10 seconds threshold
   unsigned long crtMillis = millis();
   return ((crtMillis - lastPingMiliseconds) > PING_THRESHOLD);
 }
@@ -520,7 +519,7 @@ void loop()
       
       clientConnection = communicationServer -> available();
     
-      // Client disconected -> stop engines                
+      // Client disconected -> stop the engines                
       stopPropultionMotor();
         
       if (!clientWasDisconnected) {
@@ -542,7 +541,7 @@ void loop()
         playSoundCommand();        
     }
 
-    // Client not responding -> stop engines          
+    // Client not responding -> stop the engines          
     if (lastCommandExceededThreshold()) {
       
         stopPropultionMotor();

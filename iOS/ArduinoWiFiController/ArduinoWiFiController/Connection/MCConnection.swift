@@ -13,8 +13,11 @@ final class MCConnection: NSObject, @unchecked Sendable, GCDAsyncSocketDelegate 
 
   private static let mcMDNS = "arduino_robot.local"
   private static let port: UInt16 = 23
+
   private static let reconnectTimeInterval: TimeInterval = 5
-  private static let timeoutInterval: TimeInterval = 10
+  private static let connectTimeoutInterval: TimeInterval = 10
+  private static let writeTimeoutInterval: TimeInterval = 2
+  private static let pingInterval: TimeInterval = 3
 
   weak var delegate: (any MCConnectionDelegate)?
 
@@ -46,14 +49,14 @@ final class MCConnection: NSObject, @unchecked Sendable, GCDAsyncSocketDelegate 
 
   func sendCommand(_ command: Data) {
     guard socket.isConnected else { return }
-    socket.write(command, withTimeout: Self.timeoutInterval, tag: 0)
+    socket.write(command, withTimeout: Self.writeTimeoutInterval, tag: 0)
   }
 
   // MARK: - Private
 
   private func initializeConnection(toHost host: String, port: UInt16) {
     do {
-      try socket.connect(toHost: host, onPort: port, withTimeout: Self.timeoutInterval)
+      try socket.connect(toHost: host, onPort: port, withTimeout: Self.connectTimeoutInterval)
     } catch {
       DispatchQueue.main.async { [weak self] in
         guard let self, let delegate else { return }
@@ -67,7 +70,7 @@ final class MCConnection: NSObject, @unchecked Sendable, GCDAsyncSocketDelegate 
   private func startPingTimer() {
     guard pingTimer == nil else { return }
     let timer = Timer(
-      timeInterval: 5,
+      timeInterval: Self.pingInterval,
       target: self,
       selector: #selector(pingTimerFired(_:)),
       userInfo: nil,
