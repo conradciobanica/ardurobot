@@ -190,7 +190,7 @@ final class FPVRemoteControlViewController:
       savePowerAdjustment(Float(value))
 
       currentSteeringAdjustmentValue = Float(value)
-      let command = MCConnectionCommands.power(val).commandValue
+      let command = MCConnectionCommands.steering(val).commandValue
       mcConnection.sendCommand(command)
     } else if controller === enginePowerViewController {
       currentEnginePower = val
