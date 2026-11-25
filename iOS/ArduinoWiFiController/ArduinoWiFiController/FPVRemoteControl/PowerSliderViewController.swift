@@ -4,7 +4,7 @@ import UIKit
 
 @MainActor
 protocol PowerSliderViewControllerDelegate: AnyObject {
-  func powerSliderViewController(_ controller: PowerSliderViewController?, didChangeValue value: CGFloat)
+  func powerSliderViewController(_ controller: PowerSliderViewController?, didChangeValue value: Float)
 }
 
 final class PowerSliderViewController: UIViewController, UIPopoverPresentationControllerDelegate {
@@ -56,7 +56,7 @@ final class PowerSliderViewController: UIViewController, UIPopoverPresentationCo
   }
 
   @objc private func sliderValueChanged(_ sender: UISlider) {
-    delegate?.powerSliderViewController(self, didChangeValue: CGFloat(slider.value))
+    delegate?.powerSliderViewController(self, didChangeValue: slider.value)
   }
 
   // MARK: - UIPopoverPresentationControllerDelegate

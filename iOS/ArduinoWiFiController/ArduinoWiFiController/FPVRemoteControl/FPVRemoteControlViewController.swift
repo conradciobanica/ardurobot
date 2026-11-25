@@ -11,12 +11,13 @@ final class FPVRemoteControlViewController:
   CameraConnectionDelegate {
 
   private var currentSteeringAdjustmentValue: Float = 0.5
-  private var currentEnginePower: CUnsignedChar = 64 // 25% Power
+  private var currentEnginePower: UInt8 = 64 // 25% Power
 
   private var logBuffer = ""
 
   private let mcConnection: MCConnection
   private let cameraConnection: CameraConnection
+  private let persistedConfiguration: FPVRemoteControlPersistedConfiguration
 
   private var steeringAdjustmentPowerViewController: PowerSliderViewController?
   private var enginePowerViewController: PowerSliderViewController?
@@ -32,6 +33,7 @@ final class FPVRemoteControlViewController:
   init() {
     mcConnection = MCConnection()
     cameraConnection = CameraConnection()
+    persistedConfiguration = FPVRemoteControlPersistedConfiguration()
 
     super.init(nibName: nil, bundle: nil)
 
@@ -40,7 +42,7 @@ final class FPVRemoteControlViewController:
 
     cameraConnection.delegate = self
 
-    loadSavedSettings()
+    loadPersistedConfiguration()
   }
 
   override init(nibName nibNameOrNil: String?, bundle nibBundleOrNil: Bundle?) {
@@ -100,7 +102,7 @@ final class FPVRemoteControlViewController:
   func fpvRemoteControlView(_ view: FPVRemoteControlView, didPressSteeringAdjustment sender: UIButton) {
     let powerSliderViewController = PowerSliderViewController()
     powerSliderViewController.delegate = self
-    powerSliderViewController.slider.value = Float(currentSteeringAdjustmentValue)
+    powerSliderViewController.slider.value = currentSteeringAdjustmentValue
     steeringAdjustmentPowerViewController = powerSliderViewController
 
     if let popover = powerSliderViewController.popoverPresentationController {
@@ -160,7 +162,7 @@ final class FPVRemoteControlViewController:
 
   func mcConnectionDelegateDidConnect(_ sender: MCConnection) {
     logMessage("Controller connected!")
-    powerSliderViewController(enginePowerViewController, didChangeValue: 0.5)
+    sendStartupConfiguration()
   }
 
   // MARK: - CameraConnectionDelegate
@@ -182,14 +184,12 @@ final class FPVRemoteControlViewController:
 
   // MARK: - PowerSliderViewControllerDelegate
 
-  func powerSliderViewController(_ controller: PowerSliderViewController?, didChangeValue value: CGFloat) {
-
-    let val: CUnsignedChar  = CUnsignedChar(value * 255)
+  func powerSliderViewController(_ controller: PowerSliderViewController?, didChangeValue value: Float) {
+    let val = UInt8(value * 255)
 
     if controller === steeringAdjustmentPowerViewController {
-      savePowerAdjustment(Float(value))
-
-      currentSteeringAdjustmentValue = Float(value)
+      persistedConfiguration.steeringdjustment = value
+      currentSteeringAdjustmentValue = value
       let command = MCConnectionCommands.steering(val).commandValue
       mcConnection.sendCommand(command)
     } else if controller === enginePowerViewController {
@@ -201,25 +201,14 @@ final class FPVRemoteControlViewController:
 
   // MARK: - Settings Persistency
 
-  private func savePowerAdjustment(_ value: Float) {
-    UserDefaults.standard.set(value, forKey: "SteeringAdjustment")
+  private func loadPersistedConfiguration() {
+    currentSteeringAdjustmentValue = persistedConfiguration.steeringdjustment
   }
 
-  private func loadSavedPowerAdjustment() -> Float {
+  private func sendStartupConfiguration() {
+    let steeringVal = UInt8(currentSteeringAdjustmentValue * 255)
+    mcConnection.sendCommand(MCConnectionCommands.steering(steeringVal).commandValue)
 
-    let savedPowerAdjustment: Float? = UserDefaults.standard.object(forKey: "SteeringAdjustment") as? Float
-
-    if savedPowerAdjustment != nil {
-      return savedPowerAdjustment!
-    }
-    return 0
-  }
-
-  private func loadSavedSettings() {
-    var powerAdjustment = loadSavedPowerAdjustment()
-    if powerAdjustment == 0 {
-      powerAdjustment = 0.5
-    }
-    currentSteeringAdjustmentValue = Float(powerAdjustment)
+    mcConnection.sendCommand(MCConnectionCommands.power(currentEnginePower).commandValue)
   }
 }
