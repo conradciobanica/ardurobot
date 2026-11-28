@@ -95,12 +95,10 @@ void setupWiFi(bool reboot) {
     }
 
     cc3000->reboot();
-
     if (!cc3000->connectToAP(WLAN_SSID, WLAN_PASS, WLAN_SECURITY)) {
       while (1)
         ;
     }
-
     while (!cc3000->checkDHCP()) {
       delay(500);
     }
@@ -108,6 +106,8 @@ void setupWiFi(bool reboot) {
     if (Serial) {
       Serial.println("Wi-Fi reboot done.");
     }
+
+    communicationServer->begin();
     return;
   }
 
@@ -489,6 +489,7 @@ void loop() {
       clientWasDisconnected = true;
 
       setupWiFi(true);  // Force reboot of the device to properly reconnect
+      enableMDNS();      
 
       playControllerReadySound();
     }
