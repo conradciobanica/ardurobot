@@ -31,7 +31,7 @@
 #define ADAFRUIT_CC3000_CS 10
 
 #define TCP_LISTEN_PORT 23
-#define TIME_BETWEEN_READ_POOLS 200   // ms
+#define TIME_BETWEEN_READ_POOLS 15    // ms
 #define TIME_BETWEEN_MDNS_UPDATES 50  // ms
 
 #define MDNS_NAME "arduino_robot"
