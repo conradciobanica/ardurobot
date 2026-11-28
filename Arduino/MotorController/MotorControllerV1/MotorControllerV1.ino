@@ -86,7 +86,7 @@ void setupPins() {
 
 Adafruit_CC3000 *cc3000;
 Adafruit_CC3000_Server *communicationServer;
-Adafruit_CC3000_ClientRef clientConnection = NULL;
+Adafruit_CC3000_ClientRef clientConnection = nullptr;
 
 MDNSResponder *mdns;
 
@@ -514,7 +514,7 @@ void loop() {
       stopPropultionMotor();
       playControllerDisconnectedSound();
 
-      clientConnection = NULL;
+      clientConnection = nullptr;
       clientWasDisconnected = true;
 
       setupWiFi(true);  // Force reboot of the device to properly reconnect
@@ -557,7 +557,7 @@ void loop() {
       stopPropultionMotor();
 
       clientConnection.close();
-      clientConnection = NULL;  // Nullifying this should not cause a leak because the owner is the server.
+      clientConnection = nullptr;  // Nullifying this should not cause a leak because the owner is the server.
       clientWasDisconnected = true;
 
       playControllerDisconnectedSound();
