@@ -150,8 +150,8 @@ void enableMDNS() {
 // Motor helpers processing
 //---------------------------------------------------------------------------
 
-float leftEnginePowerAndjustment = 0;
-float rightEnginePowerAndjustment = 0;
+float leftMotorPowerAndjustment = 0;
+float rightMotorPowerAndjustment = 0;
 
 float steeringSpeedAdjustment = 0.7f;
 
@@ -163,19 +163,19 @@ uint8_t normalizeSpeed(uint8_t inSpeed) {
 }
 
 uint8_t leftMotorSpeedForRequestedSpeed(uint8_t requestedSpeed) {
-  if (!leftEnginePowerAndjustment) {
+  if (!leftMotorPowerAndjustment) {
     return requestedSpeed;
   }
 
-  return requestedSpeed * leftEnginePowerAndjustment;
+  return requestedSpeed * leftMotorPowerAndjustment;
 }
 
 uint8_t rightMotorSpeedForRequestedSpeed(uint8_t requestedSpeed) {
-  if (!rightEnginePowerAndjustment) {
+  if (!rightMotorPowerAndjustment) {
     return requestedSpeed;
   }
 
-  return requestedSpeed * rightEnginePowerAndjustment;
+  return requestedSpeed * rightMotorPowerAndjustment;
 }
 
 //---------------------------------------------------------------------------
@@ -350,11 +350,11 @@ void resetSteering() {
 void updateSteeringBallance(uint8_t value) {
   value = normalizeSpeed(value);
 
-  int leftEnginePower = value;
-  int rightRigthPower = 255 - value;
+  int leftMotorPower = value;
+  int rightMotorPower = 255 - value;
 
-  leftEnginePowerAndjustment = leftEnginePower / 255. + 0.5;   // to get close to 1 which is full power.
-  rightEnginePowerAndjustment = rightRigthPower / 255. + 0.5;  // to get close to 1 which is full power.
+  leftMotorPowerAndjustment = leftMotorPower / 255. + 0.5;   // to get close to 1 which is full power.
+  rightMotorPowerAndjustment = rightMotorPower / 255. + 0.5;  // to get close to 1 which is full power.
 }
 
 void updateLastCommandTime() {
@@ -493,7 +493,7 @@ void loop() {
 
       clientConnection = communicationServer->available();
 
-      // Client disconected -> stop the engines
+      // Client disconected -> stop the motors
       stopPropultionMotor();
 
       if (!clientWasDisconnected) {
@@ -514,7 +514,7 @@ void loop() {
       playSoundCommand();
     }
 
-    // Client not responding -> stop the engines
+    // Client not responding -> stop the motors
     if (lastCommandExceededThreshold()) {
 
       stopPropultionMotor();
