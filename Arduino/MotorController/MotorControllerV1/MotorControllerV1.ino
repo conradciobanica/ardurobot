@@ -527,6 +527,7 @@ void loop() {
 
       stopPropultionMotor();
 
+      clientConnection.close();
       clientConnection = NULL;  // Nullifying this should not cause a leak because the owner is the server.
       clientWasDisconnected = true;
 
