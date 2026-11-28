@@ -252,7 +252,8 @@ bool isSpinningInPlace = false;
 unsigned long lastPingMiliseconds = 0;
 
 void stopPropultionMotor() {
-  if (!controllerMotorSpeed && !isSpinningInPlace) return;
+  if ((controllerMotorSpeed == 0) && (isSpinningInPlace == false)) return;
+  
   controllerMotorSpeed = 0;
 
   isSpinningInPlace = false;
@@ -292,7 +293,7 @@ void goBackward(int motorSpeed) {
 }
 
 void goLeft() {
-  if (controllerMotorSpeed) {
+  if (controllerMotorSpeed > 0) {
     uint8_t leftSpeed = leftMotorSpeedForRequestedSpeed(controllerMotorSpeed);
     uint8_t rightSpeed = rightMotorSpeedForRequestedSpeed(controllerMotorSpeed);
 
@@ -309,7 +310,7 @@ void goLeft() {
 }
 
 void goRight() {
-  if (controllerMotorSpeed) {
+  if (controllerMotorSpeed > 0) {
     uint8_t leftSpeed = leftMotorSpeedForRequestedSpeed(controllerMotorSpeed);
     uint8_t rightSpeed = rightMotorSpeedForRequestedSpeed(controllerMotorSpeed);
 
@@ -329,7 +330,7 @@ void updateSpeed(int motorSpeed) {
   if (motorSpeed == 0) {
     stopPropultionMotor();
   } else {
-    if (!controllerMotorSpeed) return;
+    if (controllerMotorSpeed == 0) return;
 
     controllerMotorSpeed = motorSpeed;
 
@@ -339,7 +340,7 @@ void updateSpeed(int motorSpeed) {
 }
 
 void resetSteering() {
-  if (!controllerMotorSpeed) {
+  if (controllerMotorSpeed == 0) {
     stopPropultionMotor();
   } else {
     leftMotor->setSpeed(leftMotorSpeedForRequestedSpeed(controllerMotorSpeed));
