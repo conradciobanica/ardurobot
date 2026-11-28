@@ -62,38 +62,38 @@ final class FPVRemoteControlViewController:
   // MARK: - FPVRemoteControlViewDelegate
 
   func fpvRemoteControlViewDidPressForward(_ view: FPVRemoteControlView) {
-    let command = MCConnectionCommands.forward(currentEnginePower).commandValue
+    let command = MCConnectionCommand.forward(currentEnginePower).commandValue
     mcConnection.sendCommand(command)
   }
   func fpvRemoteControlViewDidReleaseForward(_ view: FPVRemoteControlView) {
-    let command = MCConnectionCommands.forward(0).commandValue
+    let command = MCConnectionCommand.forward(0).commandValue
     mcConnection.sendCommand(command)
   }
 
   func fpvRemoteControlViewDidPressBackward(_ view: FPVRemoteControlView) {
-    let command = MCConnectionCommands.backward(currentEnginePower).commandValue
+    let command = MCConnectionCommand.backward(currentEnginePower).commandValue
     mcConnection.sendCommand(command)
   }
   func fpvRemoteControlViewDidReleaseBackward(_ view: FPVRemoteControlView) {
-    let command = MCConnectionCommands.backward(0).commandValue
+    let command = MCConnectionCommand.backward(0).commandValue
     mcConnection.sendCommand(command)
   }
 
   func fpvRemoteControlViewDidPressLeft(_ view: FPVRemoteControlView) {
-    let command = MCConnectionCommands.left(1).commandValue
+    let command = MCConnectionCommand.left(1).commandValue
     mcConnection.sendCommand(command)
   }
   func fpvRemoteControlViewDidReleaseLeft(_ view: FPVRemoteControlView) {
-    let command = MCConnectionCommands.left(0).commandValue
+    let command = MCConnectionCommand.left(0).commandValue
     mcConnection.sendCommand(command)
   }
 
   func fpvRemoteControlViewDidPressRight(_ view: FPVRemoteControlView) {
-    let command = MCConnectionCommands.right(1).commandValue
+    let command = MCConnectionCommand.right(1).commandValue
     mcConnection.sendCommand(command)
   }
   func fpvRemoteControlViewDidReleaseRight(_ view: FPVRemoteControlView) {
-    let command = MCConnectionCommands.right(0).commandValue
+    let command = MCConnectionCommand.right(0).commandValue
     mcConnection.sendCommand(command)
   }
 
@@ -190,11 +190,11 @@ final class FPVRemoteControlViewController:
     if controller === steeringAdjustmentPowerViewController {
       persistedConfiguration.steeringdjustment = value
       currentSteeringAdjustmentValue = value
-      let command = MCConnectionCommands.steering(val).commandValue
+      let command = MCConnectionCommand.steering(val).commandValue
       mcConnection.sendCommand(command)
     } else if controller === enginePowerViewController {
       currentEnginePower = val
-      let command = MCConnectionCommands.power(val).commandValue
+      let command = MCConnectionCommand.power(val).commandValue
       mcConnection.sendCommand(command)
     }
   }
@@ -207,8 +207,8 @@ final class FPVRemoteControlViewController:
 
   private func sendStartupConfiguration() {
     let steeringVal = UInt8(currentSteeringAdjustmentValue * 255)
-    mcConnection.sendCommand(MCConnectionCommands.steering(steeringVal).commandValue)
+    mcConnection.sendCommand(MCConnectionCommand.steering(steeringVal).commandValue)
 
-    mcConnection.sendCommand(MCConnectionCommands.power(currentEnginePower).commandValue)
+    mcConnection.sendCommand(MCConnectionCommand.power(currentEnginePower).commandValue)
   }
 }

@@ -2,7 +2,7 @@
 
 import Foundation
 
-enum MCConnectionCommands {
+enum MCConnectionCommand {
 
   static let commandEnd = UInt8(ascii: "\n")
 

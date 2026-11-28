@@ -86,7 +86,7 @@ final class MCConnection: NSObject, @unchecked Sendable, GCDAsyncSocketDelegate 
   }
 
   @objc private func pingTimerFired(_ timer: Timer) {
-    sendCommand(MCConnectionCommands.ping.commandValue)
+    sendCommand(MCConnectionCommand.ping.commandValue)
   }
 
   // MARK: - GCDAsyncSocketDelegate
