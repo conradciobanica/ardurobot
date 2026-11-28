@@ -34,8 +34,10 @@
 #define TIME_BETWEEN_READ_POOLS 15    // ms
 #define TIME_BETWEEN_MDNS_UPDATES 50  // ms
 
-#define MDNS_NAME "arduino_robot"
+#define WIFI_STATUS_CHECK_INTERVAL  1000  // ms
+#define WIFI_REBOOT_GRACE_PERIOD 3000     // ms
 
+#define MDNS_NAME "arduino_robot"
 
 //---------------------------------------------------------------------------
 // Propultion Motor Limits
@@ -62,7 +64,6 @@ typedef enum ControllerCommands {
   PING_COMMAND = 200  // Controller ping to know if the controller is still connected
 };
 
-
 #define PING_THRESHOLD 6000  // 6 seconds
 
 //---------------------------------------------------------------------------
@@ -86,6 +87,10 @@ Adafruit_CC3000_Server *communicationServer;
 Adafruit_CC3000_ClientRef clientConnection = NULL;
 
 MDNSResponder *mdns;
+
+bool clientWasDisconnected = true;
+unsigned long lastWiFiCheckMillis = 0;
+unsigned long wifiDisconnectedSince = 0;
 
 void setupWiFi(bool reboot) {
   // Reebot does not seem to properly restart the device.
@@ -144,6 +149,31 @@ void enableMDNS() {
       Serial.println("Error in starting MDNS");
     }
   }
+}
+
+bool shouldRebootWiFi() {
+  unsigned long now = millis();
+
+  if (now - lastWiFiCheckMillis < WIFI_STATUS_CHECK_INTERVAL)
+    return false; // Prevent the frequent pooling of cc3000->getStatus()
+
+  lastWiFiCheckMillis = now;
+
+  if (cc3000->getStatus() == STATUS_CONNECTED) {
+    wifiDisconnectedSince = 0;
+    return false;
+  }
+
+  if (wifiDisconnectedSince == 0) {
+    wifiDisconnectedSince = now;
+    return false;
+  }
+
+  if (now - wifiDisconnectedSince < WIFI_REBOOT_GRACE_PERIOD)
+    return false; // Give a chance to the cc3000 to reconnect on it's own
+
+  wifiDisconnectedSince = 0;
+  return true;
 }
 
 //---------------------------------------------------------------------------
@@ -470,9 +500,6 @@ void setup() {
   playControllerReadySound();
 }
 
-
-bool clientWasDisconnected = true;
-
 void loop() {
   // Using this internal loop to allow the use of "continue"
   while (true) {
@@ -481,8 +508,7 @@ void loop() {
     turnOnLightIfNecessary();
 
     // Check if the Wi-Fi module is still connected
-    if (cc3000->getStatus() != STATUS_CONNECTED) {
-
+    if (shouldRebootWiFi()) {
       stopPropultionMotor();
       playControllerDisconnectedSound();
 
