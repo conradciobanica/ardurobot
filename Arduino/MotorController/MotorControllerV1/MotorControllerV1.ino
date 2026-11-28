@@ -92,7 +92,9 @@ void setupWiFi(bool reboot)
 {     
   // Reebot does not seem to properly restart the device.
   if (reboot) {    
-     Serial.println("Prepare to reboot");    
+    if (Serial) {
+      Serial.println("Prepare to reboot Wi-Fi");
+    }
       
      cc3000 -> reboot();
    
@@ -104,8 +106,10 @@ void setupWiFi(bool reboot)
         delay(500);
      }  
       
-     Serial.println("Reboot done.");                
-     return;
+    if (Serial) {      
+      Serial.println("Wi-Fi reboot done.");                
+    }
+    return;
   }
     
   // Create the handler on demand.  
@@ -136,7 +140,9 @@ void enableMDNS()
   }
   
   if (!mdns -> begin(MDNS_NAME, *cc3000)) {
-    Serial.println("Error in starting MDNS");
+    if (Serial) {
+      Serial.println("Error in starting MDNS");
+    }
   }  
 }
 
