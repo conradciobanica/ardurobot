@@ -1,3 +1,5 @@
+// This file is distributed under the MIT License <https://mit-license.org>
+
 // Wi-Fi includes
 
 #include <Adafruit_CC3000.h>

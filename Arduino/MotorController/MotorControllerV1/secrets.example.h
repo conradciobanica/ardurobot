@@ -1,3 +1,5 @@
+// This file is distributed under the MIT License <https://mit-license.org>
+
 #pragma once
 
 #define WLAN_SSID      "your-ssid"
