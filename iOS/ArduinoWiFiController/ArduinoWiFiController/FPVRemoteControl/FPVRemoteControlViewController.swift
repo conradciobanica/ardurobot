@@ -11,7 +11,7 @@ final class FPVRemoteControlViewController:
   CameraConnectionDelegate {
 
   private var currentSteeringAdjustmentValue: Float = 0.5
-  private var currentEnginePower: UInt8 = 64 // 25% Power
+  private var currentEnginePower: UInt8 = 51 // 20% Power
 
   private var logBuffer = ""
 
