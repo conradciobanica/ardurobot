@@ -483,6 +483,7 @@ void loop() {
     // Check if the Wi-Fi module is still connected
     if (cc3000->getStatus() != STATUS_CONNECTED) {
 
+      stopPropultionMotor();
       playControllerDisconnectedSound();
 
       clientConnection = NULL;
