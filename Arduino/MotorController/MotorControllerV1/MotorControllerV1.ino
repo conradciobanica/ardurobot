@@ -417,15 +417,21 @@ void resetCommandBuffer() {
   memset(commandBuffer, 0, COMMAND_BUFFER_SIZE);
 }
 
-void readCommandBuffer() {
+bool readCommandBuffer() {
   int crtByte = 0;
-  while (crtByte < 3) {
+  unsigned long startMillis = millis();  
+
+  while (crtByte < COMMAND_BUFFER_SIZE) {
     if (clientConnection.available()) {
       uint8_t ch = clientConnection.read();
       commandBuffer[crtByte] = ch;
       ++crtByte;
+    } else if (millis() - startMillis > 250) {
+      // Return on incomplete/broken commands to avoid potential infinite loops
+      return false; 
     }
   }
+  return true;
 }
 
 bool commandBufferHasValidCommand() {
@@ -534,8 +540,7 @@ void loop() {
     }
 
     // Read command
-    readCommandBuffer();
-    if (commandBufferHasValidCommand()) {
+    if (readCommandBuffer() && commandBufferHasValidCommand()) {
       processCommand(commandBuffer[0], commandBuffer[1]);
       updateLastCommandTime();
     }
