@@ -63,9 +63,11 @@ typedef enum ControllerCommands {
   POWER_COMMAND = 5,
   STEERING_ADJUSTMENT_COMMAND = 6,
 
-  SOUND_COMMAND = 7,  // Play a predefined sound
+  SOUND_COMMAND = 7, // Play a predefined sound
 
-  PING_COMMAND = 200  // Controller ping to know if the controller is still connected
+  FUNCTIONAL_COMMAND_END_MARKER = 8, // Marker to check for valid commands. Always set as n + 1, where n is the last functional command.
+
+  PING_COMMAND = 200 // Controller ping to know if the controller is still connected
 };
 
 #define PING_THRESHOLD 6000  // 6 seconds
@@ -397,8 +399,9 @@ void updateLastCommandTime() {
 // Command processing
 //---------------------------------------------------------------------------
 
-#define COMMAND_BUFFER_SIZE 3
+#define COMMAND_BUFFER_SIZE 2
 uint8_t commandBuffer[COMMAND_BUFFER_SIZE];
+uint8_t commandByteIndex = 0;
 
 void processCommand(uint8_t cmd, uint8_t value) {
   switch (cmd) {
@@ -444,29 +447,31 @@ void processCommand(uint8_t cmd, uint8_t value) {
   }
 }
 
-void resetCommandBuffer() {
-  memset(commandBuffer, 0, COMMAND_BUFFER_SIZE);
+bool isValidCommandId(uint8_t cmd) {
+  return (cmd >= FORWARD_COMMAND && cmd < FUNCTIONAL_COMMAND_END_MARKER) || cmd == PING_COMMAND;
 }
 
-bool readCommandBuffer() {
-  int crtByte = 0;
-  unsigned long startMillis = millis();  
+void processIncomingCommand() {
+  while (clientConnection && clientConnection.available()) {
+    uint8_t ch = clientConnection.read();
 
-  while (crtByte < COMMAND_BUFFER_SIZE) {
-    if (clientConnection.available()) {
-      uint8_t ch = clientConnection.read();
-      commandBuffer[crtByte] = ch;
-      ++crtByte;
-    } else if (millis() - startMillis > 250) {
-      // Return on incomplete/broken commands to avoid potential infinite loops
-      return false; 
+    if (ch == '\n') {
+      if (commandByteIndex == COMMAND_BUFFER_SIZE && isValidCommandId(commandBuffer[0])) {
+        processCommand(commandBuffer[0], commandBuffer[1]);
+        updateLastCommandTime();
+      }
+      // Reset on every '\n' so any short/corrupted fragment realigns immediately
+      commandByteIndex = 0;
+      memset(commandBuffer, 0, COMMAND_BUFFER_SIZE);      
+    } else if (commandByteIndex < COMMAND_BUFFER_SIZE) {
+      commandBuffer[commandByteIndex++] = ch;
+    } else {
+      // Received a 3rd non-newline byte (extra stray byte in stream):
+      // slide the window left so the following [cmd, val, '\n'] may still align
+      commandBuffer[0] = commandBuffer[1];
+      commandBuffer[1] = ch;
     }
   }
-  return true;
-}
-
-bool commandBufferHasValidCommand() {
-  return commandBuffer[2] == '\n' && commandBuffer[0] >= FORWARD_COMMAND && commandBuffer[0] <= PING_COMMAND;
 }
 
 bool lastCommandExceededThreshold() {
@@ -567,11 +572,7 @@ void loop() {
 
     // Read the available commands
     if (clientConnection.available()) {
-      if (readCommandBuffer() && commandBufferHasValidCommand()) {
-        processCommand(commandBuffer[0], commandBuffer[1]);
-        updateLastCommandTime();
-      }
-      resetCommandBuffer();
+      processIncomingCommand();
     }
   }
 }
