@@ -17,7 +17,10 @@
 #include <Adafruit_MotorShield.h>
 #include "utility/Adafruit_PWMServoDriver.h"
 
-// Secrets
+// Local includes
+
+#include "sound.h"
+
 #if __has_include("secrets.h")
 #include "secrets.h"
 #else
@@ -235,37 +238,34 @@ void turnOnLightIfNecessary() {
 // Sound
 //---------------------------------------------------------------------------
 
+const Note READY_MELODY[] = {
+  { 440, 200 },
+  { 494, 500 },
+  { 523, 500 }
+};
+
+const Note DISCONNECTED_MELODY[] = {
+  { 440, 1000 }
+};
+
+const Note COMMAND_MELODY[] = {
+  { 523, 200 },
+  { 494, 200 },
+  { 523, 200 }
+};
+
+SoundPlayer soundPlayer(SOUND_PIN);
+
 void playControllerReadySound() {
-  tone(SOUND_PIN, 440, 200);
-  delay(200);
-
-  tone(SOUND_PIN, 494, 500);
-  delay(500);
-
-  tone(SOUND_PIN, 523, 500);
-  delay(500);
-
-  noTone(SOUND_PIN);
+  soundPlayer.play(READY_MELODY, 3);
 }
 
 void playControllerDisconnectedSound() {
-  tone(SOUND_PIN, 440, 1000);
-  delay(1000);
-
-  noTone(SOUND_PIN);
+  soundPlayer.play(DISCONNECTED_MELODY, 1);
 }
 
 void playSoundCommand() {
-  tone(SOUND_PIN, 523, 200);
-  delay(200);
-
-  tone(SOUND_PIN, 494, 200);
-  delay(200);
-
-  tone(SOUND_PIN, 523, 200);
-  delay(200);
-
-  noTone(SOUND_PIN);
+  soundPlayer.play(COMMAND_MELODY, 3);
 }
 
 //---------------------------------------------------------------------------
@@ -505,6 +505,8 @@ void setup() {
 void loop() {
   // Using this internal loop to allow the use of "continue"
   while (true) {
+    // Advance any ongoing sound
+    soundPlayer.update();
 
     // Light
     turnOnLightIfNecessary();
