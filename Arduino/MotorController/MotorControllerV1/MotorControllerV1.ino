@@ -36,7 +36,6 @@
 #define ADAFRUIT_CC3000_CS 10
 
 #define TCP_LISTEN_PORT 23
-#define TIME_BETWEEN_READ_POOLS 15    // ms
 #define TIME_BETWEEN_MDNS_UPDATES 50  // ms
 
 #define WIFI_STATUS_CHECK_INTERVAL  1000  // ms
@@ -566,17 +565,13 @@ void loop() {
       continue;
     }
 
-    // Check for available data
-    if (!clientConnection.available()) {
-      delay(TIME_BETWEEN_READ_POOLS);
-      continue;
+    // Read the available commands
+    if (clientConnection.available()) {
+      if (readCommandBuffer() && commandBufferHasValidCommand()) {
+        processCommand(commandBuffer[0], commandBuffer[1]);
+        updateLastCommandTime();
+      }
+      resetCommandBuffer();
     }
-
-    // Read command
-    if (readCommandBuffer() && commandBufferHasValidCommand()) {
-      processCommand(commandBuffer[0], commandBuffer[1]);
-      updateLastCommandTime();
-    }
-    resetCommandBuffer();
   }
 }
