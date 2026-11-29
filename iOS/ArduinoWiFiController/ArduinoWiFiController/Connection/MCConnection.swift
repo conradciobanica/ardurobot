@@ -18,7 +18,7 @@ final class MCConnection: NSObject, @unchecked Sendable, GCDAsyncSocketDelegate 
   private static let reconnectTimeInterval: TimeInterval = 3
   private static let connectTimeoutInterval: TimeInterval = 10
   private static let writeTimeoutInterval: TimeInterval = 2
-  private static let pingInterval: TimeInterval = 3
+  private static let pingInterval: TimeInterval = 2
 
   weak var delegate: (any MCConnectionDelegate)?
 
@@ -69,6 +69,8 @@ final class MCConnection: NSObject, @unchecked Sendable, GCDAsyncSocketDelegate 
   // MARK: - Ping Timer
 
   private func startPingTimer() {
+    assert(Thread.isMainThread)
+
     guard pingTimer == nil else { return }
     let timer = Timer(
       timeInterval: Self.pingInterval,
@@ -77,11 +79,13 @@ final class MCConnection: NSObject, @unchecked Sendable, GCDAsyncSocketDelegate 
       userInfo: nil,
       repeats: true
     )
-    RunLoop.current.add(timer, forMode: .default)
+    RunLoop.main.add(timer, forMode: .common)
     pingTimer = timer
   }
 
   private func stopPingTimer() {
+    assert(Thread.isMainThread)
+
     pingTimer?.invalidate()
     pingTimer = nil
   }
@@ -119,18 +123,18 @@ final class MCConnection: NSObject, @unchecked Sendable, GCDAsyncSocketDelegate 
     DispatchQueue.main.async { [weak self] in
       guard let self, let delegate else { return }
       delegate.mcConnectionDelegateDidConnect(self)
+      startPingTimer()
     }
 
     lastConnectedAddress = sock.connectedHost ?? host
-    startPingTimer()
   }
 
   func socketDidDisconnect(_ sock: GCDAsyncSocket, withError err: (any Error)?) {
     DispatchQueue.main.async { [weak self] in
       guard let self, let delegate else { return }
       delegate.mcConnection(self, didDisconnectWithError: err)
+      stopPingTimer()
     }
-    stopPingTimer()
 
     // Try to reconnect
     DispatchQueue.main.asyncAfter(deadline: .now() + Self.reconnectTimeInterval) { [weak self] in
