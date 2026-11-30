@@ -8,26 +8,42 @@ protocol ConfigSliderViewControllerDelegate: AnyObject {
 }
 
 final class ConfigSliderViewController: UIViewController, UIPopoverPresentationControllerDelegate {
+  let slider: UISlider
 
-  let slider: UISlider = {
-    let slider = UISlider()
+  weak var delegate: (any ConfigSliderViewControllerDelegate)?
+
+  private let valueUpdateNotificationDebouncer = Debouncer()
+
+  init() {
+    slider = UISlider()
+
+    super.init(nibName: nil, bundle: nil)
+
+    view.backgroundColor = .clear
+    modalPresentationStyle = .popover
+    preferredContentSize = CGSize(width: 300, height: 60)
+    popoverPresentationController?.delegate = self
+
     slider.minimumValue = 0.0
     slider.maximumValue = 1.0
     slider.value = 0.5
     slider.translatesAutoresizingMaskIntoConstraints = false
-    return slider
-  }()
+    slider.addGestureRecognizer(UITapGestureRecognizer(
+      target: self,
+      action: #selector(handleSliderTap(_:))
+    ))
+    slider.addTarget(
+      self,
+      action: #selector(sliderValueChanged(_:)),
+      for: .valueChanged
+    )
+    view.addSubview(slider)
 
-  private let valueUpdateNotificationDebouncer = Debouncer()
-
-  weak var delegate: (any ConfigSliderViewControllerDelegate)?
-
-  init() {
-    super.init(nibName: nil, bundle: nil)
-
-    modalPresentationStyle = .popover
-    preferredContentSize = CGSize(width: 300, height: 60)
-    popoverPresentationController?.delegate = self
+    NSLayoutConstraint.activate([
+      slider.centerYAnchor.constraint(equalTo: view.centerYAnchor),
+      slider.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
+      slider.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16)
+    ])
   }
 
   override init(nibName nibNameOrNil: String?, bundle nibBundleOrNil: Bundle?) {
@@ -38,24 +54,7 @@ final class ConfigSliderViewController: UIViewController, UIPopoverPresentationC
     fatalError("init(coder:) has not been implemented")
   }
 
-  override func viewDidLoad() {
-    super.viewDidLoad()
-    setupUI()
-  }
-
-  private func setupUI() {
-    view.backgroundColor = .clear
-
-    slider.addTarget(self, action: #selector(sliderValueChanged(_:)), for: .valueChanged)
-
-    view.addSubview(slider)
-
-    NSLayoutConstraint.activate([
-      slider.centerYAnchor.constraint(equalTo: view.centerYAnchor),
-      slider.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
-      slider.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16)
-    ])
-  }
+  // MARK: Events
 
   @objc private func sliderValueChanged(_ sender: UISlider) {
     valueUpdateNotificationDebouncer.call { [weak self] in
@@ -64,7 +63,19 @@ final class ConfigSliderViewController: UIViewController, UIPopoverPresentationC
     }
   }
 
-  // MARK: - UIPopoverPresentationControllerDelegate
+  @objc private func handleSliderTap(_ gesture: UITapGestureRecognizer) {
+    guard !slider.isHighlighted else { return }
+
+    let point = gesture.location(in: slider)
+    let clampedX = min(max(point.x, 0), slider.bounds.width)
+    let fraction = Float(clampedX / slider.bounds.width)
+    let newValue = slider.minimumValue + fraction * (slider.maximumValue - slider.minimumValue)
+
+    slider.setValue(newValue, animated: true)
+    slider.sendActions(for: .valueChanged)
+  }
+
+  // MARK: UIPopoverPresentationControllerDelegate
 
   func adaptivePresentationStyle(for controller: UIPresentationController) -> UIModalPresentationStyle {
     return .none
