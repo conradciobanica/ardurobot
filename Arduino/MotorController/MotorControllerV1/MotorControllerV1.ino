@@ -363,10 +363,10 @@ void updateSpeed(int motorSpeed) {
   } else {
     if (controllerMotorSpeed == 0) return;
 
-    controllerMotorSpeed = motorSpeed;
+    controllerMotorSpeed = normalizeSpeed(motorSpeed);
 
-    leftMotor->setSpeed(controllerMotorSpeed);
-    rightMotor->setSpeed(controllerMotorSpeed);
+    leftMotor->setSpeed(leftMotorSpeedForRequestedSpeed(controllerMotorSpeed));
+    rightMotor->setSpeed(rightMotorSpeedForRequestedSpeed(controllerMotorSpeed));    
   }
 }
 
