@@ -2,7 +2,10 @@
 
 import UIKit
 
-final class LogsViewController: UIViewController, UIPopoverPresentationControllerDelegate {
+final class LogsViewController:
+  UIViewController,
+  UIPopoverPresentationControllerDelegate,
+  LogsSourceDelegate {
 
   let logsTextView: UITextView = {
     let textView = UITextView()
@@ -14,8 +17,15 @@ final class LogsViewController: UIViewController, UIPopoverPresentationControlle
     return textView
   }()
 
-  init() {
+  let source: LogsSource
+
+  init(with source: LogsSource) {
+    self.source = source
+
     super.init(nibName: nil, bundle: nil)
+
+    source.delegate = self
+    logsTextView.text = source.logBuffer
 
     modalPresentationStyle = .popover
     preferredContentSize = CGSize(width: 300, height: 200)
@@ -48,7 +58,7 @@ final class LogsViewController: UIViewController, UIPopoverPresentationControlle
     ])
   }
 
-  // MARK: - UIPopoverPresentationControllerDelegate
+  // MARK: UIPopoverPresentationControllerDelegate
 
   func adaptivePresentationStyle(for controller: UIPresentationController) -> UIModalPresentationStyle {
     return .none
@@ -59,5 +69,30 @@ final class LogsViewController: UIViewController, UIPopoverPresentationControlle
     traitCollection: UITraitCollection
   ) -> UIModalPresentationStyle {
     return .none
+  }
+
+  // MARK: LogsSourceDelegate
+
+  func logsSourceDidUpdateLogs(_ source: LogsSource) {
+    logsTextView.text = source.logBuffer
+  }
+}
+
+// MARK: - LogsSource
+
+@MainActor
+protocol LogsSourceDelegate: AnyObject {
+  func logsSourceDidUpdateLogs(_ source: LogsSource)
+}
+
+@MainActor
+final class LogsSource {
+  private(set) var logBuffer = ""
+
+  weak var delegate: (any LogsSourceDelegate)?
+
+  func logMessage(_ message: String) {
+    logBuffer += message + "\n"
+    delegate?.logsSourceDidUpdateLogs(self)
   }
 }

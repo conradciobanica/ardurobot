@@ -10,15 +10,15 @@ final class RemoteControlViewController:
   MCConnectionDelegate,
   CameraConnectionDelegate {
 
-  private var logBuffer = ""
-
   private let mcConnection: MCConnection
   private let cameraConnection: CameraConnection
   private let persistentConfiguration: PersistentConfiguration
 
   private var steeringAdjustmentPowerViewController: ConfigSliderViewController?
   private var motorPowerViewController: ConfigSliderViewController?
+
   private var logsViewController: LogsViewController?
+  private let logsSource: LogsSource
 
   private var remoteControlView: RemoteControlView {
     guard let remoteControlView = view as? RemoteControlView else {
@@ -31,6 +31,7 @@ final class RemoteControlViewController:
     mcConnection = MCConnection()
     cameraConnection = CameraConnection()
     persistentConfiguration = PersistentConfiguration()
+    logsSource = LogsSource()
 
     super.init(nibName: nil, bundle: nil)
 
@@ -54,7 +55,7 @@ final class RemoteControlViewController:
     self.view = remoteControlView
   }
 
-  // MARK: - RemoteControlViewDelegate
+  // MARK: RemoteControlViewDelegate
 
   func remoteControlViewDidPressForward(_ view: RemoteControlView) {
     let command = MCConnectionCommand.forward(persistentConfiguration.motorPower).commandValue
@@ -92,7 +93,7 @@ final class RemoteControlViewController:
     mcConnection.sendCommand(command)
   }
 
-  // MARK: - Control Button Actions
+  // MARK: Control Button Actions
 
   func remoteControlView(_ view: RemoteControlView, didPressSteeringAdjustment sender: UIButton) {
     let configSliderViewController = ConfigSliderViewController()
@@ -127,8 +128,7 @@ final class RemoteControlViewController:
   }
 
   func remoteControlView(_ view: RemoteControlView, didPressLogs sender: UIButton) {
-    let controller = LogsViewController()
-    controller.logsTextView.text = logBuffer
+    let controller = LogsViewController(with: logsSource)
     logsViewController = controller
 
     if let popover = controller.popoverPresentationController {
@@ -141,43 +141,36 @@ final class RemoteControlViewController:
     present(controller, animated: true)
   }
 
-  // MARK: - Logs
-
-  private func logMessage(_ message: String) {
-    logBuffer += message + "\n"
-    logsViewController?.logsTextView.text = logBuffer
-  }
-
-  // MARK: - MCConnectionDelegate
+  // MARK: MCConnectionDelegate
 
   func mcConnection(_ sender: MCConnection, didDisconnectWithError error: (any Error)?) {
     let errorMessage = "Controller error: " + (error?.localizedDescription ?? "Unknown error")
-    logMessage(errorMessage)
+    logsSource.logMessage(errorMessage)
   }
 
   func mcConnectionDelegateDidConnect(_ sender: MCConnection) {
-    logMessage("Controller connected!")
+    logsSource.logMessage("Controller connected!")
     sendStartupConfiguration()
   }
 
-  // MARK: - CameraConnectionDelegate
+  // MARK: CameraConnectionDelegate
 
   func cameraConnection(_ cameraConnection: CameraConnection, didFailToConnectWithError error: (any Error)?) {
-    logMessage(error?.localizedDescription ?? "Unknown error")
+    logsSource.logMessage(error?.localizedDescription ?? "Unknown error")
   }
 
   func cameraConnection(_ cameraConnection: CameraConnection, didReceiveFrame frame: UIImage?) {
     if remoteControlView.cameraImageView.image == nil {
-      logMessage("Connected to camera.")
+      logsSource.logMessage("Connected to camera.")
     }
     remoteControlView.cameraImageView.image = frame
   }
 
   func cameraConnectionDidFindCamera(_ cameraConnection: CameraConnection) {
-    logMessage("Connecting to camera...")
+    logsSource.logMessage("Connecting to camera...")
   }
 
-  // MARK: - PowerSliderViewControllerDelegate
+  // MARK: PowerSliderViewControllerDelegate
 
   func configSliderViewController(_ controller: ConfigSliderViewController?, didChangeValue value: Float) {
     let val = UInt8(value * 255)
@@ -193,7 +186,7 @@ final class RemoteControlViewController:
     }
   }
 
-  // MARK: - Settings Persistency
+  // MARK: Settings Persistency
 
   private func sendStartupConfiguration() {
     let steeringVal = UInt8(persistentConfiguration.steeringAdjustment * 255)
