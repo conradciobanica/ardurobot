@@ -17,7 +17,7 @@ final class FPVRemoteControlViewController:
 
   private let mcConnection: MCConnection
   private let cameraConnection: CameraConnection
-  private let persistedConfiguration: FPVRemoteControlPersistedConfiguration
+  private let persistedConfiguration: UserDefaultsPersistedConfiguration
 
   private var steeringAdjustmentPowerViewController: PowerSliderViewController?
   private var enginePowerViewController: PowerSliderViewController?
@@ -33,7 +33,7 @@ final class FPVRemoteControlViewController:
   init() {
     mcConnection = MCConnection()
     cameraConnection = CameraConnection()
-    persistedConfiguration = FPVRemoteControlPersistedConfiguration()
+    persistedConfiguration = UserDefaultsPersistedConfiguration()
 
     super.init(nibName: nil, bundle: nil)
 
