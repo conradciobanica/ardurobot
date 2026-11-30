@@ -278,10 +278,8 @@ Adafruit_MotorShield AFMS = Adafruit_MotorShield();
 Adafruit_DCMotor *leftMotor = AFMS.getMotor(3);
 Adafruit_DCMotor *rightMotor = AFMS.getMotor(4);
 
-uint8_t controllerMotorSpeed;
-
+uint8_t controllerMotorSpeed = 0;
 bool isSpinningInPlace = false;
-
 unsigned long lastPingMiliseconds = 0;
 
 void stopPropultionMotor() {
