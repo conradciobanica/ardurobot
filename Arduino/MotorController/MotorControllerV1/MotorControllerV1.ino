@@ -192,10 +192,7 @@ float rightMotorPowerAndjustment = 0;
 float steeringSpeedAdjustment = 0.7f;
 
 uint8_t normalizeSpeed(uint8_t inSpeed) {
-  inSpeed = min(255, inSpeed);
-  inSpeed = max(PROPULTION_MOTOR_MIN_SPEED_TO_SPIN, inSpeed);
-
-  return inSpeed;
+  return constrain(inSpeed, PROPULTION_MOTOR_MIN_SPEED_TO_SPIN, PROPULTION_MOTOR_MAX_SPEED_TO_SPIN);
 }
 
 uint8_t leftMotorSpeedForRequestedSpeed(uint8_t requestedSpeed) {
