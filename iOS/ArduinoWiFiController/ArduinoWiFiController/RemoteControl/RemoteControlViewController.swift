@@ -14,7 +14,7 @@ final class RemoteControlViewController:
 
   private let mcConnection: MCConnection
   private let cameraConnection: CameraConnection
-  private let persistedConfiguration: UserDefaultsPersistedConfiguration
+  private let persistentConfiguration: PersistentConfiguration
 
   private var steeringAdjustmentPowerViewController: ConfigSliderViewController?
   private var motorPowerViewController: ConfigSliderViewController?
@@ -30,7 +30,7 @@ final class RemoteControlViewController:
   init() {
     mcConnection = MCConnection()
     cameraConnection = CameraConnection()
-    persistedConfiguration = UserDefaultsPersistedConfiguration()
+    persistentConfiguration = PersistentConfiguration()
 
     super.init(nibName: nil, bundle: nil)
 
@@ -57,7 +57,7 @@ final class RemoteControlViewController:
   // MARK: - RemoteControlViewDelegate
 
   func remoteControlViewDidPressForward(_ view: RemoteControlView) {
-    let command = MCConnectionCommand.forward(persistedConfiguration.motorPower).commandValue
+    let command = MCConnectionCommand.forward(persistentConfiguration.motorPower).commandValue
     mcConnection.sendCommand(command)
   }
   func remoteControlViewDidReleaseForward(_ view: RemoteControlView) {
@@ -66,7 +66,7 @@ final class RemoteControlViewController:
   }
 
   func remoteControlViewDidPressBackward(_ view: RemoteControlView) {
-    let command = MCConnectionCommand.backward(persistedConfiguration.motorPower).commandValue
+    let command = MCConnectionCommand.backward(persistentConfiguration.motorPower).commandValue
     mcConnection.sendCommand(command)
   }
   func remoteControlViewDidReleaseBackward(_ view: RemoteControlView) {
@@ -97,7 +97,7 @@ final class RemoteControlViewController:
   func remoteControlView(_ view: RemoteControlView, didPressSteeringAdjustment sender: UIButton) {
     let configSliderViewController = ConfigSliderViewController()
     configSliderViewController.delegate = self
-    configSliderViewController.slider.value = persistedConfiguration.steeringAdjustment
+    configSliderViewController.slider.value = persistentConfiguration.steeringAdjustment
     steeringAdjustmentPowerViewController = configSliderViewController
 
     if let popover = configSliderViewController.popoverPresentationController {
@@ -113,7 +113,7 @@ final class RemoteControlViewController:
   func remoteControlView(_ view: RemoteControlView, didPressMotorPowerAdjustment sender: UIButton) {
     let configSliderViewController = ConfigSliderViewController()
     configSliderViewController.delegate = self
-    configSliderViewController.slider.value = Float(persistedConfiguration.motorPower) / 255.0
+    configSliderViewController.slider.value = Float(persistentConfiguration.motorPower) / 255.0
     motorPowerViewController = configSliderViewController
 
     if let popover = configSliderViewController.popoverPresentationController {
@@ -183,11 +183,11 @@ final class RemoteControlViewController:
     let val = UInt8(value * 255)
 
     if controller === steeringAdjustmentPowerViewController {
-      persistedConfiguration.steeringAdjustment = value
+      persistentConfiguration.steeringAdjustment = value
       let command = MCConnectionCommand.steering(val).commandValue
       mcConnection.sendCommand(command)
     } else if controller === motorPowerViewController {
-      persistedConfiguration.motorPower = val
+      persistentConfiguration.motorPower = val
       let command = MCConnectionCommand.power(val).commandValue
       mcConnection.sendCommand(command)
     }
@@ -196,9 +196,9 @@ final class RemoteControlViewController:
   // MARK: - Settings Persistency
 
   private func sendStartupConfiguration() {
-    let steeringVal = UInt8(persistedConfiguration.steeringAdjustment * 255)
+    let steeringVal = UInt8(persistentConfiguration.steeringAdjustment * 255)
     mcConnection.sendCommand(MCConnectionCommand.steering(steeringVal).commandValue)
 
-    mcConnection.sendCommand(MCConnectionCommand.power(persistedConfiguration.motorPower).commandValue)
+    mcConnection.sendCommand(MCConnectionCommand.power(persistentConfiguration.motorPower).commandValue)
   }
 }

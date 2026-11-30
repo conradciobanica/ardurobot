@@ -2,7 +2,7 @@
 
 import Foundation
 
-class UserDefaultsPersistedConfiguration {
+class PersistentConfiguration {
 
   private let userDefaults: UserDefaults
 

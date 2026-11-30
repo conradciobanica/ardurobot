@@ -2,7 +2,7 @@
 
 import Foundation
 
-extension UserDefaultsPersistedConfiguration {
+extension PersistentConfiguration {
 
   static let defaultSteeringAdjustment: Float = 0.5
   static let defaultMotorPower: UInt8 = UInt8.max / 5 // ~20%
