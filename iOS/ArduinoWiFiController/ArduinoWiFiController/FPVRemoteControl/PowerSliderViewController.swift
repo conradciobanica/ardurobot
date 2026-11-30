@@ -18,6 +18,8 @@ final class PowerSliderViewController: UIViewController, UIPopoverPresentationCo
     return slider
   }()
 
+  private let valueUpdateNotificationDebouncer = Debouncer()
+
   weak var delegate: (any PowerSliderViewControllerDelegate)?
 
   init() {
@@ -56,7 +58,10 @@ final class PowerSliderViewController: UIViewController, UIPopoverPresentationCo
   }
 
   @objc private func sliderValueChanged(_ sender: UISlider) {
-    delegate?.powerSliderViewController(self, didChangeValue: slider.value)
+    valueUpdateNotificationDebouncer.call { [weak self] in
+      guard let self, let delegate else { return }
+      delegate.powerSliderViewController(self, didChangeValue: slider.value)
+    }
   }
 
   // MARK: - UIPopoverPresentationControllerDelegate
