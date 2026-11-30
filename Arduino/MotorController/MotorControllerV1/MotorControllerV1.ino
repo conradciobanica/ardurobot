@@ -448,21 +448,32 @@ void processCommand(uint8_t cmd, uint8_t value) {
 }
 
 bool isValidCommandId(uint8_t cmd) {
-  return (cmd >= FORWARD_COMMAND && cmd < FUNCTIONAL_COMMAND_END_MARKER) || cmd == PING_COMMAND;
+  if (cmd >= FORWARD_COMMAND && cmd < FUNCTIONAL_COMMAND_END_MARKER) 
+    return true;
+  if (cmd == PING_COMMAND)
+    return true;
+
+  if (cmd == COMMAND_FRAME_DELIMITER)
+    return false;
+  return false;
+}
+
+void resetCommandBuffer() {
+  commandByteIndex = 0;
+  memset(commandBuffer, 0, COMMAND_BUFFER_SIZE);      
 }
 
 void processIncomingCommand() {
   while (clientConnection && clientConnection.available()) {
     uint8_t ch = clientConnection.read();
 
-    if (ch == COMMAND_FRAME_DELIMITER) {
+    if (ch == COMMAND_FRAME_DELIMITER && commandByteIndex != 1) { // avoid reading a value (idx 1) as COMMAND_FRAME_DELIMITER
       if (commandByteIndex == COMMAND_BUFFER_SIZE && isValidCommandId(commandBuffer[0])) {
         processCommand(commandBuffer[0], commandBuffer[1]);
         updateLastCommandTime();
       }
       // Reset on every COMMAND_FRAME_DELIMITER so any short/corrupted fragment realigns immediately
-      commandByteIndex = 0;
-      memset(commandBuffer, 0, COMMAND_BUFFER_SIZE);      
+      resetCommandBuffer();
     } else if (commandByteIndex < COMMAND_BUFFER_SIZE) {
       commandBuffer[commandByteIndex++] = ch;
     } else {
@@ -547,8 +558,8 @@ void loop() {
       delay(TIME_BETWEEN_MDNS_UPDATES);
       continue;
     } else if (clientWasDisconnected) {
-
       clientWasDisconnected = false;
+      resetCommandBuffer();      
 
       // Set start point for the time when the client connects.
       updateLastCommandTime();
