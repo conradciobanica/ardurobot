@@ -3,23 +3,23 @@
 import UIKit
 
 @MainActor
-protocol FPVRemoteControlViewDelegate: AnyObject {
-  func fpvRemoteControlViewDidPressLeft(_ view: FPVRemoteControlView)
-  func fpvRemoteControlViewDidReleaseLeft(_ view: FPVRemoteControlView)
-  func fpvRemoteControlViewDidPressRight(_ view: FPVRemoteControlView)
-  func fpvRemoteControlViewDidReleaseRight(_ view: FPVRemoteControlView)
-  func fpvRemoteControlViewDidPressForward(_ view: FPVRemoteControlView)
-  func fpvRemoteControlViewDidReleaseForward(_ view: FPVRemoteControlView)
-  func fpvRemoteControlViewDidPressBackward(_ view: FPVRemoteControlView)
-  func fpvRemoteControlViewDidReleaseBackward(_ view: FPVRemoteControlView)
-  func fpvRemoteControlView(_ view: FPVRemoteControlView, didPressSteeringAdjustment sender: UIButton)
-  func fpvRemoteControlView(_ view: FPVRemoteControlView, didPressEnginePowerAdjustment sender: UIButton)
-  func fpvRemoteControlView(_ view: FPVRemoteControlView, didPressLogs sender: UIButton)
+protocol RemoteControlViewDelegate: AnyObject {
+  func remoteControlViewDidPressLeft(_ view: RemoteControlView)
+  func remoteControlViewDidReleaseLeft(_ view: RemoteControlView)
+  func remoteControlViewDidPressRight(_ view: RemoteControlView)
+  func remoteControlViewDidReleaseRight(_ view: RemoteControlView)
+  func remoteControlViewDidPressForward(_ view: RemoteControlView)
+  func remoteControlViewDidReleaseForward(_ view: RemoteControlView)
+  func remoteControlViewDidPressBackward(_ view: RemoteControlView)
+  func remoteControlViewDidReleaseBackward(_ view: RemoteControlView)
+  func remoteControlView(_ view: RemoteControlView, didPressSteeringAdjustment sender: UIButton)
+  func remoteControlView(_ view: RemoteControlView, didPressEnginePowerAdjustment sender: UIButton)
+  func remoteControlView(_ view: RemoteControlView, didPressLogs sender: UIButton)
 }
 
-final class FPVRemoteControlView: UIView {
+final class RemoteControlView: UIView {
 
-  weak var delegate: (any FPVRemoteControlViewDelegate)?
+  weak var delegate: (any RemoteControlViewDelegate)?
 
   let cameraContainerView: UIView
   let cameraImageView: UIImageView
@@ -222,46 +222,46 @@ final class FPVRemoteControlView: UIView {
   }
 
   @objc private func forwardButtonPressed(_ sender: UIButton) {
-    delegate?.fpvRemoteControlViewDidPressForward(self)
+    delegate?.remoteControlViewDidPressForward(self)
   }
 
   @objc private func forwardButtonReleased(_ sender: UIButton) {
-    delegate?.fpvRemoteControlViewDidReleaseForward(self)
+    delegate?.remoteControlViewDidReleaseForward(self)
   }
 
   @objc private func backwardButtonPressed(_ sender: UIButton) {
-    delegate?.fpvRemoteControlViewDidPressBackward(self)
+    delegate?.remoteControlViewDidPressBackward(self)
   }
 
   @objc private func backwardButtonReleased(_ sender: UIButton) {
-    delegate?.fpvRemoteControlViewDidReleaseBackward(self)
+    delegate?.remoteControlViewDidReleaseBackward(self)
   }
 
   @objc private func leftButtonPressed(_ sender: UIButton) {
-    delegate?.fpvRemoteControlViewDidPressLeft(self)
+    delegate?.remoteControlViewDidPressLeft(self)
   }
 
   @objc private func leftButtonReleased(_ sender: UIButton) {
-    delegate?.fpvRemoteControlViewDidReleaseLeft(self)
+    delegate?.remoteControlViewDidReleaseLeft(self)
   }
 
   @objc private func rightButtonPressed(_ sender: UIButton) {
-    delegate?.fpvRemoteControlViewDidPressRight(self)
+    delegate?.remoteControlViewDidPressRight(self)
   }
 
   @objc private func rightButtonReleased(_ sender: UIButton) {
-    delegate?.fpvRemoteControlViewDidReleaseRight(self)
+    delegate?.remoteControlViewDidReleaseRight(self)
   }
 
   @objc private func steeringButtonPressed(_ sender: UIButton) {
-    delegate?.fpvRemoteControlView(self, didPressSteeringAdjustment: sender)
+    delegate?.remoteControlView(self, didPressSteeringAdjustment: sender)
   }
 
   @objc private func enginePowerButtonPressed(_ sender: UIButton) {
-    delegate?.fpvRemoteControlView(self, didPressEnginePowerAdjustment: sender)
+    delegate?.remoteControlView(self, didPressEnginePowerAdjustment: sender)
   }
 
   @objc private func logsButtonPressed(_ sender: UIButton) {
-    delegate?.fpvRemoteControlView(self, didPressLogs: sender)
+    delegate?.remoteControlView(self, didPressLogs: sender)
   }
 }

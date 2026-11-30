@@ -2,7 +2,7 @@
 
 import UIKit
 
-enum FPVControlIcon: String {
+enum RemoteControlIcon: String {
   case left = "arrowshape.backward.fill"
   case right = "arrowshape.forward.fill"
   case forward = "arrowshape.up.fill"
@@ -14,7 +14,7 @@ enum FPVControlIcon: String {
 
 extension UIButton {
 
-  convenience init(icon: FPVControlIcon, tintColor: UIColor?) {
+  convenience init(icon: RemoteControlIcon, tintColor: UIColor?) {
     var config = UIButton.Configuration.filled()
     config.cornerStyle = .capsule
     config.baseBackgroundColor = tintColor
@@ -39,7 +39,7 @@ extension UIButton {
     layer.masksToBounds = false
   }
 
-  convenience init(icon: FPVControlIcon, pointSize: CGFloat = 22) {
+  convenience init(icon: RemoteControlIcon, pointSize: CGFloat = 22) {
     var config = UIButton.Configuration.glass()
     config.cornerStyle = .medium
     let symbolConfig = UIImage.SymbolConfiguration(pointSize: pointSize, weight: .semibold)

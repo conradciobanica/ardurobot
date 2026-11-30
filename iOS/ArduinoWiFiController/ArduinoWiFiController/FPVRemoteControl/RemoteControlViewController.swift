@@ -3,9 +3,9 @@
 import Foundation
 import UIKit
 
-final class FPVRemoteControlViewController:
+final class RemoteControlViewController:
   UIViewController,
-  FPVRemoteControlViewDelegate,
+  RemoteControlViewDelegate,
   PowerSliderViewControllerDelegate,
   MCConnectionDelegate,
   CameraConnectionDelegate {
@@ -23,9 +23,9 @@ final class FPVRemoteControlViewController:
   private var enginePowerViewController: PowerSliderViewController?
   private var logsViewController: LogsViewController?
 
-  private var remoteControlView: FPVRemoteControlView {
-    guard let remoteControlView = view as? FPVRemoteControlView else {
-      fatalError("Expected view to be of type FPVRemoteControlView")
+  private var remoteControlView: RemoteControlView {
+    guard let remoteControlView = view as? RemoteControlView else {
+      fatalError("Expected view to be of type RemoteControlView")
     }
     return remoteControlView
   }
@@ -54,52 +54,52 @@ final class FPVRemoteControlViewController:
   }
 
   override func loadView() {
-    let fpvRemoteControlView = FPVRemoteControlView()
-    fpvRemoteControlView.delegate = self
-    self.view = fpvRemoteControlView
+    let remoteControlView = RemoteControlView()
+    remoteControlView.delegate = self
+    self.view = remoteControlView
   }
 
-  // MARK: - FPVRemoteControlViewDelegate
+  // MARK: - RemoteControlViewDelegate
 
-  func fpvRemoteControlViewDidPressForward(_ view: FPVRemoteControlView) {
+  func remoteControlViewDidPressForward(_ view: RemoteControlView) {
     let command = MCConnectionCommand.forward(currentEnginePower).commandValue
     mcConnection.sendCommand(command)
   }
-  func fpvRemoteControlViewDidReleaseForward(_ view: FPVRemoteControlView) {
+  func remoteControlViewDidReleaseForward(_ view: RemoteControlView) {
     let command = MCConnectionCommand.forward(0).commandValue
     mcConnection.sendCommand(command)
   }
 
-  func fpvRemoteControlViewDidPressBackward(_ view: FPVRemoteControlView) {
+  func remoteControlViewDidPressBackward(_ view: RemoteControlView) {
     let command = MCConnectionCommand.backward(currentEnginePower).commandValue
     mcConnection.sendCommand(command)
   }
-  func fpvRemoteControlViewDidReleaseBackward(_ view: FPVRemoteControlView) {
+  func remoteControlViewDidReleaseBackward(_ view: RemoteControlView) {
     let command = MCConnectionCommand.backward(0).commandValue
     mcConnection.sendCommand(command)
   }
 
-  func fpvRemoteControlViewDidPressLeft(_ view: FPVRemoteControlView) {
+  func remoteControlViewDidPressLeft(_ view: RemoteControlView) {
     let command = MCConnectionCommand.left(1).commandValue
     mcConnection.sendCommand(command)
   }
-  func fpvRemoteControlViewDidReleaseLeft(_ view: FPVRemoteControlView) {
+  func remoteControlViewDidReleaseLeft(_ view: RemoteControlView) {
     let command = MCConnectionCommand.left(0).commandValue
     mcConnection.sendCommand(command)
   }
 
-  func fpvRemoteControlViewDidPressRight(_ view: FPVRemoteControlView) {
+  func remoteControlViewDidPressRight(_ view: RemoteControlView) {
     let command = MCConnectionCommand.right(1).commandValue
     mcConnection.sendCommand(command)
   }
-  func fpvRemoteControlViewDidReleaseRight(_ view: FPVRemoteControlView) {
+  func remoteControlViewDidReleaseRight(_ view: RemoteControlView) {
     let command = MCConnectionCommand.right(0).commandValue
     mcConnection.sendCommand(command)
   }
 
   // MARK: - Control Button Actions
 
-  func fpvRemoteControlView(_ view: FPVRemoteControlView, didPressSteeringAdjustment sender: UIButton) {
+  func remoteControlView(_ view: RemoteControlView, didPressSteeringAdjustment sender: UIButton) {
     let powerSliderViewController = PowerSliderViewController()
     powerSliderViewController.delegate = self
     powerSliderViewController.slider.value = currentSteeringAdjustmentValue
@@ -115,7 +115,7 @@ final class FPVRemoteControlViewController:
     present(powerSliderViewController, animated: true)
   }
 
-  func fpvRemoteControlView(_ view: FPVRemoteControlView, didPressEnginePowerAdjustment sender: UIButton) {
+  func remoteControlView(_ view: RemoteControlView, didPressEnginePowerAdjustment sender: UIButton) {
     let powerSliderViewController = PowerSliderViewController()
     powerSliderViewController.delegate = self
     powerSliderViewController.slider.value = Float(currentEnginePower) / 255.0
@@ -131,7 +131,7 @@ final class FPVRemoteControlViewController:
     present(powerSliderViewController, animated: true)
   }
 
-  func fpvRemoteControlView(_ view: FPVRemoteControlView, didPressLogs sender: UIButton) {
+  func remoteControlView(_ view: RemoteControlView, didPressLogs sender: UIButton) {
     let controller = LogsViewController()
     controller.logsTextView.text = logBuffer
     logsViewController = controller
