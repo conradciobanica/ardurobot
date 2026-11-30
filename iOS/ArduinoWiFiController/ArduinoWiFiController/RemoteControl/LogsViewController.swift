@@ -11,7 +11,7 @@ final class LogsViewController:
     let textView = UITextView()
     textView.isEditable = false
     textView.isSelectable = false
-    textView.backgroundColor = .systemBackground
+    textView.backgroundColor = .clear
     textView.font = UIFont.preferredFont(forTextStyle: .body)
     textView.translatesAutoresizingMaskIntoConstraints = false
     return textView
@@ -46,7 +46,7 @@ final class LogsViewController:
   }
 
   private func setupUI() {
-    view.backgroundColor = .systemBackground
+    view.backgroundColor = .clear
 
     view.addSubview(logsTextView)
 
