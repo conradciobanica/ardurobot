@@ -95,50 +95,41 @@ final class RemoteControlViewController:
 
   // MARK: Control Button Actions
 
-  func remoteControlView(_ view: RemoteControlView, didPressSteeringAdjustment sender: UIButton) {
-    let configSliderViewController = ConfigSliderViewController()
-    configSliderViewController.delegate = self
-    configSliderViewController.slider.value = persistentConfiguration.steeringAdjustment
-    steeringAdjustmentPowerViewController = configSliderViewController
-
-    if let popover = configSliderViewController.popoverPresentationController {
-      popover.sourceView = sender
-      popover.sourceRect = sender.bounds
-      popover.permittedArrowDirections = .down
-      popover.delegate = configSliderViewController
-    }
-
-    present(configSliderViewController, animated: true)
-  }
-
-  func remoteControlView(_ view: RemoteControlView, didPressMotorPowerAdjustment sender: UIButton) {
-    let configSliderViewController = ConfigSliderViewController()
-    configSliderViewController.delegate = self
-    configSliderViewController.slider.value = Float(persistentConfiguration.motorPower) / 255.0
-    motorPowerViewController = configSliderViewController
-
-    if let popover = configSliderViewController.popoverPresentationController {
-      popover.sourceView = sender
-      popover.sourceRect = sender.bounds
-      popover.permittedArrowDirections = .down
-      popover.delegate = configSliderViewController
-    }
-
-    present(configSliderViewController, animated: true)
-  }
-
-  func remoteControlView(_ view: RemoteControlView, didPressLogs sender: UIButton) {
-    let controller = LogsViewController(with: logsSource)
-    logsViewController = controller
-
+  func presentInPopover(
+    controller: UIViewController & UIPopoverPresentationControllerDelegate,
+    sender: UIView
+  ) {
     if let popover = controller.popoverPresentationController {
       popover.sourceView = sender
       popover.sourceRect = sender.bounds
       popover.permittedArrowDirections = .down
       popover.delegate = controller
     }
-
     present(controller, animated: true)
+  }
+
+  func remoteControlView(_ view: RemoteControlView, didPressSteeringAdjustment sender: UIButton) {
+    let configSliderViewController = ConfigSliderViewController()
+    configSliderViewController.delegate = self
+    configSliderViewController.slider.value = persistentConfiguration.steeringAdjustment
+
+    steeringAdjustmentPowerViewController = configSliderViewController
+    presentInPopover(controller: configSliderViewController, sender: sender)
+  }
+
+  func remoteControlView(_ view: RemoteControlView, didPressMotorPowerAdjustment sender: UIButton) {
+    let configSliderViewController = ConfigSliderViewController()
+    configSliderViewController.delegate = self
+    configSliderViewController.slider.value = Float(persistentConfiguration.motorPower) / 255.0
+
+    motorPowerViewController = configSliderViewController
+    presentInPopover(controller: configSliderViewController, sender: sender)
+  }
+
+  func remoteControlView(_ view: RemoteControlView, didPressLogs sender: UIButton) {
+    let controller = LogsViewController(with: logsSource)
+    logsViewController = controller
+    presentInPopover(controller: controller, sender: sender)
   }
 
   // MARK: MCConnectionDelegate
