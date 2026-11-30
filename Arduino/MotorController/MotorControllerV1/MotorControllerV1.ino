@@ -54,7 +54,7 @@ constexpr uint8_t PROPULTION_MOTOR_MAX_SPEED_TO_SPIN = 255;
 // Control commands
 //---------------------------------------------------------------------------
 
-typedef enum ControllerCommands {
+enum ControllerCommands : uint8_t {
   FORWARD_COMMAND = 1,
   BACKWARD_COMMAND = 2,
   LEFT_COMMAND = 3,
