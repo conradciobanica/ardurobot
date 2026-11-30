@@ -10,7 +10,8 @@ protocol MCConnectionDelegate: AnyObject {
   func mcConnection(_ sender: MCConnection, didDisconnectWithError error: (any Error)?)
 }
 
-final class MCConnection: NSObject, @unchecked Sendable, GCDAsyncSocketDelegate {
+@MainActor
+final class MCConnection: NSObject, @unchecked Sendable, @MainActor GCDAsyncSocketDelegate {
 
   private static let mcMDNS = "arduino_robot.local"
   private static let port: UInt16 = 23
@@ -22,7 +23,7 @@ final class MCConnection: NSObject, @unchecked Sendable, GCDAsyncSocketDelegate 
 
   weak var delegate: (any MCConnectionDelegate)?
 
-  private var socket: GCDAsyncSocket
+  private let socket: GCDAsyncSocket
   private var pingTimer: Timer?
   private var lastConnectedAddress: String?
 
@@ -30,7 +31,7 @@ final class MCConnection: NSObject, @unchecked Sendable, GCDAsyncSocketDelegate 
     socket = GCDAsyncSocket()
     super.init()
     socket.delegate = self
-    socket.delegateQueue = .main
+    socket.delegateQueue = .main // Maintain the promise to @MainActor
   }
 
   func connect() {
@@ -53,24 +54,17 @@ final class MCConnection: NSObject, @unchecked Sendable, GCDAsyncSocketDelegate 
     socket.write(command, withTimeout: Self.writeTimeoutInterval, tag: 0)
   }
 
-  // MARK: - Private
-
   private func initializeConnection(toHost host: String, port: UInt16) {
     do {
       try socket.connect(toHost: host, onPort: port, withTimeout: Self.connectTimeoutInterval)
     } catch {
-      DispatchQueue.main.async { [weak self] in
-        guard let self, let delegate else { return }
-        delegate.mcConnection(self, didDisconnectWithError: error)
-      }
+      delegate?.mcConnection(self, didDisconnectWithError: error)
     }
   }
 
   // MARK: - Ping Timer
 
   private func startPingTimer() {
-    assert(Thread.isMainThread)
-
     guard pingTimer == nil else { return }
     let timer = Timer(
       timeInterval: Self.pingInterval,
@@ -84,8 +78,6 @@ final class MCConnection: NSObject, @unchecked Sendable, GCDAsyncSocketDelegate 
   }
 
   private func stopPingTimer() {
-    assert(Thread.isMainThread)
-
     pingTimer?.invalidate()
     pingTimer = nil
   }
@@ -94,9 +86,43 @@ final class MCConnection: NSObject, @unchecked Sendable, GCDAsyncSocketDelegate 
     sendCommand(MCConnectionCommand.ping.commandValue)
   }
 
-  private func configureKeepAlive(on sock: GCDAsyncSocket) {
-    sock.perform {
-      let socketFD = sock.socketFD()
+  // MARK: - GCDAsyncSocketDelegate
+
+  func socket(_ sock: GCDAsyncSocket, didConnectToHost host: String, port: UInt16) {
+    sock.configureKeepAlive()
+
+    delegate?.mcConnectionDelegateDidConnect(self)
+    startPingTimer()
+
+    lastConnectedAddress = sock.connectedHost ?? host
+  }
+
+  func socketDidDisconnect(_ sock: GCDAsyncSocket, withError err: (any Error)?) {
+    delegate?.mcConnection(self, didDisconnectWithError: err)
+    stopPingTimer()
+
+    // Try to reconnect
+    DispatchQueue.main.asyncAfter(deadline: .now() + Self.reconnectTimeInterval) { [weak self] in
+      self?.connect()
+    }
+  }
+}
+
+// MARK: - GCDAsyncSocket + KeepAlive
+
+private extension GCDAsyncSocket {
+
+  /// Configures TCP keep-alive socket options.
+  ///
+  /// The CC3000 does not handle TCP keep-alive packets, but they may still help
+  /// prevent intermediary network devices from closing the TCP connection due to
+  /// communication inactivity.
+  ///
+  func configureKeepAlive() {
+    perform { [weak self] in
+      guard let self else { return }
+
+      let socketFD = self.socketFD()
       guard socketFD >= 0 else { return }
 
       var enable: Int32 = 1
@@ -112,33 +138,6 @@ final class MCConnection: NSObject, @unchecked Sendable, GCDAsyncSocketDelegate 
       setsockopt(socketFD, IPPROTO_TCP, TCP_KEEPINTVL, &interval, optionSize)
       setsockopt(socketFD, IPPROTO_TCP, TCP_KEEPCNT, &count, optionSize)
       setsockopt(socketFD, IPPROTO_TCP, TCP_RXT_CONNDROPTIME, &rxtDropTime, optionSize)
-    }
-  }
-
-  // MARK: - GCDAsyncSocketDelegate
-
-  func socket(_ sock: GCDAsyncSocket, didConnectToHost host: String, port: UInt16) {
-    configureKeepAlive(on: sock)
-
-    DispatchQueue.main.async { [weak self] in
-      guard let self, let delegate else { return }
-      delegate.mcConnectionDelegateDidConnect(self)
-      startPingTimer()
-    }
-
-    lastConnectedAddress = sock.connectedHost ?? host
-  }
-
-  func socketDidDisconnect(_ sock: GCDAsyncSocket, withError err: (any Error)?) {
-    DispatchQueue.main.async { [weak self] in
-      guard let self, let delegate else { return }
-      delegate.mcConnection(self, didDisconnectWithError: err)
-      stopPingTimer()
-    }
-
-    // Try to reconnect
-    DispatchQueue.main.asyncAfter(deadline: .now() + Self.reconnectTimeInterval) { [weak self] in
-      self?.connect()
     }
   }
 }
