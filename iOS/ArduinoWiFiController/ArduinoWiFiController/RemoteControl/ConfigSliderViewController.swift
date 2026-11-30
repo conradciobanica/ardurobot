@@ -3,11 +3,11 @@
 import UIKit
 
 @MainActor
-protocol PowerSliderViewControllerDelegate: AnyObject {
-  func powerSliderViewController(_ controller: PowerSliderViewController?, didChangeValue value: Float)
+protocol ConfigSliderViewControllerDelegate: AnyObject {
+  func configSliderViewController(_ controller: ConfigSliderViewController?, didChangeValue value: Float)
 }
 
-final class PowerSliderViewController: UIViewController, UIPopoverPresentationControllerDelegate {
+final class ConfigSliderViewController: UIViewController, UIPopoverPresentationControllerDelegate {
 
   let slider: UISlider = {
     let slider = UISlider()
@@ -20,7 +20,7 @@ final class PowerSliderViewController: UIViewController, UIPopoverPresentationCo
 
   private let valueUpdateNotificationDebouncer = Debouncer()
 
-  weak var delegate: (any PowerSliderViewControllerDelegate)?
+  weak var delegate: (any ConfigSliderViewControllerDelegate)?
 
   init() {
     super.init(nibName: nil, bundle: nil)
@@ -60,7 +60,7 @@ final class PowerSliderViewController: UIViewController, UIPopoverPresentationCo
   @objc private func sliderValueChanged(_ sender: UISlider) {
     valueUpdateNotificationDebouncer.call { [weak self] in
       guard let self, let delegate else { return }
-      delegate.powerSliderViewController(self, didChangeValue: slider.value)
+      delegate.configSliderViewController(self, didChangeValue: slider.value)
     }
   }
 
