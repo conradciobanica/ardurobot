@@ -380,13 +380,11 @@ void resetSteering() {
 }
 
 void updateSteeringBallance(uint8_t value) {
-  value = normalizeSpeed(value);
+  float leftRatio = value / 255.0f;
+  float rightRatio = (255 - value) / 255.0f;
 
-  int leftMotorPower = value;
-  int rightMotorPower = 255 - value;
-
-  leftMotorPowerAndjustment = leftMotorPower / 255. + 0.5;   // to get close to 1 which is full power.
-  rightMotorPowerAndjustment = rightMotorPower / 255. + 0.5;  // to get close to 1 which is full power.
+  leftMotorPowerAndjustment = min(1.0f, leftRatio + 0.5f); // Add 0.5 to get close to 1 which is full power.
+  rightMotorPowerAndjustment = min(1.0f, rightRatio + 0.5f);
 }
 
 void updateLastCommandTime() {
