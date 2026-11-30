@@ -54,6 +54,9 @@ constexpr uint8_t PROPULTION_MOTOR_MAX_SPEED_TO_SPIN = 255;
 // Control commands
 //---------------------------------------------------------------------------
 
+constexpr uint8_t COMMAND_FRAME_DELIMITER = '\n'; // 0x0A (10), end-of-command marker
+constexpr unsigned long PING_THRESHOLD = 6000; // ms
+
 enum ControllerCommands : uint8_t {
   FORWARD_COMMAND = 1,
   BACKWARD_COMMAND = 2,
@@ -63,14 +66,14 @@ enum ControllerCommands : uint8_t {
   POWER_COMMAND = 5,
   STEERING_ADJUSTMENT_COMMAND = 6,
 
-  SOUND_COMMAND = 7, // Play a predefined sound
+  SOUND_COMMAND = 7,
 
   FUNCTIONAL_COMMAND_END_MARKER = 8, // End marker to check for valid commands
 
   PING_COMMAND = 200 // Controller ping to know if the controller is still connected
 };
 
-constexpr unsigned long PING_THRESHOLD = 6000; // ms
+static_assert(FUNCTIONAL_COMMAND_END_MARKER < PING_COMMAND, "FUNCTIONAL_COMMAND_END_MARKER must stay below PING_COMMAND");
 
 //---------------------------------------------------------------------------
 // PIN Defines
@@ -400,6 +403,10 @@ uint8_t commandByteIndex = 0;
 
 void processCommand(uint8_t cmd, uint8_t value) {
   switch (cmd) {
+    case COMMAND_FRAME_DELIMITER:
+      // Compile-time guard to fail to build with "duplicate case value" if any command is ever assigned COMMAND_FRAME_DELIMITER (10).
+      // COMMAND_FRAME_DELIMITER is reserved and cannot be used for a new command ID, to prevent command missinterpretations.
+      break;
 
     case FORWARD_COMMAND:
       goForward(value);
@@ -450,19 +457,19 @@ void processIncomingCommand() {
   while (clientConnection && clientConnection.available()) {
     uint8_t ch = clientConnection.read();
 
-    if (ch == '\n') {
+    if (ch == COMMAND_FRAME_DELIMITER) {
       if (commandByteIndex == COMMAND_BUFFER_SIZE && isValidCommandId(commandBuffer[0])) {
         processCommand(commandBuffer[0], commandBuffer[1]);
         updateLastCommandTime();
       }
-      // Reset on every '\n' so any short/corrupted fragment realigns immediately
+      // Reset on every COMMAND_FRAME_DELIMITER so any short/corrupted fragment realigns immediately
       commandByteIndex = 0;
       memset(commandBuffer, 0, COMMAND_BUFFER_SIZE);      
     } else if (commandByteIndex < COMMAND_BUFFER_SIZE) {
       commandBuffer[commandByteIndex++] = ch;
     } else {
       // Received a 3rd non-newline byte (extra stray byte in stream):
-      // slide the window left so the following [cmd, val, '\n'] may still align
+      // slide the window left so the following [cmd, val, COMMAND_FRAME_DELIMITER] may still align
       commandBuffer[0] = commandBuffer[1];
       commandBuffer[1] = ch;
     }
