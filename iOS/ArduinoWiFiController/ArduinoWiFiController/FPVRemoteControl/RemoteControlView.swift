@@ -13,7 +13,7 @@ protocol RemoteControlViewDelegate: AnyObject {
   func remoteControlViewDidPressBackward(_ view: RemoteControlView)
   func remoteControlViewDidReleaseBackward(_ view: RemoteControlView)
   func remoteControlView(_ view: RemoteControlView, didPressSteeringAdjustment sender: UIButton)
-  func remoteControlView(_ view: RemoteControlView, didPressEnginePowerAdjustment sender: UIButton)
+  func remoteControlView(_ view: RemoteControlView, didPressMotorPowerAdjustment sender: UIButton)
   func remoteControlView(_ view: RemoteControlView, didPressLogs sender: UIButton)
 }
 
@@ -258,7 +258,7 @@ final class RemoteControlView: UIView {
   }
 
   @objc private func enginePowerButtonPressed(_ sender: UIButton) {
-    delegate?.remoteControlView(self, didPressEnginePowerAdjustment: sender)
+    delegate?.remoteControlView(self, didPressMotorPowerAdjustment: sender)
   }
 
   @objc private func logsButtonPressed(_ sender: UIButton) {

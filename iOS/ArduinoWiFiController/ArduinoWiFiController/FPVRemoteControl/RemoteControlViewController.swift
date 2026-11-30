@@ -10,9 +10,6 @@ final class RemoteControlViewController:
   MCConnectionDelegate,
   CameraConnectionDelegate {
 
-  private var currentSteeringAdjustmentValue: Float = 0.5
-  private var currentEnginePower: UInt8 = 51 // 20% Power
-
   private var logBuffer = ""
 
   private let mcConnection: MCConnection
@@ -20,7 +17,7 @@ final class RemoteControlViewController:
   private let persistedConfiguration: UserDefaultsPersistedConfiguration
 
   private var steeringAdjustmentPowerViewController: PowerSliderViewController?
-  private var enginePowerViewController: PowerSliderViewController?
+  private var motorPowerViewController: PowerSliderViewController?
   private var logsViewController: LogsViewController?
 
   private var remoteControlView: RemoteControlView {
@@ -41,8 +38,6 @@ final class RemoteControlViewController:
     mcConnection.connect()
 
     cameraConnection.delegate = self
-
-    loadPersistedConfiguration()
   }
 
   override init(nibName nibNameOrNil: String?, bundle nibBundleOrNil: Bundle?) {
@@ -62,7 +57,7 @@ final class RemoteControlViewController:
   // MARK: - RemoteControlViewDelegate
 
   func remoteControlViewDidPressForward(_ view: RemoteControlView) {
-    let command = MCConnectionCommand.forward(currentEnginePower).commandValue
+    let command = MCConnectionCommand.forward(persistedConfiguration.motorPower).commandValue
     mcConnection.sendCommand(command)
   }
   func remoteControlViewDidReleaseForward(_ view: RemoteControlView) {
@@ -71,7 +66,7 @@ final class RemoteControlViewController:
   }
 
   func remoteControlViewDidPressBackward(_ view: RemoteControlView) {
-    let command = MCConnectionCommand.backward(currentEnginePower).commandValue
+    let command = MCConnectionCommand.backward(persistedConfiguration.motorPower).commandValue
     mcConnection.sendCommand(command)
   }
   func remoteControlViewDidReleaseBackward(_ view: RemoteControlView) {
@@ -102,7 +97,7 @@ final class RemoteControlViewController:
   func remoteControlView(_ view: RemoteControlView, didPressSteeringAdjustment sender: UIButton) {
     let powerSliderViewController = PowerSliderViewController()
     powerSliderViewController.delegate = self
-    powerSliderViewController.slider.value = currentSteeringAdjustmentValue
+    powerSliderViewController.slider.value = persistedConfiguration.steeringAdjustment
     steeringAdjustmentPowerViewController = powerSliderViewController
 
     if let popover = powerSliderViewController.popoverPresentationController {
@@ -115,11 +110,11 @@ final class RemoteControlViewController:
     present(powerSliderViewController, animated: true)
   }
 
-  func remoteControlView(_ view: RemoteControlView, didPressEnginePowerAdjustment sender: UIButton) {
+  func remoteControlView(_ view: RemoteControlView, didPressMotorPowerAdjustment sender: UIButton) {
     let powerSliderViewController = PowerSliderViewController()
     powerSliderViewController.delegate = self
-    powerSliderViewController.slider.value = Float(currentEnginePower) / 255.0
-    enginePowerViewController = powerSliderViewController
+    powerSliderViewController.slider.value = Float(persistedConfiguration.motorPower) / 255.0
+    motorPowerViewController = powerSliderViewController
 
     if let popover = powerSliderViewController.popoverPresentationController {
       popover.sourceView = sender
@@ -188,12 +183,11 @@ final class RemoteControlViewController:
     let val = UInt8(value * 255)
 
     if controller === steeringAdjustmentPowerViewController {
-      persistedConfiguration.steeringdjustment = value
-      currentSteeringAdjustmentValue = value
+      persistedConfiguration.steeringAdjustment = value
       let command = MCConnectionCommand.steering(val).commandValue
       mcConnection.sendCommand(command)
-    } else if controller === enginePowerViewController {
-      currentEnginePower = val
+    } else if controller === motorPowerViewController {
+      persistedConfiguration.motorPower = val
       let command = MCConnectionCommand.power(val).commandValue
       mcConnection.sendCommand(command)
     }
@@ -201,14 +195,10 @@ final class RemoteControlViewController:
 
   // MARK: - Settings Persistency
 
-  private func loadPersistedConfiguration() {
-    currentSteeringAdjustmentValue = persistedConfiguration.steeringdjustment
-  }
-
   private func sendStartupConfiguration() {
-    let steeringVal = UInt8(currentSteeringAdjustmentValue * 255)
+    let steeringVal = UInt8(persistedConfiguration.steeringAdjustment * 255)
     mcConnection.sendCommand(MCConnectionCommand.steering(steeringVal).commandValue)
 
-    mcConnection.sendCommand(MCConnectionCommand.power(currentEnginePower).commandValue)
+    mcConnection.sendCommand(MCConnectionCommand.power(persistedConfiguration.motorPower).commandValue)
   }
 }

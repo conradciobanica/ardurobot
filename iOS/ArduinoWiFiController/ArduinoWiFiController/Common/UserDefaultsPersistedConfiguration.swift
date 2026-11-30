@@ -10,20 +10,18 @@ class UserDefaultsPersistedConfiguration {
     self.userDefaults = userDefaults
   }
 
-  // MARK: Type Helpers
-
-  func getFloatValue(for key: String, defaultValue: Float = 0) -> Float {
+  func getTypedValue<T>(for key: String, defaultValue: T) -> T {
     guard let val = userDefaults.object(forKey: key) else {
       return defaultValue
     }
-    guard let typedVal = val as? Float else {
-      assertionFailure("Stored value for \(key) is not of type Float.")
+    guard let typedVal = val as? T else {
+      assertionFailure("Stored value for \(key) is not of type \(T.self).")
       return defaultValue
     }
     return typedVal
   }
 
-  func setFloat(_ value: Float, for key: String) {
+  func setTypedValue<T>(_ value: T, for key: String) {
     userDefaults.set(value, forKey: key)
   }
 }
