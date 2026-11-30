@@ -31,24 +31,24 @@
 // Wi-Fi Configuration
 //---------------------------------------------------------------------------
 
-#define ADAFRUIT_CC3000_IRQ 3
-#define ADAFRUIT_CC3000_VBAT 5
-#define ADAFRUIT_CC3000_CS 10
+constexpr uint8_t ADAFRUIT_CC3000_IRQ = 3;
+constexpr uint8_t ADAFRUIT_CC3000_VBAT = 5;
+constexpr uint8_t ADAFRUIT_CC3000_CS = 10;
 
-#define TCP_LISTEN_PORT 23
-#define TIME_BETWEEN_MDNS_UPDATES 50  // ms
+constexpr uint16_t TCP_LISTEN_PORT = 23;
+constexpr unsigned long TIME_BETWEEN_MDNS_UPDATES = 50; // ms
 
-#define WIFI_STATUS_CHECK_INTERVAL  1000  // ms
-#define WIFI_REBOOT_GRACE_PERIOD 3000     // ms
+constexpr unsigned long WIFI_STATUS_CHECK_INTERVAL = 1000; // ms
+constexpr unsigned long WIFI_REBOOT_GRACE_PERIOD = 3000; // ms
 
-#define MDNS_NAME "arduino_robot"
+constexpr char MDNS_NAME[] = "arduino_robot";
 
 //---------------------------------------------------------------------------
 // Propultion Motor Limits
 //---------------------------------------------------------------------------
 
-#define PROPULTION_MOTOR_MIN_SPEED_TO_SPIN 50
-#define PROPULTION_MOTOR_MAX_SPEED_TO_SPIN 255
+constexpr uint8_t PROPULTION_MOTOR_MIN_SPEED_TO_SPIN = 50;
+constexpr uint8_t PROPULTION_MOTOR_MAX_SPEED_TO_SPIN = 255;
 
 //---------------------------------------------------------------------------
 // Control commands
@@ -65,20 +65,20 @@ typedef enum ControllerCommands {
 
   SOUND_COMMAND = 7, // Play a predefined sound
 
-  FUNCTIONAL_COMMAND_END_MARKER = 8, // Marker to check for valid commands. Always set as n + 1, where n is the last functional command.
+  FUNCTIONAL_COMMAND_END_MARKER = 8, // End marker to check for valid commands
 
   PING_COMMAND = 200 // Controller ping to know if the controller is still connected
 };
 
-#define PING_THRESHOLD 6000  // 6 seconds
+constexpr unsigned long PING_THRESHOLD = 6000; // ms
 
 //---------------------------------------------------------------------------
 // PIN Defines
 //---------------------------------------------------------------------------
 
-#define SOUND_PIN 30               // The pin the Piezo is connected to
-#define LIGHT_SENSOR_INPUT_PIN A8  // The analog input pin for the light sensor
-#define FRONT_LIGHT_OUTPUT_PIN 31  // The pin which lights the front led
+constexpr uint8_t SOUND_PIN = 30; // The pin the Piezo is connected to
+constexpr uint8_t LIGHT_SENSOR_INPUT_PIN = A8; // The analog input pin for the light sensor
+constexpr uint8_t FRONT_LIGHT_OUTPUT_PIN = 31; // The pin which lights the front led
 
 void setupPins() {
   pinMode(FRONT_LIGHT_OUTPUT_PIN, OUTPUT);
@@ -399,7 +399,7 @@ void updateLastCommandTime() {
 // Command processing
 //---------------------------------------------------------------------------
 
-#define COMMAND_BUFFER_SIZE 2
+constexpr uint8_t COMMAND_BUFFER_SIZE = 2;
 uint8_t commandBuffer[COMMAND_BUFFER_SIZE];
 uint8_t commandByteIndex = 0;
 
