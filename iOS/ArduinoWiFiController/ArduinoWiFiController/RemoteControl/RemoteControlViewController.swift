@@ -135,30 +135,35 @@ final class RemoteControlViewController:
   // MARK: MCConnectionDelegate
 
   func mcConnection(_ sender: MCConnection, didDisconnectWithError error: (any Error)?) {
-    let errorMessage = "Controller error: " + (error?.localizedDescription ?? "Unknown error")
+    let errorMessage = "Controller: error " + (error?.localizedDescription ?? "Unknown error")
     logsSource.logMessage(errorMessage)
   }
 
   func mcConnectionDelegateDidConnect(_ sender: MCConnection) {
-    logsSource.logMessage("Controller connected!")
+    logsSource.logMessage("Controller: connected")
     sendStartupConfiguration()
   }
 
   // MARK: CameraConnectionDelegate
 
-  func cameraConnection(_ cameraConnection: CameraConnection, didFailToConnectWithError error: (any Error)?) {
-    logsSource.logMessage(error?.localizedDescription ?? "Unknown error")
-  }
-
-  func cameraConnection(_ cameraConnection: CameraConnection, didReceiveFrame frame: UIImage?) {
-    if remoteControlView.cameraImageView.image == nil {
-      logsSource.logMessage("Connected to camera.")
-    }
-    remoteControlView.cameraImageView.image = frame
+  func cameraConnectionDidStartSearchingForCamera(_ cameraConnection: CameraConnection) {
+    logsSource.logMessage("Camera: Searching...")
   }
 
   func cameraConnectionDidFindCamera(_ cameraConnection: CameraConnection) {
-    logsSource.logMessage("Connecting to camera...")
+    logsSource.logMessage("Camera: Connecting...")
+  }
+
+  func cameraConnectionDidStartConnectionToCamera(_ cameraConnection: CameraConnection) {
+    logsSource.logMessage("Camera: Did start connection")
+  }
+
+  func cameraConnection(_ cameraConnection: CameraConnection, didFailToConnectWithError error: (any Error)?) {
+    logsSource.logMessage("Camera: error \(error?.localizedDescription ?? "Unknown error")")
+  }
+
+  func cameraConnection(_ cameraConnection: CameraConnection, didReceiveFrame frame: UIImage?) {
+    remoteControlView.cameraImageView.image = frame
   }
 
   // MARK: PowerSliderViewControllerDelegate

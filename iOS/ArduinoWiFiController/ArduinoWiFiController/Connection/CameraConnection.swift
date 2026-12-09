@@ -7,7 +7,10 @@ import Network
 
 @MainActor
 protocol CameraConnectionDelegate: AnyObject {
+  func cameraConnectionDidStartSearchingForCamera(_ cameraConnection: CameraConnection)
   func cameraConnectionDidFindCamera(_ cameraConnection: CameraConnection)
+  func cameraConnectionDidStartConnectionToCamera(_ cameraConnection: CameraConnection)
+
   func cameraConnection(_ cameraConnection: CameraConnection, didReceiveFrame frame: UIImage?)
   func cameraConnection(_ cameraConnection: CameraConnection, didFailToConnectWithError error: (any Error)?)
 }
@@ -97,6 +100,9 @@ final class CameraConnection: NSObject, @unchecked Sendable {
 
   private func startSearchingForCamera() {
     nwBrowser.start(queue: .main)
+    MainActor.assumeIsolated {
+      delegate?.cameraConnectionDidStartSearchingForCamera(self)
+    }
   }
 
   func resolveIPAddress(for endpoint: NWEndpoint) {
@@ -157,6 +163,10 @@ final class CameraConnection: NSObject, @unchecked Sendable {
 
     cameraImageData = Data()
     cameraURLSession.dataTask(with: request).resume()
+
+    MainActor.assumeIsolated {
+      delegate?.cameraConnectionDidStartConnectionToCamera(self)
+    }
   }
 }
 
