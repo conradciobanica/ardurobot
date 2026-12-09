@@ -22,7 +22,9 @@ final class CameraConnection: NSObject, @unchecked Sendable {
   private static let searchedCameraDeviceName = "DCS-930L"
   private static let searchedCameraDeviceServiceType = "_http._tcp."
   private static let searchedCameraDeviceDomain = "local."
+
   private static let resolveCameraServiceTimeout: TimeInterval = 20
+  private static let cameraURLSessionTimout: TimeInterval = 20
 
   // JPEG SOI/EOI
   private static let startFrameMarker = Data([0xFF, 0xD8])
@@ -35,11 +37,11 @@ final class CameraConnection: NSObject, @unchecked Sendable {
 
   lazy var cameraURLSession: URLSession = {
     let configuration = URLSessionConfiguration.ephemeral
-    configuration.timeoutIntervalForRequest = 20
+    configuration.timeoutIntervalForRequest = Self.cameraURLSessionTimout
     return URLSession(
       configuration: configuration,
       delegate: self,
-      delegateQueue: nil // internal serial
+      delegateQueue: .main
     )
   }()
 
@@ -186,9 +188,8 @@ extension CameraConnection: URLSessionDataDelegate {
     let imageData = cameraImageData.subdata(in: frameRange)
 
     if let frame = UIImage(data: imageData) {
-      DispatchQueue.main.async { [weak self] in
-        guard let self, let delegate else { return }
-        delegate.cameraConnection(self, didReceiveFrame: frame)
+      MainActor.assumeIsolated {
+        delegate?.cameraConnection(self, didReceiveFrame: frame)
       }
     }
 
@@ -198,9 +199,8 @@ extension CameraConnection: URLSessionDataDelegate {
 
   func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: (any Error)?) {
     if let error {
-      DispatchQueue.main.async { [weak self] in
-        guard let self, let delegate else { return }
-        delegate.cameraConnection(self, didFailToConnectWithError: error)
+      MainActor.assumeIsolated {
+        delegate?.cameraConnection(self, didFailToConnectWithError: error)
       }
     }
     // Start search again for the camera
