@@ -7,10 +7,10 @@ final class RemoteControlViewController:
   UIViewController,
   RemoteControlViewDelegate,
   ConfigSliderViewControllerDelegate,
-  MCConnectionDelegate,
+  MCUConnectionDelegate,
   CameraConnectionDelegate {
 
-  private let mcConnection: MCConnection
+  private let mcuConnection: MCUConnection
   private let cameraConnection: CameraConnection
   private let persistentConfiguration: PersistentConfiguration
 
@@ -28,15 +28,15 @@ final class RemoteControlViewController:
   }
 
   init() {
-    mcConnection = MCConnection()
+    mcuConnection = MCUConnection()
     cameraConnection = CameraConnection()
     persistentConfiguration = PersistentConfiguration()
     logsSource = LogsSource()
 
     super.init(nibName: nil, bundle: nil)
 
-    mcConnection.delegate = self
-    mcConnection.connect()
+    mcuConnection.delegate = self
+    mcuConnection.connect()
 
     cameraConnection.delegate = self
   }
@@ -58,39 +58,39 @@ final class RemoteControlViewController:
   // MARK: RemoteControlViewDelegate
 
   func remoteControlViewDidPressForward(_ view: RemoteControlView) {
-    let command = MCConnectionCommand.forward(persistentConfiguration.motorPower).commandValue
-    mcConnection.sendCommand(command)
+    let command = MCUConnectionCommand.forward(persistentConfiguration.motorPower).commandValue
+    mcuConnection.sendCommand(command)
   }
   func remoteControlViewDidReleaseForward(_ view: RemoteControlView) {
-    let command = MCConnectionCommand.forward(0).commandValue
-    mcConnection.sendCommand(command)
+    let command = MCUConnectionCommand.forward(0).commandValue
+    mcuConnection.sendCommand(command)
   }
 
   func remoteControlViewDidPressBackward(_ view: RemoteControlView) {
-    let command = MCConnectionCommand.backward(persistentConfiguration.motorPower).commandValue
-    mcConnection.sendCommand(command)
+    let command = MCUConnectionCommand.backward(persistentConfiguration.motorPower).commandValue
+    mcuConnection.sendCommand(command)
   }
   func remoteControlViewDidReleaseBackward(_ view: RemoteControlView) {
-    let command = MCConnectionCommand.backward(0).commandValue
-    mcConnection.sendCommand(command)
+    let command = MCUConnectionCommand.backward(0).commandValue
+    mcuConnection.sendCommand(command)
   }
 
   func remoteControlViewDidPressLeft(_ view: RemoteControlView) {
-    let command = MCConnectionCommand.left(1).commandValue
-    mcConnection.sendCommand(command)
+    let command = MCUConnectionCommand.left(1).commandValue
+    mcuConnection.sendCommand(command)
   }
   func remoteControlViewDidReleaseLeft(_ view: RemoteControlView) {
-    let command = MCConnectionCommand.left(0).commandValue
-    mcConnection.sendCommand(command)
+    let command = MCUConnectionCommand.left(0).commandValue
+    mcuConnection.sendCommand(command)
   }
 
   func remoteControlViewDidPressRight(_ view: RemoteControlView) {
-    let command = MCConnectionCommand.right(1).commandValue
-    mcConnection.sendCommand(command)
+    let command = MCUConnectionCommand.right(1).commandValue
+    mcuConnection.sendCommand(command)
   }
   func remoteControlViewDidReleaseRight(_ view: RemoteControlView) {
-    let command = MCConnectionCommand.right(0).commandValue
-    mcConnection.sendCommand(command)
+    let command = MCUConnectionCommand.right(0).commandValue
+    mcuConnection.sendCommand(command)
   }
 
   // MARK: Control Button Actions
@@ -132,14 +132,14 @@ final class RemoteControlViewController:
     presentInPopover(controller: controller, sender: sender)
   }
 
-  // MARK: MCConnectionDelegate
+  // MARK: MCUConnectionDelegate
 
-  func mcConnection(_ sender: MCConnection, didDisconnectWithError error: (any Error)?) {
+  func mcuConnection(_ sender: MCUConnection, didDisconnectWithError error: (any Error)?) {
     let errorMessage = "Controller: error " + (error?.localizedDescription ?? "Unknown error")
     logsSource.logMessage(errorMessage)
   }
 
-  func mcConnectionDelegateDidConnect(_ sender: MCConnection) {
+  func mcuConnectionDelegateDidConnect(_ sender: MCUConnection) {
     logsSource.logMessage("Controller: connected")
     sendStartupConfiguration()
   }
@@ -173,12 +173,12 @@ final class RemoteControlViewController:
 
     if controller === steeringAdjustmentPowerViewController {
       persistentConfiguration.steeringAdjustment = value
-      let command = MCConnectionCommand.steering(val).commandValue
-      mcConnection.sendCommand(command)
+      let command = MCUConnectionCommand.steering(val).commandValue
+      mcuConnection.sendCommand(command)
     } else if controller === motorPowerViewController {
       persistentConfiguration.motorPower = val
-      let command = MCConnectionCommand.power(val).commandValue
-      mcConnection.sendCommand(command)
+      let command = MCUConnectionCommand.power(val).commandValue
+      mcuConnection.sendCommand(command)
     }
   }
 
@@ -186,8 +186,8 @@ final class RemoteControlViewController:
 
   private func sendStartupConfiguration() {
     let steeringVal = UInt8(persistentConfiguration.steeringAdjustment * 255)
-    mcConnection.sendCommand(MCConnectionCommand.steering(steeringVal).commandValue)
+    mcuConnection.sendCommand(MCUConnectionCommand.steering(steeringVal).commandValue)
 
-    mcConnection.sendCommand(MCConnectionCommand.power(persistentConfiguration.motorPower).commandValue)
+    mcuConnection.sendCommand(MCUConnectionCommand.power(persistentConfiguration.motorPower).commandValue)
   }
 }

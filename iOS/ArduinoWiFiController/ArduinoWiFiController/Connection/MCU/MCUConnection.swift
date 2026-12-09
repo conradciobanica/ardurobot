@@ -5,15 +5,15 @@ import CocoaAsyncSocket
 import Darwin
 
 @MainActor
-protocol MCConnectionDelegate: AnyObject {
-  func mcConnectionDelegateDidConnect(_ sender: MCConnection)
-  func mcConnection(_ sender: MCConnection, didDisconnectWithError error: (any Error)?)
+protocol MCUConnectionDelegate: AnyObject {
+  func mcuConnectionDelegateDidConnect(_ sender: MCUConnection)
+  func mcuConnection(_ sender: MCUConnection, didDisconnectWithError error: (any Error)?)
 }
 
 @MainActor
-final class MCConnection: NSObject, @unchecked Sendable, @MainActor GCDAsyncSocketDelegate {
+final class MCUConnection: NSObject, @unchecked Sendable, @MainActor GCDAsyncSocketDelegate {
 
-  private static let mcMDNS = "arduino_robot.local"
+  private static let mcuMDNS = "arduino_robot.local"
   private static let port: UInt16 = 23
 
   private static let reconnectTimeInterval: TimeInterval = 3
@@ -21,7 +21,7 @@ final class MCConnection: NSObject, @unchecked Sendable, @MainActor GCDAsyncSock
   private static let writeTimeoutInterval: TimeInterval = 2
   private static let pingInterval: TimeInterval = 2
 
-  weak var delegate: (any MCConnectionDelegate)?
+  weak var delegate: (any MCUConnectionDelegate)?
 
   private let socket: GCDAsyncSocket
   private var pingTimer: Timer?
@@ -40,7 +40,7 @@ final class MCConnection: NSObject, @unchecked Sendable, @MainActor GCDAsyncSock
     if let lastConnectedAddress {
       initializeConnection(toHost: lastConnectedAddress, port: Self.port)
     } else {
-      initializeConnection(toHost: Self.mcMDNS, port: Self.port)
+      initializeConnection(toHost: Self.mcuMDNS, port: Self.port)
     }
   }
 
@@ -58,7 +58,7 @@ final class MCConnection: NSObject, @unchecked Sendable, @MainActor GCDAsyncSock
     do {
       try socket.connect(toHost: host, onPort: port, withTimeout: Self.connectTimeoutInterval)
     } catch {
-      delegate?.mcConnection(self, didDisconnectWithError: error)
+      delegate?.mcuConnection(self, didDisconnectWithError: error)
     }
   }
 
@@ -83,7 +83,7 @@ final class MCConnection: NSObject, @unchecked Sendable, @MainActor GCDAsyncSock
   }
 
   @objc private func pingTimerFired(_ timer: Timer) {
-    sendCommand(MCConnectionCommand.ping.commandValue)
+    sendCommand(MCUConnectionCommand.ping.commandValue)
   }
 
   // MARK: - GCDAsyncSocketDelegate
@@ -91,14 +91,14 @@ final class MCConnection: NSObject, @unchecked Sendable, @MainActor GCDAsyncSock
   func socket(_ sock: GCDAsyncSocket, didConnectToHost host: String, port: UInt16) {
     sock.configureKeepAlive()
 
-    delegate?.mcConnectionDelegateDidConnect(self)
+    delegate?.mcuConnectionDelegateDidConnect(self)
     startPingTimer()
 
     lastConnectedAddress = sock.connectedHost ?? host
   }
 
   func socketDidDisconnect(_ sock: GCDAsyncSocket, withError err: (any Error)?) {
-    delegate?.mcConnection(self, didDisconnectWithError: err)
+    delegate?.mcuConnection(self, didDisconnectWithError: err)
     stopPingTimer()
 
     // Try to reconnect
