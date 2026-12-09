@@ -150,16 +150,7 @@ final class CameraConnection: NSObject, @unchecked Sendable {
   }
 
   func startCameraStream(ipAddress: String) {
-    let videoURL = "http://\(ipAddress):80/video.cgi"
-    guard let videoStreamURL = URL(string: videoURL) else { return }
-
-    var request = URLRequest(url: videoStreamURL)
-
-    let authStr = "\(Secrets.cameraUser):\(Secrets.cameraPassword)"
-    if let authData = authStr.data(using: .utf8) {
-      let authValue = "Basic " + authData.base64EncodedString()
-      request.setValue(authValue, forHTTPHeaderField: "Authorization")
-    }
+    guard let request = URLRequest.cameraVideoStreamURL(ipAddress: ipAddress) else { return }
 
     cameraImageData = Data()
     cameraURLSession.dataTask(with: request).resume()
