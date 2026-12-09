@@ -2,7 +2,6 @@
 
 import Foundation
 import CocoaAsyncSocket
-import Darwin
 
 @MainActor
 protocol MCUConnectionDelegate: AnyObject {
@@ -62,7 +61,7 @@ final class MCUConnection: NSObject, @unchecked Sendable, @MainActor GCDAsyncSoc
     }
   }
 
-  // MARK: - Ping Timer
+  // MARK: Ping Timer
 
   private func startPingTimer() {
     guard pingTimer == nil else { return }
@@ -86,9 +85,12 @@ final class MCUConnection: NSObject, @unchecked Sendable, @MainActor GCDAsyncSoc
     sendCommand(MCUConnectionCommand.ping.commandValue)
   }
 
-  // MARK: - GCDAsyncSocketDelegate
+  // MARK: GCDAsyncSocketDelegate
 
   func socket(_ sock: GCDAsyncSocket, didConnectToHost host: String, port: UInt16) {
+    // The CC3000 does not handle TCP keep-alive packets, but they may still help
+    // prevent intermediary network devices from closing the TCP connection due to
+    // communication inactivity.
     sock.configureKeepAlive()
 
     delegate?.mcuConnectionDelegateDidConnect(self)
@@ -104,40 +106,6 @@ final class MCUConnection: NSObject, @unchecked Sendable, @MainActor GCDAsyncSoc
     // Try to reconnect
     DispatchQueue.main.asyncAfter(deadline: .now() + Self.reconnectTimeInterval) { [weak self] in
       self?.connect()
-    }
-  }
-}
-
-// MARK: - GCDAsyncSocket + KeepAlive
-
-private extension GCDAsyncSocket {
-
-  /// Configures TCP keep-alive socket options.
-  ///
-  /// The CC3000 does not handle TCP keep-alive packets, but they may still help
-  /// prevent intermediary network devices from closing the TCP connection due to
-  /// communication inactivity.
-  ///
-  func configureKeepAlive() {
-    perform { [weak self] in
-      guard let self else { return }
-
-      let socketFD = self.socketFD()
-      guard socketFD >= 0 else { return }
-
-      var enable: Int32 = 1
-      var idle: Int32 = 15
-      var interval: Int32 = 5
-      var count: Int32 = 3
-      var rxtDropTime: Int32 = 15 // fast retry drop
-
-      let optionSize = socklen_t(MemoryLayout<Int32>.size)
-
-      setsockopt(socketFD, SOL_SOCKET, SO_KEEPALIVE, &enable, optionSize)
-      setsockopt(socketFD, IPPROTO_TCP, TCP_KEEPALIVE, &idle, optionSize)
-      setsockopt(socketFD, IPPROTO_TCP, TCP_KEEPINTVL, &interval, optionSize)
-      setsockopt(socketFD, IPPROTO_TCP, TCP_KEEPCNT, &count, optionSize)
-      setsockopt(socketFD, IPPROTO_TCP, TCP_RXT_CONNDROPTIME, &rxtDropTime, optionSize)
     }
   }
 }
