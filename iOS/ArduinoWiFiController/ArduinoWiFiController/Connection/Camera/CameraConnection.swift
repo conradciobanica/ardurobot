@@ -125,9 +125,9 @@ final class CameraConnection: NSObject, @unchecked Sendable {
            case .hostPort(let host, _) = remoteEndpoint {
           switch host {
           case .ipv4(let ipv4):
-            startCameraStream(ipAddress: ipv4.cleanString)
+            startCameraStream(ipAddress: ipv4.stringValue)
           case .ipv6(let ipv6):
-            startCameraStream(ipAddress: ipv6.cleanString)
+            startCameraStream(ipAddress: ipv6.stringValue)
           default:
             handleFailure(CameraConnectionError.unknownTypeOfHost)
           }

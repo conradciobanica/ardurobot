@@ -4,7 +4,7 @@ import Network
 
 extension IPv4Address {
 
-  var cleanString: String {
+  var stringValue: String {
     var octets: [String] = []
     var iterator = rawValue.makeIterator()
 
@@ -19,7 +19,7 @@ extension IPv4Address {
 
 extension IPv6Address {
 
-  var cleanString: String {
+  var stringValue: String {
     var hextets: [String] = []
     var iterator = rawValue.makeIterator()
 
