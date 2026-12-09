@@ -14,17 +14,17 @@ protocol CameraConnectionDelegate: AnyObject {
 
 final class CameraConnection: NSObject, @unchecked Sendable {
 
-  enum NetServiceError: Error {
-    case didNotSearch
-    case didNotResolve
+  enum CameraConnectionError: Error {
+    case unknownTypeOfHost
+    case unknownTypeOfEndpoint
   }
 
   private static let searchedCameraDeviceName = "DCS-930L"
   private static let searchedCameraDeviceServiceType = "_http._tcp."
   private static let searchedCameraDeviceDomain = "local."
 
-  private static let resolveCameraServiceTimeout: TimeInterval = 20
-  private static let cameraURLSessionTimout: TimeInterval = 20
+  // How much to wait for camera image data before giving up
+  private static let cameraURLSessionTimout: TimeInterval = 10
 
   // JPEG SOI/EOI
   private static let startFrameMarker = Data([0xFF, 0xD8])
@@ -102,10 +102,10 @@ final class CameraConnection: NSObject, @unchecked Sendable {
   func resolveIPAddress(for endpoint: NWEndpoint) {
     nwConnection = NWConnection(to: endpoint, using: .tcp) // Use .tcp since the service is _http._tcp
 
-    let handleFailure: @Sendable () -> Void = { [weak self] in
+    let handleFailure: @Sendable (Error) -> Void = { [weak self] error in
       guard let self else { return }
       MainActor.assumeIsolated {
-        delegate?.cameraConnection(self, didFailToConnectWithError: NetServiceError.didNotResolve)
+        delegate?.cameraConnection(self, didFailToConnectWithError: error)
       }
       startSearchingForCamera()
     }
@@ -123,16 +123,16 @@ final class CameraConnection: NSObject, @unchecked Sendable {
           case .ipv6(let ipv6):
             startCameraStream(ipAddress: ipv6.cleanString)
           default:
-            handleFailure()
+            handleFailure(CameraConnectionError.unknownTypeOfHost)
           }
         } else {
-          handleFailure()
+          handleFailure(CameraConnectionError.unknownTypeOfEndpoint)
         }
         nwConnection.cancel() // After resolving the IP the connection is no longer necessary
 
-      case .failed:
+      case .failed(let error):
         nwConnection.cancel()
-        handleFailure()
+        handleFailure(error)
 
       default:
         // The other states are not relevant for the IP address resolution
@@ -144,9 +144,8 @@ final class CameraConnection: NSObject, @unchecked Sendable {
   }
 
   func startCameraStream(ipAddress: String) {
-    guard let videoStreamURL = URL(
-      string: "http://\(ipAddress):80/video.cgi"
-    ) else { return }
+    let videoURL = "http://\(ipAddress):80/video.cgi"
+    guard let videoStreamURL = URL(string: videoURL) else { return }
 
     var request = URLRequest(url: videoStreamURL)
 
