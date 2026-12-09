@@ -3,6 +3,7 @@
 import Foundation
 import UIKit
 import CocoaAsyncSocket
+import Network
 
 @MainActor
 protocol CameraConnectionDelegate: AnyObject {
@@ -29,18 +30,14 @@ final class CameraConnection: NSObject, @unchecked Sendable {
 
   weak var delegate: (any CameraConnectionDelegate)?
 
-  lazy var netServiceBrowser: NetServiceBrowser = {
-    let browser = NetServiceBrowser()
-    browser.delegate = self
-    return browser
-  }()
-
-  private var cameraNetService: NetService?
+  private var nwBrowser: NWBrowser
+  private var nwConnection: NWConnection?
 
   lazy var cameraURLSession: URLSession = {
     let configuration = URLSessionConfiguration.ephemeral
     configuration.timeoutIntervalForRequest = 20
-    return  URLSession(configuration: configuration,
+    return URLSession(
+      configuration: configuration,
       delegate: self,
       delegateQueue: nil // internal serial
     )
@@ -49,69 +46,105 @@ final class CameraConnection: NSObject, @unchecked Sendable {
   private var cameraImageData = Data()
 
   override init() {
+    nwBrowser = NWBrowser(
+      for: .bonjour(
+        type: Self.searchedCameraDeviceServiceType,
+        domain: Self.searchedCameraDeviceDomain
+      ),
+      using: .init()
+    )
+
     super.init()
+
+    nwBrowser.stateUpdateHandler = { [weak self] newState in
+      guard let self else { return }
+
+      switch newState {
+      case .failed(let error):
+        MainActor.assumeIsolated {
+          delegate?.cameraConnection(self, didFailToConnectWithError: error)
+        }
+
+      default:
+        // The other states are transient and not relevant to the app
+        break
+      }
+    }
+
+    nwBrowser.browseResultsChangedHandler = { [weak self] _, changes in
+      guard let self else { return }
+
+      for change in changes {
+        switch change {
+        case .added(let result):
+          self.resolveIPAddress(for: result.endpoint)
+          MainActor.assumeIsolated {
+            delegate?.cameraConnectionDidFindCamera(self)
+          }
+          nwBrowser.cancel()
+
+        default:
+          // The other changes are not relevant for the IP address resolution
+          break
+        }
+      }
+    }
+
     startSearchingForCamera()
   }
 
   private func startSearchingForCamera() {
-    netServiceBrowser.searchForServices(
-      ofType: Self.searchedCameraDeviceServiceType,
-      inDomain: Self.searchedCameraDeviceDomain
-    )
-  }
-}
-
-// MARK: - NetServiceBrowserDelegate
-
-extension CameraConnection: NetServiceBrowserDelegate {
-
-  func netServiceBrowser(_ browser: NetServiceBrowser, didNotSearch errorDict: [String: NSNumber]) {
-    DispatchQueue.main.async { [weak self] in
-      guard let self, let delegate else { return }
-      delegate.cameraConnection(self, didFailToConnectWithError: NetServiceError.didNotSearch)
-    }
+    nwBrowser.start(queue: .main)
   }
 
-  func netServiceBrowser(_ browser: NetServiceBrowser, didFind service: NetService, moreComing: Bool) {
-    guard service.name.contains(Self.searchedCameraDeviceName) else { return }
+  func resolveIPAddress(for endpoint: NWEndpoint) {
+    nwConnection = NWConnection(to: endpoint, using: .tcp) // Use .tcp since the service is _http._tcp
 
-    DispatchQueue.main.async { [weak self] in
-      guard let self, let delegate else { return }
-      delegate.cameraConnectionDidFindCamera(self)
+    let handleFailure: @Sendable () -> Void = { [weak self] in
+      guard let self else { return }
+      MainActor.assumeIsolated {
+        delegate?.cameraConnection(self, didFailToConnectWithError: NetServiceError.didNotResolve)
+      }
+      startSearchingForCamera()
     }
 
-    browser.stop()
-    cameraNetService = service
-    service.delegate = self
-    service.resolve(withTimeout: Self.resolveCameraServiceTimeout)
-  }
-}
+    nwConnection?.stateUpdateHandler = { [weak self] state in
+      guard let self, let nwConnection else { return }
 
-// MARK: - NetServiceDelegate
+      switch state {
+      case .ready:
+        if let remoteEndpoint = nwConnection.currentPath?.remoteEndpoint,
+           case .hostPort(let host, _) = remoteEndpoint {
+          switch host {
+          case .ipv4(let ipv4):
+            startCameraStream(ipAddress: ipv4.cleanString)
+          case .ipv6(let ipv6):
+            startCameraStream(ipAddress: ipv6.cleanString)
+          default:
+            handleFailure()
+          }
+        } else {
+          handleFailure()
+        }
+        nwConnection.cancel() // After resolving the IP the connection is no longer necessary
 
-extension CameraConnection: NetServiceDelegate {
+      case .failed:
+        nwConnection.cancel()
+        handleFailure()
 
-  func netService(_ sender: NetService, didNotResolve errorDict: [String: NSNumber]) {
-    DispatchQueue.main.async { [weak self] in
-      guard let self, let delegate else { return }
-      delegate.cameraConnection(self, didFailToConnectWithError: NetServiceError.didNotResolve)
+      default:
+        // The other states are not relevant for the IP address resolution
+        break
+      }
     }
-    cameraNetService = nil
-    startSearchingForCamera()
+
+    nwConnection?.start(queue: .main)
   }
 
-  func netServiceDidResolveAddress(_ sender: NetService) {
-    guard let addresses = sender.addresses,
-          let firstAddress = addresses.first,
-          let ipAddress = GCDAsyncSocket.host(
-            fromAddress: firstAddress
-          ),
-          let videoStreamURL = URL(
-            string: "http://\(ipAddress):80/video.cgi"
-          )
-          else { return }
-
-    cameraNetService = nil
+  func startCameraStream(ipAddress: String) {
+    guard let videoStreamURL = URL(
+      string: "http://\(ipAddress):80/video.cgi"
+    ) else { return }
 
     var request = URLRequest(url: videoStreamURL)
 
