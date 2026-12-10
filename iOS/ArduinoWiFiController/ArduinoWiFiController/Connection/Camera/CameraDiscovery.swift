@@ -77,7 +77,6 @@ final class CameraDiscovery: @unchecked Sendable {
     let handleFailure: @Sendable (Error) -> Void = { [weak self] error in
       guard let self else { return }
       delegate?.cameraDiscovery(self, didFailWithError: error)
-      startSearchingForCamera()
     }
 
     nwConnection?.stateUpdateHandler = { [weak self] state in

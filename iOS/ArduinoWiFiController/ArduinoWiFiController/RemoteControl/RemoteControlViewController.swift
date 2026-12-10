@@ -39,6 +39,7 @@ final class RemoteControlViewController:
     mcuConnection.connect()
 
     cameraConnection.delegate = self
+    cameraConnection.startSearchingForCamera()
   }
 
   override init(nibName nibNameOrNil: String?, bundle nibBundleOrNil: Bundle?) {
@@ -162,7 +163,7 @@ final class RemoteControlViewController:
     logsSource.logMessage("Camera: error \(error?.localizedDescription ?? "Unknown error")")
   }
 
-  func cameraConnection(_ cameraConnection: CameraConnection, didReceiveFrame frame: UIImage?) {
+  func cameraConnection(_ cameraConnection: CameraConnection, didReceiveFrame frame: UIImage) {
     remoteControlView.cameraImageView.image = frame
   }
 
@@ -182,7 +183,7 @@ final class RemoteControlViewController:
     }
   }
 
-  // MARK: Settings Persistency
+  // MARK: Configuration
 
   private func sendStartupConfiguration() {
     let steeringVal = UInt8(persistentConfiguration.steeringAdjustment * 255)
