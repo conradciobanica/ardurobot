@@ -9,7 +9,12 @@ protocol CameraVideoStreamDelegate: AnyObject {
   func cameraVideoStream(_ cameraVideo: CameraVideoStream, didFailWithError error: Error)
 }
 
-final class CameraVideoStream: NSObject, @unchecked Sendable {
+protocol CameraVideoStreamProtocol {
+  var delegate: (any CameraVideoStreamDelegate)? { get set }
+  func connect(to ipAddress: String)
+}
+
+final class CameraVideoStream: NSObject, CameraVideoStreamProtocol, @unchecked Sendable {
 
   // How much to wait for camera image data before giving up
   private static let cameraURLSessionTimout: TimeInterval = 10

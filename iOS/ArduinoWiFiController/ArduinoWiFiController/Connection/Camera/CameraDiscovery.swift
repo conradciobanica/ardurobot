@@ -10,7 +10,12 @@ protocol CameraDiscoveryDelegate: AnyObject {
   func cameraDiscovery(_ discovery: CameraDiscovery, didResolveIPAddress ipAddress: String)
 }
 
-final class CameraDiscovery: @unchecked Sendable {
+protocol CameraDiscoveryProtocol {
+  var delegate: (any CameraDiscoveryDelegate)? { get set}
+  func startSearchingForCamera()
+}
+
+final class CameraDiscovery: CameraDiscoveryProtocol, @unchecked Sendable {
 
   enum CameraDiscoveryError: Error {
     case unknownTypeOfHost

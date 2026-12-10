@@ -21,19 +21,22 @@ final class CameraConnection:
   @MainActor CameraVideoStreamDelegate,
   @unchecked Sendable {
 
-  private var cameraDiscovery: CameraDiscovery
-  private var cameraVideoStream: CameraVideoStream
+  private var cameraDiscovery: CameraDiscoveryProtocol
+  private var cameraVideoStream: CameraVideoStreamProtocol
 
   weak var delegate: (any CameraConnectionDelegate)?
 
-  override init() {
-    cameraDiscovery = .init()
-    cameraVideoStream = .init()
+  init(
+    cameraDiscovery: CameraDiscoveryProtocol = CameraDiscovery(),
+    cameraVideoStream: CameraVideoStreamProtocol = CameraVideoStream()
+  ) {
+    self.cameraDiscovery = cameraDiscovery
+    self.cameraVideoStream = cameraVideoStream
 
     super.init()
 
-    cameraDiscovery.delegate = self
-    cameraVideoStream.delegate = self
+    self.cameraDiscovery.delegate = self
+    self.cameraVideoStream.delegate = self
   }
 
   func startSearchingForCamera() {
