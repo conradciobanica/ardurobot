@@ -82,6 +82,11 @@ final class CameraConnection: NSObject, @unchecked Sendable {
       for change in changes {
         switch change {
         case .added(let result):
+          guard case let .service(name, _, _, _) = result.endpoint,
+                name.hasPrefix(Self.searchedCameraDeviceName) else {
+            // Filter to select the right device if more are present
+            continue
+          }
           self.resolveIPAddress(for: result.endpoint)
           MainActor.assumeIsolated {
             delegate?.cameraConnectionDidFindCamera(self)
