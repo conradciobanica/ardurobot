@@ -10,7 +10,7 @@ struct GCDAsyncSocketKeepAliveTests {
 
   private final class DummyDelegate: NSObject, GCDAsyncSocketDelegate {}
 
-  @Test func configureKeepAliveSetsSocketOptions() throws {
+  @Test func `when configureKeepAlive is called on a socket, keep-alive socket options are set`() throws {
     // Arrange
     let delegate = DummyDelegate()
     let socket = GCDAsyncSocket(delegate: delegate, delegateQueue: .main)

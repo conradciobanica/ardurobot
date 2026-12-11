@@ -7,7 +7,7 @@ import Testing
 
 struct IPAddressStringTests {
 
-  @Test func ipv4StringValueFormatsOctets() throws {
+  @Test func `when IPv4 address is formatted, stringValue returns dotted octets`() throws {
     // Arrange
     let local = try #require(IPv4Address("192.168.1.1"))
     let custom = try #require(IPv4Address(Data([10, 0, 2, 15])))
@@ -20,7 +20,7 @@ struct IPAddressStringTests {
     #expect(IPv4Address.broadcast.stringValue == "255.255.255.255")
   }
 
-  @Test func ipv6StringValueFormatsUncompressedLowercaseHextets() throws {
+  @Test func `when IPv6 address is formatted, stringValue returns uncompressed lowercase hextets`() throws {
     // Arrange
     let full = try #require(IPv6Address("2001:0db8:85a3:0000:0000:8a2e:0370:7334"))
     let linkLocal = try #require(IPv6Address("fe80::1ff:fe23:4567:890a"))
@@ -34,7 +34,7 @@ struct IPAddressStringTests {
     #expect(IPv6Address.any.stringValue == "0:0:0:0:0:0:0:0")
   }
 
-  @Test func ipv6StringValueCombinesHighAndLowBytesInBigEndianOrder() throws {
+  @Test func `when IPv6 address is created from raw bytes, stringValue combines bytes in big-endian order`() throws {
     // Arrange
     let rawBytes = Data([
       0x12, 0x34,

@@ -6,7 +6,7 @@ import Testing
 
 struct MCUConnectionCommandTests {
 
-  @Test func commandValueFormatsExpectedBytes() {
+  @Test func `when MCU connection command is encoded, commandValue formats expected bytes`() {
     // Arrange
     let commandEnd = UInt8(ascii: "\n")
 
