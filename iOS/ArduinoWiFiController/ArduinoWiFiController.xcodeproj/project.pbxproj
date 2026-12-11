@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		9516323330CBE27400B15F61 /* Mockable in Frameworks */ = {isa = PBXBuildFile; productRef = 9516323230CBE27400B15F61 /* Mockable */; };
 		95228AE030A0E00000E7159C /* CocoaAsyncSocket in Frameworks */ = {isa = PBXBuildFile; productRef = 95228AE230A0E00000E7159C /* CocoaAsyncSocket */; };
 /* End PBXBuildFile section */
 
@@ -50,6 +51,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9516323330CBE27400B15F61 /* Mockable in Frameworks */,
 				95228AE030A0E00000E7159C /* CocoaAsyncSocket in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -107,6 +109,7 @@
 			name = ArduinoWiFiController;
 			packageProductDependencies = (
 				95228AE230A0E00000E7159C /* CocoaAsyncSocket */,
+				9516323230CBE27400B15F61 /* Mockable */,
 			);
 			productName = ArduinoWiFiController;
 			productReference = 7909E9F31AB46C08009FA383 /* Robot.app */;
@@ -166,6 +169,7 @@
 			mainGroup = 7909E9EA1AB46C08009FA383;
 			packageReferences = (
 				95228AE130A0E00000E7159C /* XCRemoteSwiftPackageReference "CocoaAsyncSocket" */,
+				9516323130CBE27400B15F61 /* XCRemoteSwiftPackageReference "Mockable" */,
 			);
 			productRefGroup = 7909E9F41AB46C08009FA383 /* Products */;
 			projectDirPath = "";
@@ -547,6 +551,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		9516323130CBE27400B15F61 /* XCRemoteSwiftPackageReference "Mockable" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Kolos65/Mockable";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.6.5;
+			};
+		};
 		95228AE130A0E00000E7159C /* XCRemoteSwiftPackageReference "CocoaAsyncSocket" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/robbiehanson/CocoaAsyncSocket.git";
@@ -558,6 +570,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		9516323230CBE27400B15F61 /* Mockable */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9516323130CBE27400B15F61 /* XCRemoteSwiftPackageReference "Mockable" */;
+			productName = Mockable;
+		};
 		95228AE230A0E00000E7159C /* CocoaAsyncSocket */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 95228AE130A0E00000E7159C /* XCRemoteSwiftPackageReference "CocoaAsyncSocket" */;
