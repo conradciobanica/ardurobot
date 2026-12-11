@@ -7,8 +7,10 @@ import Testing
 struct MCUConnectionCommandTests {
 
   @Test func commandValueFormatsExpectedBytes() {
+    // Arrange
     let commandEnd = UInt8(ascii: "\n")
 
+    // Assert
     #expect(MCUConnectionCommand.forward(128).commandValue == Data([1, 128, commandEnd]))
     #expect(MCUConnectionCommand.backward(64).commandValue == Data([2, 64, commandEnd]))
     #expect(MCUConnectionCommand.left(32).commandValue == Data([3, 32, commandEnd]))
