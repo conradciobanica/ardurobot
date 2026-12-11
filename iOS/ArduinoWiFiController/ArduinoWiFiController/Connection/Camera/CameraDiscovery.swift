@@ -1,6 +1,7 @@
 // This file is distributed under the MIT License <https://mit-license.org>
 
 import Network
+import Mockable
 
 protocol CameraDiscoveryDelegate: AnyObject {
   func cameraDiscoveryDidStartSearchingForCamera(_ discovery: CameraDiscovery)
@@ -10,6 +11,7 @@ protocol CameraDiscoveryDelegate: AnyObject {
   func cameraDiscovery(_ discovery: CameraDiscovery, didResolveIPAddress ipAddress: String)
 }
 
+@Mockable
 protocol CameraDiscoveryProtocol {
   var delegate: (any CameraDiscoveryDelegate)? { get set}
   func startSearchingForCamera()
@@ -28,7 +30,7 @@ final class CameraDiscovery: CameraDiscoveryProtocol, @unchecked Sendable {
 
   weak var delegate: (any CameraDiscoveryDelegate)?
 
-  private var nwBrowser: NWBrowser
+  private let nwBrowser: NWBrowser
   private var nwConnection: NWConnection?
 
   init() {

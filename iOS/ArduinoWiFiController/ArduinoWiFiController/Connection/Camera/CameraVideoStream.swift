@@ -2,6 +2,7 @@
 
 import Foundation
 import UIKit
+import Mockable
 
 protocol CameraVideoStreamDelegate: AnyObject {
   func cameraVideoStreamDidConnect(_ cameraVideo: CameraVideoStream)
@@ -9,6 +10,7 @@ protocol CameraVideoStreamDelegate: AnyObject {
   func cameraVideoStream(_ cameraVideo: CameraVideoStream, didFailWithError error: Error)
 }
 
+@Mockable
 protocol CameraVideoStreamProtocol {
   var delegate: (any CameraVideoStreamDelegate)? { get set }
   func connect(to ipAddress: String)

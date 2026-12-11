@@ -3,8 +3,9 @@
 import Foundation
 import UIKit
 import CocoaAsyncSocket
+import Mockable
 
-@MainActor
+@MainActor @Mockable
 protocol CameraConnectionDelegate: AnyObject {
   func cameraConnectionDidStartSearchingForCamera(_ cameraConnection: CameraConnection)
   func cameraConnectionDidFindCamera(_ cameraConnection: CameraConnection)
