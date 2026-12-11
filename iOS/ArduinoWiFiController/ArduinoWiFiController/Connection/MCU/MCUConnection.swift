@@ -1,9 +1,10 @@
 // This file is distributed under the MIT License <https://mit-license.org>
 
-import Foundation
 import CocoaAsyncSocket
+import Foundation
+import Mockable
 
-@MainActor
+@MainActor @Mockable
 protocol MCUConnectionDelegate: AnyObject {
   func mcuConnectionDelegateDidConnect(_ sender: MCUConnection)
   func mcuConnection(_ sender: MCUConnection, didDisconnectWithError error: (any Error)?)
@@ -22,15 +23,15 @@ final class MCUConnection: NSObject, @unchecked Sendable, @MainActor GCDAsyncSoc
 
   weak var delegate: (any MCUConnectionDelegate)?
 
-  private let socket: GCDAsyncSocket
+  private let socket: any GCDAsyncSocketProtocol
   private var pingTimer: Timer?
   private var lastConnectedAddress: String?
 
-  override init() {
-    socket = GCDAsyncSocket()
+  init(socket: any GCDAsyncSocketProtocol = GCDAsyncSocket()) {
+    self.socket = socket
     super.init()
-    socket.delegate = self
-    socket.delegateQueue = .main // Maintain the promise to @MainActor
+    self.socket.delegate = self
+    self.socket.delegateQueue = .main // Maintain the promise to @MainActor
   }
 
   func connect() {
@@ -109,3 +110,19 @@ final class MCUConnection: NSObject, @unchecked Sendable, @MainActor GCDAsyncSoc
     }
   }
 }
+
+// MARK: - Testability
+
+@Mockable
+protocol GCDAsyncSocketProtocol: AnyObject {
+  var delegate: (any GCDAsyncSocketDelegate)? { get set }
+  var delegateQueue: DispatchQueue? { get set }
+  var isConnected: Bool { get }
+  var isDisconnected: Bool { get }
+
+  func connect(toHost host: String, onPort port: UInt16, withTimeout timeout: TimeInterval) throws
+  func disconnect()
+  func write(_ data: Data?, withTimeout timeout: TimeInterval, tag: Int)
+}
+
+extension GCDAsyncSocket: GCDAsyncSocketProtocol {}
