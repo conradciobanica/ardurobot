@@ -8,10 +8,10 @@ An end-to-end robotic control project featuring an iOS FPV remote controller app
 graph TD
     subgraph iOS ["iOS Device (ArduinoWiFiController / Robot)"]
         UI["RemoteControlViewController & RemoteControlView\n(SNES Controls & FPV View)"]
-        MCConn["MCConnection\n(CocoaAsyncSocket / GCDAsyncSocket)"]
-        CamConn["CameraConnection\n(NetServiceBrowser & MJPEG Parser)"]
+        MCUConn["MCUConnection\n(CocoaAsyncSocket / GCDAsyncSocket)"]
+        CamConn["CameraConnection\n(CameraDiscovery & CameraVideoStream)"]
 
-        UI --> MCConn
+        UI --> MCUConn
         UI --> CamConn
     end
 
@@ -35,11 +35,11 @@ graph TD
         MCU --> Sensors
     end
 
-    MCConn <--> mDNS
+    MCUConn <--> mDNS
     CamConn <--> mDNS
     mDNS <--> CC3000
     mDNS <--> Camera
-    MCConn <--> TCPPort
+    MCUConn <--> TCPPort
     TCPPort <--> CC3000
     CamConn <--> HTTPPort
     HTTPPort <--> Camera
@@ -80,19 +80,23 @@ The control app and Arduino communicate over a simple 3-byte binary protocol, `[
 
 ### 3. iOS Companion App (`iOS/ArduinoWiFiController`)
 - **Swift 6 & Modern Xcode Setup**:
-  - Written in Swift 6 with strict concurrency checking, programmatic Auto Layout, custom `.xcconfig` build configurations, modern project format, and SPM for managing dependencies.
+  - Written in Swift 6 with strict concurrency checking, programmatic Auto Layout (with shared spacing constants in `Utils/Spacing.swift`), custom `.xcconfig` build configurations, modern project format, and SPM for managing dependencies (`CocoaAsyncSocket` for networking and `Mockable` for unit test mocking).
   - The asynchronous socket communication is managed using the `CocoaAsyncSocket` library, a stable and mature third-party library that simplifies interaction with the underlying OS socket APIs.
   - The application targets the latest iOS version at the time of writing (i.e. iOS 27) to allow experimentation with the latest APIs.
 - **Zero-Configuration Networking (`Connection/`)**:
-  - `MCConnection` connects via `CocoaAsyncSocket` using the mDNS domain `arduino_robot.local` on a predefined port (`23`). When reconnecting, it reuses the last resolved IP address to speed up communication recovery. The application enforces an AO/AC (always-on, always-connected) policy to provide a stable control connection for the robot. This is done by configuring the TCP keep-alive socket options (`SO_KEEPALIVE`, `TCP_KEEPALIVE`, `TCP_KEEPINTVL`, `TCP_KEEPCNT`, `TCP_RXT_CONNDROPTIME`) to prevent intermediary network devices from closing the connection. On top of this, application-level logic sends `2s` keepalive pings and automatically reconnects after `3s` on disconnect. The application ping logic compensates for the simpler CC3000 network stack, which does not respond to TCP keep-alive packets, unlike more complex intermediary network devices that may handle them. This also gives the MCU application-level visibility into when the connection is lost, allowing the board to close the socket and restart the mDNS broadcast so the control app can reconnect (see the previously discussed ping logic on the control unit).
-  - `CameraConnection` uses Bonjour (`NetServiceBrowser` browsing `_http._tcp.` in `local.`, declared via `NSBonjourServices` and `NSLocalNetworkUsageDescription`) to discover the `DCS-930L` IP camera, authenticates with HTTP Basic Auth, opens an ephemeral `URLSession` stream to `/video.cgi`, and scans backward for JPEG `SOI` (`0xFF 0xD8`) and `EOI` (`0xFF 0xD9`) markers to decode the latest frame in real time.
+  - **MCU Control (`Connection/MCU/`)**: `MCUConnection` connects via `CocoaAsyncSocket` (abstracted behind `GCDAsyncSocketProtocol` for testability) using the mDNS domain `arduino_robot.local` on a predefined port (`23`), sending commands encoded by `MCUConnectionCommand`. When reconnecting, it reuses the last resolved IP address to speed up communication recovery. The application enforces an AO/AC (always-on, always-connected) policy to provide a stable control connection for the robot. This is done by configuring the TCP keep-alive socket options (`SO_KEEPALIVE`, `TCP_KEEPALIVE`, `TCP_KEEPINTVL`, `TCP_KEEPCNT`, `TCP_RXT_CONNDROPTIME`) in `GCDAsyncSocket+KeepAlive.swift` to prevent intermediary network devices from closing the connection. On top of this, application-level logic sends `2s` keepalive pings and automatically reconnects after `3s` on disconnect. The application ping logic compensates for the simpler CC3000 network stack, which does not respond to TCP keep-alive packets, unlike more complex intermediary network devices that may handle them. This also gives the MCU application-level visibility into when the connection is lost, allowing the board to close the socket and restart the mDNS broadcast so the control app can reconnect (see the previously discussed ping logic on the control unit).
+  - **Camera Discovery & Streaming (`Connection/Camera/`)**: `CameraConnection` coordinates `CameraDiscovery` and `CameraVideoStream`. `CameraDiscovery` uses the `Network` framework (`NWBrowser` browsing `_http._tcp.` in `local.`, declared via `NSBonjourServices` and `NSLocalNetworkUsageDescription`) to locate services matching the `DCS-930L` prefix and resolves the camera's IPv4/IPv6 address (formatted via `IPAddress+String.swift`) over `NWConnection`. `CameraVideoStream` constructs an HTTP Basic Auth request (`URLRequest+CameraConnection.swift`), opens an ephemeral `URLSession` stream to `/video.cgi`, and scans backward for JPEG `SOI` (`0xFF 0xD8`) and `EOI` (`0xFF 0xD9`) markers to decode the latest frame in real time.
 - **Controller HUD & Popovers (`RemoteControl/`)**:
   - `RemoteControlViewController` and `RemoteControlView` present SNES-inspired directional controls around a `4:3` live camera feed received from the robot.
+  - **UIKit over SwiftUI**: The interface is built with programmatic UIKit rather than SwiftUI as a deliberate performance trade-off. Although the controller layout is straightforward, the live MJPEG stream pushes frequent frame updates. In such a scenario SwiftUI would re-evaluate and recreate view structs on each incoming frame, whereas UIKit allows the image view to update its image directly in place. UIKit is therefore better suited to a high-frequency real-time controller HUD, while SwiftUI would be the stronger choice for complex, scrollable layouts with fewer asynchronous updates.
   - A toolbar is available as part of the control app to configure the movement of the robot, including steering trim and motor power sliders, as well as live on-device terminal logs for diagnosing the connection status.
 - **Persistent Settings & Secrets Injection**:
   - `PersistentConfiguration` (`UserDefaults`-backed) persists the last configured motor power and steering trim, automatically syncing both to the robot upon connection (executing an initial setup as soon as the control app connects to the robot).
   - Similar to secrets management on the MCU side, the iOS app has its own mechanism: `Secrets/inject_secrets.py` runs as an Xcode build phase (`Run Script (Generate Secrets)`) to generate the gitignored `Secrets.swift` file from `Secrets.swift.template.source` and the local gitignored `Secrets.env` file.
   - An optional `SwiftLint` build phase runs `swiftlint` if installed locally.
+- **Unit Testing (`ArduinoWiFiControllerTests/`)**:
+  - Uses the **Swift Testing** framework alongside **Mockable** (`@Mockable` protocols for `GCDAsyncSocketProtocol`, `MCUConnectionDelegate`, `CameraConnectionDelegate`, `CameraDiscoveryProtocol`, and `CameraVideoStreamProtocol`).
+  - Covers networking and protocol serialization (`ConnectionTests/`: `MCUConnectionTests`, `MCUConnectionCommandTests`, `GCDAsyncSocket+KeepAliveTests`, `CameraConnectionTests`, `IPAddress+StringTests`, `URLRequest+CameraConnectionTests`), utilities (`Utils/`: `DebouncerTests`, `PersistentConfigurationTests`), and secret injection (`Secrets/`: `SecretsTests`).
 
 
 ## Hardware Overview
@@ -173,10 +177,16 @@ For the front headlight LED and piezo buzzer assembly, the robot uses standard A
         │   ├── Info.plist                         # Bonjour service declarations (_http._tcp)
         │   ├── AppIcon.icon                       # Vector app icon
         │   ├── Assets.xcassets                    # SNES-inspired color sets
-        │   ├── Connection/                        # MCConnection, CameraConnection & MCConnectionCommand
+        │   ├── Connection/
+        │   │   ├── Camera/                        # CameraConnection, CameraDiscovery, CameraVideoStream & helpers
+        │   │   └── MCU/                           # MCUConnection, MCUConnectionCommand & GCDAsyncSocket+KeepAlive
         │   ├── RemoteControl/                     # RemoteControlViewController/View, ConfigSlider, Logs & UIButton
         │   ├── Secrets/                           # inject_secrets.py & Secrets.swift.template.source
-        │   └── Utils/                             # Debouncer & PersistentConfiguration
+        │   └── Utils/                             # Debouncer, PersistentConfiguration & Spacing
+        ├── ArduinoWiFiControllerTests/            # Swift Testing & Mockable unit test suite
+        │   ├── ConnectionTests/                   # Camera & MCU connection, command, keep-alive & URL/IP tests
+        │   ├── Secrets/                           # SecretsTests
+        │   └── Utils/                             # DebouncerTests & PersistentConfigurationTests
         └── ArduinoWiFiController.xcodeproj
 ```
 
@@ -214,10 +224,11 @@ For the front headlight LED and piezo buzzer assembly, the robot uses standard A
    __CAMERA_USER__=admin
    __CAMERA_PASSWORD__=your-camera-password
    ```
-4. Ensure Swift Package Manager resolves `CocoaAsyncSocket`.
+4. Ensure Swift Package Manager resolves the package dependencies (`CocoaAsyncSocket` and `Mockable`).
 5. Build and run on an iPhone connected to the same Wi-Fi network as the robot.
    - *First-build note*: On a fresh clone before `Secrets.swift` exists, build a second time (`Cmd + B`) if the first pass reports `Cannot find 'Secrets' in scope` before the `Generate Secrets` build phase writes the file.
 6. The control app automatically connects to `arduino_robot.local:23` and discovers the camera stream via Bonjour (`_http._tcp.`).
+7. *(Optional)* Run the unit test suite (`Cmd + U`) in Xcode to execute `ArduinoWiFiControllerTests` (note that `SecretsTests` expects `Secrets.env` to replace the default placeholder credentials).
 
 
 ## License
