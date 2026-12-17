@@ -7,6 +7,8 @@ final class LogsViewController:
   UIPopoverPresentationControllerDelegate,
   LogsSourceDelegate {
 
+  private static let popoverContentSize = CGSize(width: 400, height: 200)
+
   let logsTextView: UITextView = {
     let textView = UITextView()
     textView.isEditable = false
@@ -28,7 +30,7 @@ final class LogsViewController:
     logsTextView.text = source.logBuffer
 
     modalPresentationStyle = .popover
-    preferredContentSize = CGSize(width: 300, height: 200)
+    preferredContentSize = Self.popoverContentSize
     popoverPresentationController?.delegate = self
   }
 
@@ -51,10 +53,10 @@ final class LogsViewController:
     view.addSubview(logsTextView)
 
     NSLayoutConstraint.activate([
-      logsTextView.topAnchor.constraint(equalTo: view.topAnchor, constant: 16),
-      logsTextView.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -16),
-      logsTextView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
-      logsTextView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16)
+      logsTextView.topAnchor.constraint(equalTo: view.topAnchor, constant: .spacingDouble),
+      logsTextView.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -.spacingDouble),
+      logsTextView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: .spacingDouble),
+      logsTextView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -.spacingDouble)
     ])
   }
 

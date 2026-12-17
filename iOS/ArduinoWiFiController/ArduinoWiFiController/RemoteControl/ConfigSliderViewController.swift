@@ -8,6 +8,9 @@ protocol ConfigSliderViewControllerDelegate: AnyObject {
 }
 
 final class ConfigSliderViewController: UIViewController, UIPopoverPresentationControllerDelegate {
+
+  private static let popoverContentSize = CGSize(width: 300, height: 60)
+
   let slider: UISlider
 
   weak var delegate: (any ConfigSliderViewControllerDelegate)?
@@ -21,12 +24,11 @@ final class ConfigSliderViewController: UIViewController, UIPopoverPresentationC
 
     view.backgroundColor = .clear
     modalPresentationStyle = .popover
-    preferredContentSize = CGSize(width: 300, height: 60)
+    preferredContentSize = Self.popoverContentSize
     popoverPresentationController?.delegate = self
 
     slider.minimumValue = 0.0
     slider.maximumValue = 1.0
-    slider.value = 0.5
     slider.translatesAutoresizingMaskIntoConstraints = false
     slider.addGestureRecognizer(UITapGestureRecognizer(
       target: self,
@@ -41,8 +43,8 @@ final class ConfigSliderViewController: UIViewController, UIPopoverPresentationC
 
     NSLayoutConstraint.activate([
       slider.centerYAnchor.constraint(equalTo: view.centerYAnchor),
-      slider.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
-      slider.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16)
+      slider.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: .spacingDouble),
+      slider.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -.spacingDouble)
     ])
   }
 

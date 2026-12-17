@@ -19,6 +19,14 @@ protocol RemoteControlViewDelegate: AnyObject {
 
 final class RemoteControlView: UIView {
 
+  private static let controlsContainerSize: CGFloat = 140
+  private static let directionalButtonSize: CGFloat = 76
+  private static let directionalButtonTopOffset: CGFloat = 32
+  private static let directionalButtonOverlap: CGFloat = 12
+
+  private static let configurationButtonWidth: CGFloat = 54
+  private static let configurationButtonHeight: CGFloat = 44
+
   weak var delegate: (any RemoteControlViewDelegate)?
 
   let cameraContainerView: UIView
@@ -80,18 +88,24 @@ final class RemoteControlView: UIView {
     leftControlsContainer.addSubview(rightButton)
 
     NSLayoutConstraint.activate([
-      leftControlsContainer.widthAnchor.constraint(equalToConstant: 140),
-      leftControlsContainer.heightAnchor.constraint(greaterThanOrEqualToConstant: 140),
+      leftControlsContainer.widthAnchor.constraint(equalToConstant: Self.controlsContainerSize),
+      leftControlsContainer.heightAnchor.constraint(greaterThanOrEqualToConstant: Self.controlsContainerSize),
 
       leftButton.leadingAnchor.constraint(equalTo: leftControlsContainer.leadingAnchor),
-      leftButton.topAnchor.constraint(equalTo: leftControlsContainer.topAnchor, constant: 32),
-      leftButton.widthAnchor.constraint(equalToConstant: 76),
-      leftButton.heightAnchor.constraint(equalToConstant: 76),
+      leftButton.topAnchor.constraint(
+        equalTo: leftControlsContainer.topAnchor,
+        constant: Self.directionalButtonTopOffset
+      ),
+      leftButton.widthAnchor.constraint(equalToConstant: Self.directionalButtonSize),
+      leftButton.heightAnchor.constraint(equalToConstant: Self.directionalButtonSize),
 
-      rightButton.leadingAnchor.constraint(equalTo: leftButton.trailingAnchor, constant: -12),
-      rightButton.topAnchor.constraint(equalTo: leftButton.bottomAnchor, constant: -12),
-      rightButton.widthAnchor.constraint(equalToConstant: 76),
-      rightButton.heightAnchor.constraint(equalToConstant: 76)
+      rightButton.leadingAnchor.constraint(
+        equalTo: leftButton.trailingAnchor,
+        constant: -Self.directionalButtonOverlap
+      ),
+      rightButton.topAnchor.constraint(equalTo: leftButton.bottomAnchor, constant: -Self.directionalButtonOverlap),
+      rightButton.widthAnchor.constraint(equalToConstant: Self.directionalButtonSize),
+      rightButton.heightAnchor.constraint(equalToConstant: Self.directionalButtonSize)
     ])
   }
 
@@ -137,18 +151,27 @@ final class RemoteControlView: UIView {
     rightControlsContainer.addSubview(backwardButton)
 
     NSLayoutConstraint.activate([
-      rightControlsContainer.widthAnchor.constraint(equalToConstant: 140),
-      rightControlsContainer.heightAnchor.constraint(greaterThanOrEqualToConstant: 140),
+      rightControlsContainer.widthAnchor.constraint(equalToConstant: Self.controlsContainerSize),
+      rightControlsContainer.heightAnchor.constraint(greaterThanOrEqualToConstant: Self.controlsContainerSize),
 
       forwardButton.trailingAnchor.constraint(equalTo: rightControlsContainer.trailingAnchor),
-      forwardButton.topAnchor.constraint(equalTo: rightControlsContainer.topAnchor, constant: 32),
-      forwardButton.widthAnchor.constraint(equalToConstant: 76),
-      forwardButton.heightAnchor.constraint(equalToConstant: 76),
+      forwardButton.topAnchor.constraint(
+        equalTo: rightControlsContainer.topAnchor,
+        constant: Self.directionalButtonTopOffset
+      ),
+      forwardButton.widthAnchor.constraint(equalToConstant: Self.directionalButtonSize),
+      forwardButton.heightAnchor.constraint(equalToConstant: Self.directionalButtonSize),
 
-      backwardButton.trailingAnchor.constraint(equalTo: forwardButton.leadingAnchor, constant: 12),
-      backwardButton.topAnchor.constraint(equalTo: forwardButton.bottomAnchor, constant: -12),
-      backwardButton.widthAnchor.constraint(equalToConstant: 76),
-      backwardButton.heightAnchor.constraint(equalToConstant: 76)
+      backwardButton.trailingAnchor.constraint(
+        equalTo: forwardButton.leadingAnchor,
+        constant: Self.directionalButtonOverlap
+      ),
+      backwardButton.topAnchor.constraint(
+        equalTo: forwardButton.bottomAnchor,
+        constant: -Self.directionalButtonOverlap
+      ),
+      backwardButton.widthAnchor.constraint(equalToConstant: Self.directionalButtonSize),
+      backwardButton.heightAnchor.constraint(equalToConstant: Self.directionalButtonSize)
     ])
   }
 
@@ -160,41 +183,50 @@ final class RemoteControlView: UIView {
     topControlsStackView.axis = .horizontal
     topControlsStackView.alignment = .fill
     topControlsStackView.distribution = .fill
-    topControlsStackView.spacing = 16
+    topControlsStackView.spacing = .spacingDouble
 
     addSubview(topControlsStackView)
 
     NSLayoutConstraint.activate([
-      steeringAdjustmentButton.widthAnchor.constraint(equalToConstant: 54),
-      steeringAdjustmentButton.heightAnchor.constraint(equalToConstant: 44),
-      enginePowerAdjustmentButton.widthAnchor.constraint(equalToConstant: 54),
-      enginePowerAdjustmentButton.heightAnchor.constraint(equalToConstant: 44),
-      logsButton.widthAnchor.constraint(equalToConstant: 54),
-      logsButton.heightAnchor.constraint(equalToConstant: 44)
+      steeringAdjustmentButton.widthAnchor.constraint(equalToConstant: Self.configurationButtonWidth),
+      steeringAdjustmentButton.heightAnchor.constraint(equalToConstant: Self.configurationButtonHeight),
+      enginePowerAdjustmentButton.widthAnchor.constraint(equalToConstant: Self.configurationButtonWidth),
+      enginePowerAdjustmentButton.heightAnchor.constraint(equalToConstant: Self.configurationButtonHeight),
+      logsButton.widthAnchor.constraint(equalToConstant: Self.configurationButtonWidth),
+      logsButton.heightAnchor.constraint(equalToConstant: Self.configurationButtonHeight)
     ])
 
-    let bottomControlsStackView = UIStackView(arrangedSubviews: [
+    let configurationControlsStackView = UIStackView(arrangedSubviews: [
       steeringAdjustmentButton,
       enginePowerAdjustmentButton,
       logsButton
     ])
-    bottomControlsStackView.translatesAutoresizingMaskIntoConstraints = false
-    bottomControlsStackView.axis = .horizontal
-    bottomControlsStackView.alignment = .center
-    bottomControlsStackView.distribution = .equalCentering
-    bottomControlsStackView.spacing = 16
+    configurationControlsStackView.translatesAutoresizingMaskIntoConstraints = false
+    configurationControlsStackView.axis = .horizontal
+    configurationControlsStackView.alignment = .center
+    configurationControlsStackView.distribution = .equalCentering
+    configurationControlsStackView.spacing = .spacingDouble
 
-    addSubview(bottomControlsStackView)
+    addSubview(configurationControlsStackView)
 
     NSLayoutConstraint.activate([
-      topControlsStackView.topAnchor.constraint(equalTo: safeAreaLayoutGuide.topAnchor, constant: 16),
-      topControlsStackView.leadingAnchor.constraint(equalTo: safeAreaLayoutGuide.leadingAnchor, constant: 16),
-      topControlsStackView.trailingAnchor.constraint(equalTo: safeAreaLayoutGuide.trailingAnchor, constant: -16),
-      topControlsStackView.bottomAnchor.constraint(equalTo: bottomControlsStackView.topAnchor, constant: -16),
+      topControlsStackView.topAnchor.constraint(equalTo: safeAreaLayoutGuide.topAnchor, constant: .spacingDouble),
+      topControlsStackView.leadingAnchor.constraint(
+        equalTo: safeAreaLayoutGuide.leadingAnchor,
+        constant: .spacingDouble
+      ),
+      topControlsStackView.trailingAnchor.constraint(
+        equalTo: safeAreaLayoutGuide.trailingAnchor,
+        constant: -.spacingDouble
+      ),
+      topControlsStackView.bottomAnchor.constraint(
+        equalTo: configurationControlsStackView.topAnchor,
+        constant: -.spacingDouble
+      ),
 
-      bottomControlsStackView.bottomAnchor.constraint(equalTo: safeAreaLayoutGuide.bottomAnchor),
-      bottomControlsStackView.centerXAnchor.constraint(equalTo: centerXAnchor),
-      bottomControlsStackView.heightAnchor.constraint(equalToConstant: 44)
+      configurationControlsStackView.bottomAnchor.constraint(equalTo: safeAreaLayoutGuide.bottomAnchor),
+      configurationControlsStackView.centerXAnchor.constraint(equalTo: centerXAnchor),
+      configurationControlsStackView.heightAnchor.constraint(equalToConstant: Self.configurationButtonHeight)
     ])
   }
 
