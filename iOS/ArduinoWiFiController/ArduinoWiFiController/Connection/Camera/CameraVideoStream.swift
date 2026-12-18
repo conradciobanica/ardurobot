@@ -34,7 +34,7 @@ final class CameraVideoStream: NSObject, CameraVideoStreamProtocol, @unchecked S
     return URLSession(
        configuration: configuration,
        delegate: self,
-       delegateQueue: .main
+       delegateQueue: nil // internal serial
      )
   }()
 
@@ -50,10 +50,11 @@ final class CameraVideoStream: NSObject, CameraVideoStreamProtocol, @unchecked S
 
 // MARK: - URLSessionDataDelegate
 
-extension CameraVideoStream: @preconcurrency URLSessionDataDelegate {
+extension CameraVideoStream: URLSessionDataDelegate {
 
-  @MainActor
   func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data) {
+    assert(!Thread.isMainThread, "The buffer updates and image decoding must run off the main thread.")
+
     cameraImageData.append(data)
 
     // Extract the last JPEG from the data
@@ -76,7 +77,10 @@ extension CameraVideoStream: @preconcurrency URLSessionDataDelegate {
     let imageData = cameraImageData.subdata(in: frameRange)
 
     if let frame = UIImage(data: imageData) {
-      delegate?.cameraVideoStream(self, didReceiveFrame: frame)
+      DispatchQueue.main.async { [weak self] in
+        guard let self, let delegate else { return }
+        delegate.cameraVideoStream(self, didReceiveFrame: frame)
+      }
     }
 
     // Clean all the images up to and including the last decoded JPEG
@@ -84,9 +88,15 @@ extension CameraVideoStream: @preconcurrency URLSessionDataDelegate {
   }
 
   func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: (any Error)?) {
+    assert(!Thread.isMainThread, "The buffer resets and error checks must run off the main thread.")
+
     cameraImageData = Data()
+
     if let error {
-      delegate?.cameraVideoStream(self, didFailWithError: error)
+      DispatchQueue.main.async { [weak self] in
+        guard let self, let delegate else { return }
+        delegate.cameraVideoStream(self, didFailWithError: error)
+      }
     }
   }
 }
